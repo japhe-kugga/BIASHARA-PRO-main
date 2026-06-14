@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="app_title">KINYOLO POS - Revolutionary Business Management</title>
+    <link rel="icon" href="/static/images/favicon.svg" type="image/svg+xml">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/main.css">
+    <link rel="stylesheet" href="/static/css/ui-polish.css">
+    <script src="/static/js/translations.js" nonce="{{ nonce() }}"></script>
+    <style nonce="{{ nonce() }}">
+        :root {
+            --bg-deep: #050A10;
+            --bg-dark: #0A121D;
+            --accent-primary: #00F2FF;
+            --accent-secondary: #7D2AE8;
+            --accent-glow: rgba(0, 242, 255, 0.4);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --glass-bg: rgba(255, 255, 255, 0.07);
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-deep);
+            color: #fff;
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* --- Background Effects --- */
+        .bg-grid {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image:
+                linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .bg-glow-1 {
+            position: absolute;
+            top: -10%;
+            left: -10%;
+            width: 50vw;
+            height: 50vw;
+            background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+            opacity: 0.4;
+            filter: blur(80px);
+            z-index: 0;
+            animation: float 10s infinite alternate;
+        }
+
+        .bg-glow-2 {
+            position: absolute;
+            bottom: -10%;
+            right: -10%;
+            width: 50vw;
+            height: 50vw;
+            background: radial-gradient(circle, rgba(6, 182, 212, 0.4) 0%, transparent 70%);
+            opacity: 0.4;
+            filter: blur(80px);
+            z-index: 0;
+            animation: float 15s infinite alternate-reverse;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translate(0, 0);
+            }
+
+            100% {
+                transform: translate(30px, 30px);
+            }
+        }
+
+        /* --- Main Layout --- */
+        .page-wrapper {
+            display: flex;
+            min-height: 100vh;
+            position: relative;
+            z-index: 10;
+        }
+
+        .left-panel {
+            flex: 1;
+            padding: 4rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+        }
+
+        .right-panel {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            background: rgba(5, 10, 16, 0.7);
+            backdrop-filter: blur(20px);
+            gap: 2rem;
+        }
+
+        .logo-box {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            border-radius: 10px;
+            display: grid;
+            place-items: center;
+            font-weight: 800;
+            color: #fff;
+            font-size: 1.4rem;
+            box-shadow: 0 0 20px var(--accent-glow);
+            margin-bottom: 1.5rem;
+        }
+
+        /* --- Typography & Value Prop --- */
+        .brand-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: rgba(59, 130, 246, 0.15);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #60a5fa;
+            margin-bottom: 2rem;
+            width: fit-content;
+        }
+
+        .hero-title {
+            font-size: 4.5rem;
+            line-height: 1.05;
+            font-weight: 800;
+            background: linear-gradient(to right, #ffffff 30%, #94a3b8 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 2rem;
+            letter-spacing: -0.02em;
+        }
+
+        .hero-desc {
+            font-size: 1.125rem;
+            color: #94a3b8;
+            line-height: 1.6;
+            max-width: 600px;
+            margin-bottom: 3rem;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            max-width: 600px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #38bdf8;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        .feature-icon svg {
+            width: 20px !important;
+            height: 20px !important;
+        }
+
+        .feature-item:hover .feature-icon {
+            background: rgba(56, 189, 248, 0.1);
+            border-color: rgba(56, 189, 248, 0.3);
+            transform: scale(1.1);
+        }
+
+        /* --- Auth Card (Glass Citadel) --- */
+        .auth-card {
+            width: 100%;
+            max-width: 440px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 2.5rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(20px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Shining Border Effect */
+        .auth-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 200%;
+            height: 100%;
+            background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transform: skewX(-15deg);
+            transition: 0.5s;
+            pointer-events: none;
+        }
+
+        .auth-card:hover::before {
+            left: 100%;
+            transition: 0.7s;
+        }
+
+        .tabs {
+            display: flex;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 4px;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 10px;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #94a3b8;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn.active {
+            background: #334155;
+            color: #fff;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        /* --- Forms --- */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-input:focus {
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 15px var(--accent-glow);
+            background: rgba(0, 0, 0, 0.4);
+            transform: translateY(-1px);
+        }
+
+        .form-input {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 14px 18px;
+            color: #fff;
+            font-size: 0.95rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            outline: none;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #94a3b8;
+            margin-bottom: 0.6rem;
+            letter-spacing: 0.01em;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            border: none;
+            border-radius: 12px;
+            padding: 14px;
+            color: white;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 6px -1px rgba(59, 130, 246, 0.3);
+            margin-bottom: 1.5rem;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(59, 130, 246, 0.4);
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: #64748b;
+            font-size: 0.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .divider span {
+            padding: 0 10px;
+        }
+
+        .social-btn {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 12px;
+            color: #fff;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 1rem;
+        }
+
+        .social-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* --- Transitions --- */
+        .form-view {
+            display: none;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.4s ease;
+        }
+
+        .form-view.active-form {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- Language Toggle --- */
+        .lang-toggle {
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            z-index: 50;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 8px 16px;
+            color: #fff;
+            font-size: 0.875rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .lang-toggle:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        /* --- Premium Redesigned Buttons (Vanilla CSS) --- */
+        .premium-btn-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .premium-btn-card {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            outline: none;
+        }
+
+        .premium-btn-card:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .btn-flex-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .btn-icon-box {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        .premium-btn-card:hover .btn-icon-box {
+            transform: scale(1.1);
+        }
+
+        .btn-icon-box svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        .btn-text-content {
+            text-align: left;
+        }
+
+        .btn-main-text {
+            font-size: 0.875rem;
+            font-weight: 700;
+            color: #fff;
+            margin: 0;
+        }
+
+        .btn-sub-text {
+            font-size: 10px;
+            color: #94a3b8;
+            margin: 0;
+        }
+
+        .card-chevron {
+            width: 20px !important;
+            height: 20px !important;
+            min-width: 20px !important;
+            min-height: 20px !important;
+            color: #475569;
+            transition: color 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        .btn-icon-box svg {
+            width: 24px !important;
+            height: 24px !important;
+            min-width: 24px !important;
+            min-height: 24px !important;
+        }
+
+        /* Global Flash Message Professionalization */
+        .flash-container {
+            margin-bottom: 2rem;
+        }
+
+        .flash-item {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            color: #f87171;
+            padding: 1rem;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 0.85rem;
+            animation: slideIn 0.4s ease;
+        }
+
+        .flash-item svg {
+            width: 18px !important;
+            height: 18px !important;
+            flex-shrink: 0;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Instant Card Style */
+        .instant-card {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            cursor: default;
+        }
+
+        .instant-card .btn-icon-box {
+            background: #10b981;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.2);
+        }
+
+        .instant-card .btn-icon-box svg {
+            color: #fff;
+        }
+
+        .instant-card .btn-main-text {
+            color: #34d399;
+        }
+
+        .instant-card .btn-sub-text {
+            color: rgba(16, 185, 129, 0.7);
+        }
+
+        /* --- Mobile Responsive --- */
+        @media (max-width: 1024px) {
+            .page-wrapper {
+                flex-direction: column;
+            }
+
+            .left-panel {
+                padding: 5rem 2rem 2rem 2rem;
+                flex: none;
+                text-align: center;
+                align-items: center;
+            }
+
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .feature-grid {
+                grid-template-columns: 1fr;
+                text-align: left;
+            }
+
+            .hero-desc {
+                text-align: center;
+            }
+
+            .right-panel {
+                padding: 0 1.5rem 3rem 1.5rem;
+            }
+
+            .bg-glow-1,
+            .bg-glow-2 {
+                opacity: 0.3;
+            }
+
+            .lang-toggle {
+                top: 1rem;
+                right: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <button class="lang-toggle" id="langToggleMain">
+        <svg class="w-4 h-4 inline-block mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z">
+            </path>
+        </svg>
+        <span id="currentLang">SW</span>
+    </button>
+
+    <div class="bg-grid"></div>
+    <div class="bg-glow-1"></div>
+    <div class="bg-glow-2"></div>
+
+    <div class="page-wrapper">
+        <!-- LEFT PANEL: Hero & Value Prop -->
+        <div class="left-panel">
+            <div class="logo-box">K</div>
+            <div class="brand-pill">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" style="width: 14px; height: 14px;">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                </svg>
+                KINYOLO POS PRO
+            </div>
+
+            <h1 class="hero-title" data-i18n="hero_title">
+                Simamia biashara<br>yako kitalaam.
+            </h1>
+
+            <p class="hero-desc" data-i18n="hero_desc">
+                Mfumo wa kisasa wa kusimamia mauzo, stoo, na ripoti za kila siku.
+                Imejengwa kwa ajili ya wafanyabiashara wanaotaka kukua.
+            </p>
+
+            <div class="feature-grid">
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-slate-200" style="margin: 0; font-size: 1rem;" data-i18n="feature_fast">Haraka & Salama</h3>
+                        <p class="text-sm text-slate-400" style="margin: 4px 0 0 0;" data-i18n="feature_fast_desc">Inafanya kazi bila intaneti na inatunza data salama.</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z">
+                            </path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-slate-200" style="margin: 0; font-size: 1rem;" data-i18n="feature_track">Fuatilia Mapato</h3>
+                        <p class="text-sm text-slate-400" style="margin: 4px 0 0 0;" data-i18n="feature_track_desc">Ona faida na hasara yako kwa wakati halisi.</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-slate-200" data-i18n="feature_stock">Stock Alerts</h3>
+                        <p class="text-sm text-slate-400" data-i18n="feature_stock_desc">Pata taarifa bidhaa zikiwa
+                            zinakaribia kwisha.</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <svg style="width: 20px; height: 20px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-slate-200" data-i18n="feature_mobile">Mobile Ready</h3>
+                        <p class="text-sm text-slate-400" data-i18n="feature_mobile_desc">Tumia kwenye simu yako au
+                            kompyuta yoyote.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT PANEL: Auth Citadel -->
+        <div class="right-panel">
+            <div class="auth-card">
+
+                <h2 class="text-2xl font-bold mb-6 text-center text-white" data-i18n="welcome_back">Karibu Tena</h2>
+
+                <!-- Tabs -->
+                <div class="tabs">
+                    <div class="tab-btn active" id="loginTabBtn" data-i18n="login_tab">Ingia (Login)</div>
+                    <div class="tab-btn" id="registerTabBtn" data-i18n="register_tab">Jisajili (Register)</div>
+                </div>
+
+                <!-- Flash Messages Area -->
+                {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                <div class="flash-container">
+                    {% for message in messages %}
+                    <div class="flash-item">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        <span>{{ message }}</span>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+                {% endwith %}
+
+                <!-- LOGIN FORM -->
+                <div id="login-form" class="form-view active-form">
+                    <form action="{{ url_for('auth.login') }}" method="POST">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+
+                        <div class="form-group">
+                            <label class="form-label" data-i18n="username">Username</label>
+                            <input type="text" name="username" class="form-input" placeholder="e.g. admin" required>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="flex justify-between items-center mb-2">
+                                <label class="form-label mb-0" data-i18n="password">Password</label>
+                            </div>
+                            <input type="password" name="password" class="form-input" placeholder="••••••••" required>
+                        </div>
+
+                        <button type="submit" class="submit-btn" data-i18n="login_btn">
+                            Ingia Kwenye Mfumo
+                        </button>
+
+                        <div class="divider">
+                            <span>or continue with</span>
+                        </div>
+
+                        <button type="button" class="social-btn">
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M12.48 10.92v3.28h7.84c-.24 1.84-.9 3.32-2.06 4.44-1.28 1.24-3.08 2.2-5.78 2.2-4.6 0-8.38-3.74-8.38-8.38s3.78-8.38 8.38-8.38c2.54 0 4.38.98 5.74 2.32l2.3-2.3C18.28 2.22 15.68 1 12.48 1 6.84 1 2.24 5.6 2.24 11.24s4.6 10.24 10.24 10.24c3.1 0 5.48-1 7.32-2.92 1.9-1.9 2.5-4.56 2.5-6.76 0-.64-.06-1.26-.16-1.88h-9.66z">
+                                </path>
+                            </svg>
+                            <span data-i18n="continue_google">Google Account</span>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- REGISTER FORM -->
+                <div id="register-form" class="form-view">
+                    <div class="text-center mb-6">
+                        <div
+                            class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 mb-3">
+                            <svg style="width: 24px; height: 24px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z">
+                                </path>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-white" data-i18n="start_free">Anza Bure Leo</h3>
+                        <p class="text-sm text-slate-400" data-i18n="create_account_desc">Tengeneza akaunti yako ya
+                            biashara na uanze mara moja!</p>
+                    </div>
+
+                    <form action="{{ url_for('auth.register') }}" method="POST" id="register-form-actual"
+                        onsubmit="return validateRegisterForm()">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+
+                        <div class="grid grid-cols-1 gap-4">
+                            <div class="form-group mb-0">
+                                <label class="form-label" data-i18n="business_name">Jina la Biashara</label>
+                                <input type="text" name="business_name" id="reg_business_name" class="form-input"
+                                    placeholder="e.g. Duka la Vifaa" required minlength="3">
+                                <p class="text-xs text-slate-400 mt-1">Jina litaonekana kwenye receipts</p>
+                            </div>
+
+                            <div class="form-group mb-0">
+                                <label class="form-label" data-i18n="email_address">Email (Optional)</label>
+                                <input type="email" name="email" id="reg_email" class="form-input"
+                                    placeholder="email@example.com">
+                                <p class="text-xs text-slate-400 mt-1">Kwa kupata password recovery</p>
+                            </div>
+
+                            <div class="form-group mb-0">
+                                <label class="form-label" data-i18n="username">Username</label>
+                                <input type="text" name="username" id="reg_username" class="form-input"
+                                    placeholder="e.g. admin" required minlength="3" pattern="[a-zA-Z0-9_]+">
+                                <p class="text-xs text-slate-400 mt-1">Kwa kuingia kwenye akaunti</p>
+                            </div>
+
+                            <div class="form-group mb-0">
+                                <label class="form-label" data-i18n="password">Password</label>
+                                <input type="password" name="password" id="reg_password" class="form-input"
+                                    placeholder="••••••••" required minlength="6">
+                                <p class="text-xs text-slate-400 mt-1">Angalau herufi 6</p>
+                            </div>
+                        </div>
+
+                        <div class="mt-6"></div>
+
+                        <button type="submit" class="submit-btn bg-gradient-to-r from-emerald-500 to-teal-500"
+                            data-i18n="register_btn">
+                            <i class="fas fa-rocket mr-2"></i> Jisajili na Uanze!
+                        </button>
+                    </form>
+
+                    <div class="divider">
+                        <span data-i18n="or_register_with">au jisajili na</span>
+                    </div>
+
+                    <!-- Redesigned Premium Buttons (Vanilla CSS Fix) -->
+                    <div class="premium-btn-stack">
+                        <button type="button" id="googleLoginBtn" class="premium-btn-card">
+                            <div class="btn-flex-wrapper">
+                                <div class="btn-icon-box">
+                                    <svg viewBox="0 0 24 24">
+                                        <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                                        <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                                        <path fill="#FBBC05" d="M5.84 14.1c-.22-.66-.35-1.36-.35-2.1s.13-1.44.35-2.1V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l3.66-2.84z"/>
+                                        <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.47 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+                                    </svg>
+                                </div>
+                                <div class="btn-text-content">
+                                    <p class="btn-main-text" data-i18n="continue_google">Google Account</p>
+                                    <p class="btn-sub-text">Ingia haraka kwa usalama zaidi</p>
+                                </div>
+                            </div>
+                            <svg class="card-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                        </button>
+
+                        <div class="premium-btn-card instant-card">
+                            <div class="btn-flex-wrapper">
+                                <div class="btn-icon-box">
+                                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                </div>
+                                <div class="btn-text-content">
+                                    <p class="btn-main-text" data-i18n="register_instant_title">Usajili ni INSTANT!</p>
+                                    <p class="btn-sub-text" data-i18n="register_instant">Utaingia moja kwa moja bila kusubiri.</p>
+                                </div>
+                            </div>
+                        </div>
+                </div>
+            </div>
+
+            <div class="mt-6 text-center flex justify-center gap-4 text-xs text-slate-500 flex-wrap">
+                <a href="{{ url_for('main.privacy') }}" class="hover:text-slate-300 transition-colors" data-i18n="privacy_policy">Privacy Policy</a>
+                <span>•</span>
+                <a href="{{ url_for('main.terms') }}" class="hover:text-slate-300 transition-colors" data-i18n="terms_service">Terms of Service</a>
+                <span>•</span>
+                <a href="{{ url_for('main.faq') }}" class="hover:text-slate-300 transition-colors" data-i18n="footer_faq">FAQ</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <!-- Logic -->
+    <script nonce="{{ nonce() }}">
+        // --- Core Interactivity (CSP Compliant Event Listeners) ---
+        document.addEventListener('DOMContentLoaded', () => {
+            // Selectors
+            const loginTabBtn = document.getElementById('loginTabBtn');
+            const registerTabBtn = document.getElementById('registerTabBtn');
+            const langToggle = document.getElementById('langToggleMain');
+            const googleBtn = document.getElementById('googleLoginBtn');
+
+            // Event Listeners
+            loginTabBtn?.addEventListener('click', () => switchTab('login'));
+            registerTabBtn?.addEventListener('click', () => switchTab('register'));
+            langToggle?.addEventListener('click', toggleLanguage);
+            
+            if (googleBtn) {
+                googleBtn.addEventListener('click', () => {
+                    window.location.href = "{{ url_for('auth.google_login') }}";
+                });
+            }
+
+            // Initial Setup
+            const savedLang = localStorage.getItem('preferred_lang') || 'sw';
+            applyLanguage(savedLang);
+
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get('tab') === 'register') {
+                switchTab('register');
+            }
+        });
+
+        function switchTab(tab) {
+            const loginForm = document.getElementById('login-form');
+            const registerForm = document.getElementById('register-form');
+            const loginTabBtn = document.getElementById('loginTabBtn');
+            const registerTabBtn = document.getElementById('registerTabBtn');
+
+            if (tab === 'login') {
+                loginForm?.classList.add('active-form');
+                registerForm?.classList.remove('active-form');
+                loginTabBtn?.classList.add('active');
+                registerTabBtn?.classList.remove('active');
+            } else {
+                loginForm?.classList.remove('active-form');
+                registerForm?.classList.add('active-form');
+                loginTabBtn?.classList.remove('active');
+                registerTabBtn?.classList.add('active');
+            }
+        }
+
+        function toggleLanguage() {
+            const current = localStorage.getItem('preferred_lang') || 'sw';
+            const next = current === 'sw' ? 'en' : 'sw';
+            applyLanguage(next);
+        }
+
+        function applyLanguage(lang) {
+            localStorage.setItem('preferred_lang', lang);
+            document.documentElement.lang = lang;
+            
+            const langSpan = document.getElementById('currentLang');
+            if (langSpan) langSpan.innerText = lang.toUpperCase();
+
+            const elements = document.querySelectorAll('[data-i18n]');
+            elements.forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                try {
+                    if (translations[lang] && translations[lang][key]) {
+                        if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+                            el.placeholder = translations[lang][key];
+                        } else {
+                            el.innerHTML = translations[lang][key];
+                        }
+                    }
+                } catch (e) {
+                    console.warn('[BIASHARA] Missing translation key:', key);
+                }
+            });
+        }
+
+        function validateRegisterForm() {
+            const business = document.getElementById('reg_business_name')?.value.trim();
+            const username = document.getElementById('reg_username')?.value.trim();
+            const password = document.getElementById('reg_password')?.value;
+
+            if (business && business.length < 3) {
+                alert('Jina la biashara lazima liwe na angalau herufi 3');
+                return false;
+            }
+            if (username && username.length < 3) {
+                alert('Username lazima iwe na angalau herufi 3');
+                return false;
+            }
+            if (password && password.length < 6) {
+                alert('Password lazima iwe na angalau herufi 6');
+                return false;
+            }
+            return true;
+        }
+    </script>
+</body>
+
+</html>

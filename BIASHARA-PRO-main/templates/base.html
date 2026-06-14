@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="sw">
+
+<head>
+    <meta charset="UTF-8">
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin="anonymous">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" crossorigin="anonymous">
+
+    <!-- Mobile Optimization -->
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="{{ app_name }}">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="msapplication-tap-highlight" content="no">
+
+    <!-- SEO & App Info -->
+    <title>{% block title %}{{ app_name }}{% endblock %}</title>
+    <meta name="description"
+        content="Mfumo wa Point of Sale kwa biashara ndogo na za kati. Simamia mauzo, bidhaa, wateja na ripoti zote kutoka simu au kompyuta."
+        data-i18n-content="app_description">
+    <meta name="keywords" content="kinyolo, biashara, pos, point of sale, mauzo, bidhaa, inventory, tanzania, swahili">
+    <meta name="author" content="{{ app_name }} System">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+
+    <!-- PWA Manifest & Icons -->
+    <link rel="manifest" href="/static/manifest.json">
+    <link rel="apple-touch-icon" href="/static/images/icon-192.png" sizes="192x192">
+    <link rel="apple-touch-icon" href="/static/images/icon-512.png" sizes="512x512">
+    <link rel="icon" href="/static/images/favicon.svg" type="image/svg+xml">
+    <meta name="theme-color" content="#10b981">
+    <meta name="apple-touch-fullscreen" content="yes">
+
+    <!-- Open Graph for Social Sharing -->
+    <meta property="og:title" content="{{ app_name }} - Point of Sale System">
+    <meta property="og:description" content="Mfumo wa Point of Sale kwa biashara ndogo na za kati">
+    <meta property="og:image" content="/static/images/icon-512.png">
+    <meta property="og:type" content="website">
+
+    <!-- Preload critical resources -->
+    <link rel="preload" href="/static/css/main.css" as="style">
+    <link rel="dns-prefetch" href="//fonts.googleapis.com">
+    <link rel="manifest" href="/static/manifest.json">
+    <meta name="theme-color" content="#10b981">
+
+    <!-- Modern Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin="anonymous">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700&display=swap"
+        rel="stylesheet" crossorigin="anonymous">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="/static/css/main.css">
+    <link rel="stylesheet" href="/static/css/ui-polish.css">
+    <link rel="stylesheet" href="/static/css/fontawesome.min.css">
+    <script nonce="{{ nonce() }}">
+        // Inject User Role for JS logic
+        window.currentUserRole = "{{ current_user.role if current_user.is_authenticated else 'guest' }}";
+        // Mobile detection
+        window.isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+        // PWA install prompt
+        window.deferredPrompt = null;
+    </script>
+    <script src="/static/js/chart.min.js" nonce="{{ nonce() }}"></script>
+    <script src="/static/js/sweetalert2.min.js" nonce="{{ nonce() }}"></script>
+    <script nonce="{{ nonce() }}">
+        // Ensure Chart.js is loaded before using it
+        window.addEventListener('load', function () {
+            if (typeof Chart === 'undefined') {
+                console.error('[BIASHARA] Chart.js failed to load!');
+            } else {
+                console.log('[BIASHARA] Chart.js loaded successfully');
+            }
+        });
+    </script>
+
+    <!-- Mobile-specific styles -->
+    <link rel="stylesheet" href="/static/css/mobile.css">
+
+    <style nonce="{{ nonce() }}">
+        :root {
+            /* Primary Gradients */
+            --gradient-primary: linear-gradient(135deg, #00F2FF 0%, #00A3FF 100%);
+            --gradient-secondary: linear-gradient(135deg, #7D2AE8 0%, #9D63FF 100%);
+            --gradient-accent: linear-gradient(135deg, #FF00E5 0%, #7D2AE8 100%);
+            --gradient-danger: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            --gradient-dark: linear-gradient(135deg, #050A10 0%, #0A121D 100%);
+
+            /* Glass Effects */
+            --glass-bg: rgba(255, 255, 255, 0.85);
+            --glass-bg-light: rgba(255, 255, 255, 0.6);
+            --glass-blur: blur(16px);
+            --glass-border: rgba(255, 255, 255, 0.3);
+
+            /* Premium Shadows */
+            --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.06);
+            --shadow-medium: 0 8px 30px rgba(0, 0, 0, 0.1);
+            --shadow-glow-green: 0 0 40px rgba(16, 185, 129, 0.2);
+            --shadow-glow-blue: 0 0 40px rgba(99, 102, 241, 0.2);
+            --shadow-float: 0 20px 40px -12px rgba(0, 0, 0, 0.15);
+
+            /* Transitions */
+            --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-bounce: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+            /* Border Radius */
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 24px;
+        }
+
+        .dark {
+            --glass-bg: rgba(30, 41, 59, 0.9);
+            --glass-bg-light: rgba(30, 41, 59, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.25);
+            --shadow-medium: 0 8px 30px rgba(0, 0, 0, 0.35);
+        }
+
+
+
+
+        /* Typography Normalization */
+        h1 {
+            font-size: 2.25rem;
+            margin: 0 0 1rem 0;
+            line-height: 1.25;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            transition: var(--transition-smooth);
+        }
+
+        .dark body {
+            background: linear-gradient(180deg, #0b0f1a 0%, #111827 100%);
+            color: #f3f4f6;
+        }
+
+        /* Premium Card - Glassmorphism */
+        .premium-card,
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-soft);
+            transition: var(--transition-smooth);
+        }
+
+        .premium-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-float);
+        }
+
+        .dark .premium-card,
+        .dark .glass-card {
+            background: var(--glass-bg);
+            border-color: var(--glass-border);
+        }
+
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .dark .glass-nav {
+            background: rgba(15, 23, 42, 0.7);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* Gradient Cards */
+        .gradient-card-green {
+            background: var(--gradient-primary);
+            color: white;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-glow-green);
+        }
+
+        .gradient-card-blue {
+            background: var(--gradient-secondary);
+            color: white;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-glow-blue);
+        }
+
+        /* Stat Cards with Glow */
+        .stat-card {
+            background: var(--glass-bg);
+            backdrop-filter: var(--glass-blur);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--glass-border);
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-primary);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .stat-card:hover::before {
+            opacity: 1;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-medium);
+        }
+
+        /* Animated Gradient Background */
+        .animated-gradient {
+            background: linear-gradient(-45deg, #10b981, #059669, #0d9488, #14b8a6);
+            background-size: 400% 400%;
+            animation: gradientShift 8s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        /* Smooth entrance animations */
+        .animate-fade-in {
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+
+        .scale-in {
+            animation: scaleIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes bounceShort {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-4px);
+            }
+        }
+
+        .animate-bounce-short {
+            animation: bounceShort 0.5s ease-in-out;
+        }
+
+        /* Utility: Hide Scrollbar */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .sidebar-item {
+            position: relative;
+            transition: all 0.2s ease;
+        }
+
+        .sidebar-item::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 4px;
+            height: 0;
+            background: #00F2FF;
+            border-radius: 0 4px 4px 0;
+            transition: height 0.3s ease;
+        }
+
+        .sidebar-item:hover::after,
+        .sidebar-item.active::after {
+            height: 70%;
+        }
+
+        .mobile-nav-pill {
+            transition: all 0.3s ease;
+        }
+
+        .mobile-nav-pill.active {
+            background: var(--primary-gradient);
+            color: white;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+        }
+
+        /* Mobile-specific styles */
+        @media (max-width: 768px) {
+            .mobile-menu-overlay {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0, 0, 0, 0.5);
+                z-index: 40;
+            }
+
+            .mobile-sidebar {
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+            }
+
+            .mobile-sidebar.open {
+                transform: translateX(0);
+            }
+
+            /* Touch-friendly buttons */
+            button,
+            .btn-touch {
+                min-height: 44px;
+                min-width: 44px;
+            }
+
+            /* Better mobile scrolling */
+            .mobile-scroll {
+                -webkit-overflow-scrolling: touch;
+            }
+
+            /* Hide scrollbar on mobile but keep functionality */
+            .mobile-hide-scrollbar {
+                -ms-overflow-style: none;
+                scrollbar-width: none;
+            }
+
+            .mobile-hide-scrollbar::-webkit-scrollbar {
+                display: none;
+            }
+        }
+
+        /* PWA install button styles */
+        .install-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #10b981;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 56px;
+            height: 56px;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+            z-index: 1000;
+            display: none;
+        }
+
+        .install-btn:hover {
+            background: #059669;
+            transform: scale(1.05);
+        }
+
+        /* Loading animation */
+        .loading-spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #10b981;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Offline indicator */
+        .offline-indicator {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: #ef4444;
+            color: white;
+            text-align: center;
+            padding: 8px;
+            font-size: 14px;
+            z-index: 1001;
+            display: none;
+        }
+
+        /* Online indicator */
+        .online-indicator {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: #10b981;
+            color: white;
+            text-align: center;
+            padding: 8px;
+            font-size: 14px;
+            z-index: 1001;
+            display: none;
+            animation: slideDown 0.3s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+            }
+
+            to {
+                transform: translateY(0);
+            }
+        }
+    </style>
+    <script src="/static/js/translations.js?v={{ range(1, 1000) | random }}" nonce="{{ nonce() }}"></script>
+    <script nonce="{{ nonce() }}">
+        // PWA and Mobile enhancements
+        document.addEventListener('DOMContentLoaded', function () {
+            // Service Worker registration
+            if ('serviceWorker' in navigator) {
+                window.addEventListener('load', () => {
+                    navigator.serviceWorker.register('/static/sw.js')
+                        .then(reg => {
+                            console.log('[BIASHARA PWA] Service Worker registered', reg);
+
+                            // Check for updates
+                            reg.addEventListener('updatefound', () => {
+                                const newWorker = reg.installing;
+                                newWorker.addEventListener('statechange', () => {
+                                    if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+                                        showUpdateNotification();
+                                    }
+                                });
+                            });
+                        })
+                        .catch(err => console.log('[BIASHARA PWA] Service Worker registration failed', err));
+                });
+            }
+
+            // PWA Install prompt
+            let deferredPrompt;
+            const installBtn = document.getElementById('install-btn');
+
+            window.addEventListener('beforeinstallprompt', (e) => {
+                e.preventDefault();
+                deferredPrompt = e;
+                if (installBtn) installBtn.style.display = 'block';
+            });
+
+            if (installBtn) {
+                installBtn.addEventListener('click', () => {
+                    if (deferredPrompt) {
+                        deferredPrompt.prompt();
+                        deferredPrompt.userChoice.then((choiceResult) => {
+                            if (choiceResult.outcome === 'accepted') {
+                                console.log('[BIASHARA PWA] User accepted install prompt');
+                            }
+                            deferredPrompt = null;
+                            installBtn.style.display = 'none';
+                        });
+                    }
+                });
+            }
+
+
+            // --- Mobile Menu Logic ---
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileCloseBtn = document.getElementById('mobile-close-btn');
+            const sidebar = document.getElementById('mobile-sidebar');
+            const overlay = document.getElementById('mobile-overlay');
+
+            function toggleMobileMenu() {
+                const sidebar = document.getElementById('mobile-sidebar');
+                const overlay = document.getElementById('mobile-overlay');
+
+                // Toggle translate classes explicitly
+                if (sidebar.classList.contains('-translate-x-full')) {
+                    // OPEN
+                    sidebar.classList.remove('-translate-x-full');
+                    sidebar.classList.add('translate-x-0');
+                    overlay.classList.remove('hidden');
+                } else {
+                    // CLOSE
+                    sidebar.classList.remove('translate-x-0');
+                    sidebar.classList.add('-translate-x-full');
+                    overlay.classList.add('hidden');
+                }
+            }
+
+            if (mobileMenuBtn) mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+            if (mobileCloseBtn) mobileCloseBtn.addEventListener('click', toggleMobileMenu);
+            if (overlay) overlay.addEventListener('click', toggleMobileMenu);
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && !sidebar.classList.contains('-translate-x-full')) {
+                    toggleMobileMenu();
+                }
+            });
+
+
+            // Touch gesture handling for mobile
+            if (window.isMobile) {
+                let touchStartX = 0;
+                let touchStartY = 0;
+
+                document.addEventListener('touchstart', (e) => {
+                    touchStartX = e.touches[0].clientX;
+                    touchStartY = e.touches[0].clientY;
+                });
+
+                document.addEventListener('touchmove', (e) => {
+                    if (!touchStartX || !touchStartY) return;
+
+                    const touchEndX = e.touches[0].clientX;
+                    const touchEndY = e.touches[0].clientY;
+                    const diffX = touchStartX - touchEndX;
+                    const diffY = touchStartY - touchEndY;
+
+                    // Swipe from left edge to open menu
+                    if (touchStartX < 20 && diffX < -50 && Math.abs(diffY) < 100) {
+                        e.preventDefault();
+                        if (sidebar && sidebar.classList.contains('-translate-x-full')) {
+                            toggleMobileMenu();
+                        }
+                    }
+
+                    // Swipe right to close menu
+                    if (sidebar && !sidebar.classList.contains('-translate-x-full') && diffX > 50 && Math.abs(diffY) < 100) {
+                        e.preventDefault();
+                        toggleMobileMenu();
+                    }
+                });
+            }
+
+        });
+
+        // Update notification function
+        function showUpdateNotification() {
+            const notification = document.createElement('div');
+            notification.className = 'fixed top-4 right-4 bg-blue-500 text-white px-4 py-2 rounded-lg shadow-lg z-50';
+            notification.innerHTML = `
+                <div class="flex items-center space-x-2">
+                    <span data-i18n="update_available">🔄 App update available!</span>
+                    <button onclick="location.reload()" class="underline" data-i18n="refresh">Refresh</button>
+                </div>
+            `;
+            document.body.appendChild(notification);
+        }
+    </script>
+</head>
+
+<body
+    class="bg-gray-100 dark:bg-gray-900 text-gray-800 dark:text-gray-100 flex flex-col md:flex-row min-h-screen transition-colors duration-300">
+
+    <!-- Offline/Online Indicators -->
+    <div id="offline-indicator" class="offline-indicator" data-i18n="offline_mode">
+        Offline Mode
+    </div>
+    <div id="online-indicator" class="online-indicator" data-i18n="online_mode">
+        Online Mode
+    </div>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-overlay" class="mobile-menu-overlay md:hidden hidden"></div>
+
+    <!-- Sidebar -->
+    <aside id="mobile-sidebar"
+        class="mobile-sidebar w-64 flex-shrink-0 flex flex-col transition-transform duration-300 fixed md:sticky md:top-0 md:h-screen z-50 h-full md:translate-x-0 -translate-x-full shadow-2xl"
+        style="background: linear-gradient(180deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);">
+        <!-- Logo with Glow -->
+        <div class="h-20 flex items-center justify-between px-5 border-b border-slate-700/50 relative overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-r from-cyan-500/10 to-transparent pointer-events-none"></div>
+            <div class="flex items-center gap-3 relative z-10">
+                <div
+                    class="w-8 h-8 bg-gradient-to-r from-cyan-400 to-violet-500 rounded-lg flex items-center justify-center font-bold text-white shadow-lg shadow-cyan-500/30">
+                    K</div>
+                <h1 class="text-xl font-bold tracking-tight">
+                    <span class="text-white">KINYOLO</span>
+                </h1>
+            </div>
+            <!-- Mobile close button -->
+            <button class="md:hidden text-slate-400 hover:text-white p-2 transition-colors" id="mobile-close-btn">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12">
+                    </path>
+                </svg>
+            </button>
+        </div>
+
+        <!-- User Info Card -->
+        <div class="mx-4 mt-4 mb-2 p-3 rounded-xl bg-slate-800/50 border border-slate-700/50 backdrop-blur-sm">
+            {% if current_user.is_authenticated %}
+            <div class="flex items-center gap-3">
+                <div
+                    class="w-10 h-10 rounded-full bg-gradient-to-br from-cyan-400 to-violet-500 flex items-center justify-center text-white font-bold text-sm shadow-lg">
+                    {{ current_user.username[0] | upper }}
+                </div>
+                <div class="flex-1 min-w-0">
+                    <p class="text-white font-medium truncate text-sm">{{ current_user.username | title }}</p>
+                    <span
+                        class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium {{ 'bg-cyan-500/20 text-cyan-300' if current_user.role == 'admin' else 'bg-violet-500/20 text-violet-300' }}">
+                        {{ current_user.role | upper }}
+                    </span>
+                </div>
+            </div>
+            {% else %}
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-slate-700 flex items-center justify-center text-slate-400">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                    </svg>
+                </div>
+                <div class="flex-1">
+                    <p class="text-slate-400 text-sm">Guest</p>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+
+        <nav class="flex-1 overflow-y-auto py-4">
+            <ul class="space-y-1 px-3">
+                <!-- Admin Only Links -->
+                {% if current_user.role == 'admin' %}
+                <li>
+                    <a href="{{ url_for('reports.dashboard') }}"
+                        class="flex items-center p-3 rounded-xl transition-all duration-200 group {{ 'bg-gradient-to-r from-cyan-500/20 to-violet-500/10 text-cyan-400 border border-cyan-500/20' if request.path == url_for('reports.dashboard') else 'text-slate-300 hover:bg-slate-800/50 hover:text-white' }}">
+                        <svg class="w-5 h-5 mr-3 {{ 'text-cyan-400' if request.path == '/' else 'text-slate-500 group-hover:text-cyan-400' }} transition"
+                            fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z">
+
+                            </path>
+                        </svg>
+                        <span class="ml-3 font-medium" data-i18n="dashboard">Dashboard</span>
+                    </a>
+                </li>
+                {% endif %}
+
+                <li>
+                    <a href="{{ url_for('inventory.inventory') }}"
+                        class="flex items-center p-3 rounded-xl transition-all duration-200 group {{ 'bg-gradient-to-r from-emerald-500/20 to-teal-500/10 text-emerald-400 border border-emerald-500/20' if request.path == url_for('inventory.inventory') else 'text-slate-300 hover:bg-slate-800/50 hover:text-white' }}">
+                        <svg class="w-5 h-5 mr-3 {{ 'text-emerald-400' if request.path == '/inventory' else 'text-slate-500 group-hover:text-emerald-400' }} transition"
+                            fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
+                        </svg>
+                        <span class="font-medium" data-i18n="inventory">Inventory</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{{ url_for('sales.sales') }}"
+                        class="flex items-center p-3 rounded-xl transition-all duration-200 group {{ 'bg-gradient-to-r from-emerald-500/20 to-teal-500/10 text-emerald-400 border border-emerald-500/20' if request.path == url_for('sales.sales') else 'text-slate-300 hover:bg-slate-800/50 hover:text-white' }}">
+                        <svg class="w-5 h-5 mr-3 {{ 'text-emerald-400' if request.path == '/sales' else 'text-slate-500 group-hover:text-emerald-400' }} transition"
+                            fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z">
+                            </path>
+                        </svg>
+                        <span class="font-medium" data-i18n="pos">POS / Sales</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{{ url_for('sales.expenses') }}"
+                        class="flex items-center p-3 rounded-xl transition-all duration-200 group {{ 'bg-gradient-to-r from-emerald-500/20 to-teal-500/10 text-emerald-400 border border-emerald-500/20' if request.path == url_for('sales.expenses') else 'text-slate-300 hover:bg-slate-800/50 hover:text-white' }}">
+                        <svg class="w-5 h-5 mr-3 {{ 'text-emerald-400' if request.path == '/expenses' else 'text-slate-500 group-hover:text-emerald-400' }} transition"
+                            fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z">
+                            </path>
+                        </svg>
+                        <span class="font-medium" data-i18n="expenses">Expenses</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{{ url_for('sales.customers') }}"
+                        class="flex items-center p-3 rounded-xl transition-all duration-200 group {{ 'bg-gradient-to-r from-emerald-500/20 to-teal-500/10 text-emerald-400 border border-emerald-500/20' if request.path == url_for('sales.customers') else 'text-slate-300 hover:bg-slate-800/50 hover:text-white' }}">
+                        <svg class="w-5 h-5 mr-3 {{ 'text-emerald-400' if request.path == '/customers' else 'text-slate-500 group-hover:text-emerald-400' }} transition"
+                            fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z">
+                            </path>
+                        </svg>
+                        <span class="font-medium" data-i18n="customers">Customers</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{{ url_for('reports.daily_report') }}"
+                        class="flex items-center p-3 rounded-xl transition-all duration-200 group {{ 'bg-gradient-to-r from-emerald-500/20 to-teal-500/10 text-emerald-400 border border-emerald-500/20' if request.path == url_for('reports.daily_report') else 'text-slate-300 hover:bg-slate-800/50 hover:text-white' }}">
+                        <svg class="w-5 h-5 mr-3 {{ 'text-emerald-400' if request.path == '/daily_report' else 'text-slate-500 group-hover:text-emerald-400' }} transition"
+                            fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z">
+                            </path>
+                        </svg>
+                        <span class="font-medium" data-i18n="daily_report">Daily Report</span>
+                    </a>
+                </li>
+                {% if current_user.role == 'admin' %}
+                <li>
+                    <a href="{{ url_for('reports.reports') }}"
+                        class="flex items-center p-3 rounded-xl transition-all duration-200 group {{ 'bg-gradient-to-r from-emerald-500/20 to-teal-500/10 text-emerald-400 border border-emerald-500/20' if request.path == url_for('reports.reports') else 'text-slate-300 hover:bg-slate-800/50 hover:text-white' }}">
+                        <svg class="w-5 h-5 mr-3 {{ 'text-emerald-400' if request.path == '/reports' else 'text-slate-500 group-hover:text-emerald-400' }} transition"
+                            fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 002 2h2a2 2 0 002-2z">
+                            </path>
+                        </svg>
+                        <span class="font-medium" data-i18n="reports">Reports</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ url_for('admin.settings') }}"
+                        class="flex items-center p-3 rounded-xl transition-all duration-200 group {{ 'bg-gradient-to-r from-emerald-500/20 to-teal-500/10 text-emerald-400 border border-emerald-500/20' if request.path == url_for('admin.settings') else 'text-slate-300 hover:bg-slate-800/50 hover:text-white' }}">
+                        <svg class="w-5 h-5 mr-3 {{ 'text-emerald-400' if request.path == '/settings' else 'text-slate-500 group-hover:text-emerald-400' }} transition"
+                            fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z">
+                            </path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        </svg>
+                        <span class="font-medium" data-i18n="settings">Settings</span>
+                    </a>
+                </li>
+                {% endif %}
+                <li>
+                    <a href="{{ url_for('main.help') }}"
+                        class="flex items-center p-3 rounded-xl transition-all duration-200 group {{ 'bg-gradient-to-r from-emerald-500/20 to-teal-500/10 text-emerald-400 border border-emerald-500/20' if request.path == url_for('main.help') else 'text-slate-300 hover:bg-slate-800/50 hover:text-white' }}">
+                        <svg class="w-5 h-5 mr-3 {{ 'text-emerald-400' if request.path == '/help' else 'text-slate-500 group-hover:text-emerald-400' }} transition"
+                            fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z">
+                            </path>
+                        </svg>
+                        <span class="font-medium" data-i18n="help">Help</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ url_for('auth.logout') }}"
+                        class="flex items-center p-2 rounded-lg hover:bg-red-900/40 text-red-400 group mt-4">
+                        <svg class="w-6 h-6 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1">
+                            </path>
+                        </svg>
+                        <span class="ml-3 font-medium" data-i18n="logout">Logout</span>
+                    </a>
+                </li>
+
+                <!-- Donate / Support Section -->
+                <li class="mt-8 px-3">
+                    <button onclick="openDonateModal()"
+                        class="w-full flex items-center justify-center p-3 rounded-xl bg-gradient-to-r from-rose-500 to-pink-600 text-white shadow-lg shadow-rose-500/20 hover:scale-[1.02] active:scale-95 transition-all duration-200 group">
+                        <svg class="w-5 h-5 mr-2 animate-pulse" fill="currentColor" viewBox="0 0 24 24">
+                            <path
+                                d="M11.645 20.91l-.007-.003-.022-.012a15.247 15.247 0 01-.383-.218 25.18 25.18 0 01-4.244-3.17C4.688 15.36 2.25 12.174 2.25 8.25 2.25 5.322 4.714 3 7.688 3A5.5 5.5 0 0112 5.052 5.5 5.5 0 0116.313 3c2.973 0 5.437 2.322 5.437 5.25 0 3.925-2.438 7.111-4.739 9.256a25.175 25.175 0 01-4.244 3.17 15.247 15.247 0 01-.383.219l-.022.012-.007.004-.003.001z">
+                            </path>
+                        </svg>
+                        <span class="font-bold text-sm" data-i18n="support_project">Support Project</span>
+                    </button>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="p-6 border-t border-slate-800 text-center">
+            <p class="text-[10px] text-slate-500 font-medium mb-1" data-i18n="copyright_text">© 2026 Kinyolo Tech
+            </p>
+            <p class="text-[9px] text-slate-600 uppercase tracking-widest font-bold" data-i18n="powered_by">Kinyolo Tech
+            </p>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col relative w-full overflow-visible pb-20">
+        <!-- Top Navigation (Desktop) -->
+        <div
+            class="hidden md:flex justify-end items-center gap-2 p-4 absolute top-0 right-0 z-20 w-full pointer-events-none">
+            <div class="pointer-events-auto flex items-center gap-2">
+                <button onclick="toggleLanguage()" id="langToggleBtnDesktop"
+                    class="px-3 py-2 rounded-xl bg-white/80 dark:bg-slate-800/80 backdrop-blur-md border border-slate-200 dark:border-slate-700 font-bold text-xs shadow-sm hover:scale-105 transition-all">
+                    SW
+                </button>
+                <button onclick="toggleTheme()" id="themeToggleBtnDesktop"
+                    class="p-2 rounded-xl bg-white/80 dark:bg-slate-800/80 backdrop-blur-md border border-slate-200 dark:border-slate-700 shadow-sm text-yellow-500 dark:text-yellow-400 hover:scale-105 transition-all"
+                    title="Toggle Theme">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M12 3v1m0 16v1m9-9h-1M4 9H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z">
+                        </path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Header -->
+        <header
+            class="md:hidden flex items-center justify-between px-4 py-3 bg-gray-900 dark:bg-gray-950 text-white shadow z-30 relative shrink-0">
+            <!-- Left: Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="p-1 -ml-2 mr-2 focus:outline-none text-gray-300 hover:text-white">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16">
+                    </path>
+                </svg>
+            </button>
+
+            <!-- Center/Left: Logo -->
+            <h1 class="text-base font-bold truncate flex-1">
+                <span>{{ app_name }}</span>
+                {% if current_user.is_authenticated %}
+                {% if current_user.role == 'admin' %}
+                <span
+                    class="text-[10px] bg-purple-900/50 text-purple-300 px-1.5 py-0.5 rounded ml-1 border border-purple-700/50">ADMIN</span>
+                {% else %}
+                <span
+                    class="text-[10px] bg-blue-900/50 text-blue-300 px-1.5 py-0.5 rounded ml-1 border border-blue-700/50">STAFF</span>
+                {% endif %}
+                {% endif %}
+            </h1>
+
+            <!-- Right: Actions -->
+            <div class="flex items-center gap-1">
+                <button onclick="toggleTheme()" class="p-2 rounded-lg text-yellow-400 hover:bg-gray-800"
+                    id="themeToggleBtnMobile">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M12 3v1m0 16v1m9-9h-1M4 9H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z">
+                        </path>
+                    </svg>
+                </button>
+                <button onclick="toggleLanguage()"
+                    class="text-xs bg-gray-800 px-2 py-1 rounded border border-gray-700 font-bold hover:bg-gray-700"
+                    id="langToggleBtn">SW</button>
+            </div>
+        </header>
+
+        <!-- Content Body -->
+        <div class="flex-1 overflow-x-hidden overflow-y-auto p-6">
+            {% if error_code %}
+            <div class="max-w-4xl mx-auto mt-20 text-center space-y-6">
+                <div class="text-9xl font-black text-gray-200 dark:text-gray-800">{{ error_code }}</div>
+                <h2 class="text-3xl font-bold text-gray-800 dark:text-white">{{ error_msg }}</h2>
+                <div class="pt-6">
+                    <a href="/"
+                        class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-2xl font-bold shadow-lg shadow-blue-600/20 transition-all">
+                        Rudi Nyumbani (Back to Home)
+                    </a>
+                </div>
+            </div>
+            {% else %}
+            {% block content %}{% endblock %}
+            {% endif %}
+        </div>
+    </main>
+
+    <!-- Calculator FAB -->
+    <button onclick="toggleCalculator()"
+        class="fixed bottom-6 right-6 bg-blue-600 hover:bg-blue-700 text-white p-4 rounded-full shadow-lg z-50 flex items-center justify-center">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z">
+            </path>
+        </svg>
+    </button>
+
+    <!-- Calculator Modal -->
+    <div id="calculatorModal"
+        class="hidden fixed inset-0 bg-gray-900/50 backdrop-blur-sm z-[60] flex items-center justify-center p-4">
+        <div
+            class="bg-white dark:bg-gray-800 rounded-xl shadow-2xl border border-gray-200 dark:border-gray-700 w-full max-w-sm overflow-hidden transition-all duration-200">
+            <div class="bg-gray-800 dark:bg-gray-900 p-3 flex justify-between items-center text-white">
+                <h3 class="font-bold" data-i18n="calculator">Calculator</h3>
+                <button onclick="toggleCalculator()" class="hover:text-red-400 font-bold text-xl px-2">&times;</button>
+            </div>
+            <div class="p-4 bg-white dark:bg-gray-800">
+                <input type="text" id="calcDisplay"
+                    class="w-full mb-3 p-3 bg-gray-100 dark:bg-gray-700 dark:text-white text-right font-mono text-2xl rounded border-none focus:ring-2 focus:ring-blue-500"
+                    readonly>
+                <div class="grid grid-cols-4 gap-2">
+                    <button onclick="calcInput('7')"
+                        class="bg-gray-100 dark:bg-gray-700 dark:text-gray-200 p-2 rounded hover:bg-gray-200 dark:hover:bg-gray-600 font-medium">7</button>
+                    <button onclick="calcInput('8')"
+                        class="bg-gray-100 dark:bg-gray-700 dark:text-gray-200 p-2 rounded hover:bg-gray-200 dark:hover:bg-gray-600 font-medium">8</button>
+                    <button onclick="calcInput('9')"
+                        class="bg-gray-100 dark:bg-gray-700 dark:text-gray-200 p-2 rounded hover:bg-gray-200 dark:hover:bg-gray-600 font-medium">9</button>
+                    <button onclick="calcInput('/')"
+                        class="bg-orange-100 dark:bg-orange-900/50 text-orange-600 dark:text-orange-400 p-2 rounded hover:bg-orange-200 dark:hover:bg-orange-900/70 font-bold">/</button>
+
+                    <button onclick="calcInput('4')"
+                        class="bg-gray-100 dark:bg-gray-700 dark:text-gray-200 p-2 rounded hover:bg-gray-200 dark:hover:bg-gray-600 font-medium">4</button>
+                    <button onclick="calcInput('5')"
+                        class="bg-gray-100 dark:bg-gray-700 dark:text-gray-200 p-2 rounded hover:bg-gray-200 dark:hover:bg-gray-600 font-medium">5</button>
+                    <button onclick="calcInput('6')"
+                        class="bg-gray-100 dark:bg-gray-700 dark:text-gray-200 p-2 rounded hover:bg-gray-200 dark:hover:bg-gray-600 font-medium">6</button>
+                    <button onclick="calcInput('*')"
+                        class="bg-orange-100 dark:bg-orange-900/50 text-orange-600 dark:text-orange-400 p-2 rounded hover:bg-orange-200 dark:hover:bg-orange-900/70 font-bold">*</button>
+
+                    <button onclick="calcInput('1')"
+                        class="bg-gray-100 dark:bg-gray-700 dark:text-gray-200 p-2 rounded hover:bg-gray-200 dark:hover:bg-gray-600 font-medium">1</button>
+                    <button onclick="calcInput('2')"
+                        class="bg-gray-100 dark:bg-gray-700 dark:text-gray-200 p-2 rounded hover:bg-gray-200 dark:hover:bg-gray-600 font-medium">2</button>
+                    <button onclick="calcInput('3')"
+                        class="bg-gray-100 dark:bg-gray-700 dark:text-gray-200 p-2 rounded hover:bg-gray-200 dark:hover:bg-gray-600 font-medium">3</button>
+                    <button onclick="calcInput('-')"
+                        class="bg-orange-100 dark:bg-orange-900/50 text-orange-600 dark:text-orange-400 p-2 rounded hover:bg-orange-200 dark:hover:bg-orange-900/70 font-bold">-</button>
+
+                    <button onclick="calcInput('0')"
+                        class="col-span-2 bg-gray-100 dark:bg-gray-700 dark:text-gray-200 p-2 rounded hover:bg-gray-200 dark:hover:bg-gray-600 font-medium">0</button>
+                    <button onclick="calcInput('.')"
+                        class="bg-gray-100 dark:bg-gray-700 dark:text-gray-200 p-2 rounded hover:bg-gray-200 dark:hover:bg-gray-600 font-medium">.</button>
+                    <button onclick="calcInput('+')"
+                        class="bg-orange-100 dark:bg-orange-900/50 text-orange-600 dark:text-orange-400 p-2 rounded hover:bg-orange-200 dark:hover:bg-orange-900/70 font-bold">+</button>
+
+                    <button onclick="calcClear()"
+                        class="col-span-2 bg-red-100 dark:bg-red-900/30 dark:text-red-400 p-2 rounded hover:bg-red-200 dark:hover:bg-red-900/50 text-red-600 font-bold">C</button>
+                    <button onclick="calcResult()"
+                        class="col-span-2 bg-green-500 hover:bg-green-600 text-white p-2 rounded font-bold shadow-sm">=</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- PWA Install Button -->
+        <button id="install-btn" class="install-btn">📱</button>
+
+        <!-- Offline Database & Sync (must load BEFORE app.js) -->
+        <script src="{{ url_for('static', filename='js/db.js') }}?v={{ range(1, 10000) | random }}" nonce="{{ nonce() }}"></script>
+        <script src="{{ url_for('static', filename='js/sync.js') }}?v={{ range(1, 10000) | random }}" nonce="{{ nonce() }}"></script>
+
+        <!-- Main App Script -->
+        <script src="{{ url_for('static', filename='js/app.js') }}?v={{ range(1, 10000) | random }}" nonce="{{ nonce() }}"></script>
+        {% block scripts %}{% endblock %}
+
+        <!-- Donate Modal -->
+        <div id="donateModal"
+            class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-md z-[100] flex items-center justify-center p-4">
+            <div
+                class="bg-white dark:bg-slate-800 rounded-3xl shadow-2xl w-full max-w-md overflow-hidden animate-scale-in">
+                <div class="bg-gradient-to-br from-rose-500 to-pink-600 p-8 text-white relative">
+                    <button onclick="closeDonateModal()"
+                        class="absolute top-4 right-4 text-white/80 hover:text-white">&times;</button>
+                    <div class="w-16 h-16 bg-white/20 rounded-2xl flex items-center justify-center mb-4">
+                        <svg class="w-10 h-10 text-white" fill="currentColor" viewBox="0 0 24 24">
+                            <path
+                                d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2" data-i18n="donate_title">Support Kinyolo POS</h3>
+                    <p class="text-rose-100 text-sm leading-relaxed" data-i18n="donate_desc">Tusaidie kuendeleza mfumo
+                        huu ili uendelee kuwa bora na kusaidia biashara nyingi zaidi.</p>
+                </div>
+                <div class="p-8 space-y-6">
+                    <!-- M-Pesa -->
+                    <div
+                        class="flex items-center p-4 bg-slate-50 dark:bg-slate-900 rounded-2xl border border-slate-100 dark:border-slate-700">
+                        <div
+                            class="w-12 h-12 bg-red-500 rounded-xl flex items-center justify-center text-white font-black text-xs mr-4 shrink-0 shadow-lg shadow-red-500/20">
+                            M-PESA</div>
+                        <div>
+                            <p class="text-xs text-slate-500 uppercase font-black" data-i18n="phone_number">Phone Number
+                            </p>
+                            <p class="text-lg font-bold text-slate-800 dark:text-white">0746 503 087</p>
+                            <p class="text-[10px] text-slate-400 font-medium">Jina: MSAMI M. MSAMI</p>
+                        </div>
+                    </div>
+
+                    <!-- Control Buttons -->
+                    <div class="grid grid-cols-2 gap-4">
+                        <button onclick="closeDonateModal()"
+                            class="py-4 bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 rounded-2xl font-bold text-sm transition-all hover:bg-slate-200 dark:hover:bg-slate-600"
+                            data-i18n="close">Funga</button>
+                        <a href="https://wa.me/255746503087?text=Habari,%20nataka%20kuchangia%20Kinyolo%20POS"
+                            target="_blank"
+                            class="py-4 bg-emerald-500 text-white rounded-2xl font-bold text-sm text-center shadow-lg shadow-emerald-500/20 hover:scale-[1.02] active:scale-95 transition-all"
+                            data-i18n="confirm_help">Nitumie Maelezo</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script nonce="{{ nonce() }}">
+            function openDonateModal() { document.getElementById('donateModal').classList.remove('hidden'); }
+            function closeDonateModal() { document.getElementById('donateModal').classList.add('hidden'); }
+
+            // Handle mobile close button
+            document.getElementById('mobile-close-btn')?.addEventListener('click', function () {
+                const sidebar = document.getElementById('mobile-sidebar');
+                const overlay = document.getElementById('mobile-overlay');
+                sidebar?.classList.remove('open');
+                overlay?.classList.remove('active');
+
+                // Fixed toggle logic for sidebar consistency
+                sidebar?.classList.add('-translate-x-full');
+                sidebar?.classList.remove('translate-x-0');
+                overlay?.classList.add('hidden');
+            });
+        </script>
+        <!-- Cookie Consent Banner -->
+        <div id="cookie-banner"
+            class="fixed bottom-6 left-6 right-6 md:left-auto md:max-w-md bg-slate-900/90 backdrop-blur-xl border border-white/10 p-6 rounded-2xl shadow-2xl z-[2000] transform transition-all duration-500 translate-y-32 opacity-0">
+            <div class="flex items-start gap-4">
+                <div
+                    class="w-12 h-12 rounded-full bg-cyan-500/20 flex items-center justify-center text-cyan-400 shrink-0">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z">
+                        </path>
+                    </svg>
+                </div>
+                <div class="flex-1">
+                    <h4 class="text-white font-bold mb-1" data-i18n="cookie_title">Tunatumia Cookies</h4>
+                    <p class="text-slate-400 text-sm mb-4" data-i18n="cookie_desc">
+                        Tunatumia cookies muhimu ili kuifanya KINYOLO ifanye kazi vizuri na kwa usalama. Kwa kuendelea,
+                        unakubaliana na matumizi haya.
+                    </p>
+                    <div class="flex gap-3">
+                        <button onclick="acceptCookies()"
+                            class="flex-1 bg-gradient-to-r from-cyan-500 to-blue-600 text-white text-sm font-bold py-2 px-4 rounded-xl hover:shadow-lg hover:shadow-cyan-500/30 transition-all"
+                            data-i18n="cookie_accept">
+                            Nimekubali
+                        </button>
+                        <a href="/privacy"
+                            class="flex-1 bg-white/5 text-slate-300 text-sm font-bold py-2 px-4 rounded-xl text-center hover:bg-white/10 transition-all"
+                            data-i18n="cookie_learn">
+                            Jifunze Zaidi
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script nonce="{{ nonce() }}">
+            window.currentUserRole = "{{ current_user.role }}";
+            function acceptCookies() {
+                localStorage.setItem('kinyolo_cookies_accepted', 'true');
+                const banner = document.getElementById('cookie-banner');
+                if (banner) {
+                    banner.classList.add('translate-y-32', 'opacity-0');
+                    setTimeout(() => banner.remove(), 500);
+                }
+            }
+
+            document.addEventListener('DOMContentLoaded', function () {
+                if (!localStorage.getItem('kinyolo_cookies_accepted')) {
+                    setTimeout(() => {
+                        const banner = document.getElementById('cookie-banner');
+                        if (banner) banner.classList.remove('translate-y-32', 'opacity-0');
+                    }, 2000);
+                }
+            });
+        </script>
+</body>
+
+</html>

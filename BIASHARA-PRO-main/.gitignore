@@ -1,0 +1,64 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+
+# Virtual Environment
+venv/
+env/
+ENV/
+
+# Flask
+instance/
+*.db
+*.db-journal
+
+# Environment variables (CRITICAL - contains secrets!)
+.env
+.env.local
+.env.production
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+.cursor/
+
+# Logs
+logs/
+*.log
+server.log
+
+# Uploads & Backups
+uploads/*
+backups/*.db
+backups/*.gz
+!backups/.gitkeep
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Temporary files
+*.tmp
+*.bak
+.cache/
+startup_error.txt
+server.log
+debug_db.py
+migrate_db.py
+migrate_products.py
+migrate_saas.py
+restore_admin.py
+node_modules/
+session_data/
+tailwindcss-linux-x64

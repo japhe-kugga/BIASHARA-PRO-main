@@ -1,0 +1,128 @@
+{% extends "legal_base.html" %}
+
+{% block title %}Maswali na Majibu (FAQ){% endblock %}
+
+{% block content %}
+<style>
+    .faq-item {
+        margin-bottom: 1rem;
+        border: 1px solid var(--glass-border);
+        border-radius: 16px;
+        overflow: hidden;
+        transition: all 0.3s;
+    }
+
+    .faq-question {
+        padding: 1.5rem;
+        background: rgba(255, 255, 255, 0.02);
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-weight: 600;
+    }
+
+    .faq-answer {
+        padding: 0 1.5rem;
+        max-height: 0;
+        overflow: hidden;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        color: #94a3b8;
+        background: rgba(0, 0, 0, 0.1);
+    }
+
+    .faq-item.active {
+        border-color: var(--accent-primary);
+        background: rgba(0, 242, 255, 0.03);
+    }
+
+    .faq-item.active .faq-answer {
+        padding: 1.5rem;
+        max-height: 500px;
+    }
+
+    .faq-icon {
+        transition: transform 0.3s;
+    }
+
+    .faq-item.active .faq-icon {
+        transform: rotate(180deg);
+        color: var(--accent-primary);
+    }
+</style>
+
+<h1 class="accent-gradient">Maswali na Majibu</h1>
+<p class="text-slate-400 mb-10">Pata majibu ya haraka kwa maswali yanayoulizwa mara kwa mara kuhusu KINYOLO POS.</p>
+
+<div class="faq-list">
+    <!-- Question 1 -->
+    <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-question">
+            <span>Je, KINYOLO POS inafanya kazi bila internet?</span>
+            <svg class="w-5 h-5 faq-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+            </svg>
+        </div>
+        <div class="faq-answer">
+            Ndiyo! KINYOLO POS imejengwa kwa teknolojia inayoruhusu kuendelea kufanya mauzo hata ukiwa huna internet
+            (Offline Mode). Internet itahitajika tu pale unapotaka kusawazisha (Sync) data zako na server ili ripoti
+            zionekane kwenye simu nyingine.
+        </div>
+    </div>
+
+    <!-- Question 2 -->
+    <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-question">
+            <span>Nawezaje ku-install KINYOLO kwenye simu yangu?</span>
+            <svg class="w-5 h-5 faq-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+            </svg>
+        </div>
+        <div class="faq-answer">
+            KINYOLO ni Progressive Web App (PWA). Fungua browser yako (Chrome au Safari), ingia kwenye link ya KINYOLO,
+            kisha bonyeza "Add to Home Screen" au "Install App". Itatokea kwenye screen yako kama App nyingine yoyote.
+        </div>
+    </div>
+
+    <!-- Question 3 -->
+    <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-question">
+            <span>Data zangu ziko salama kiasi gani?</span>
+            <svg class="w-5 h-5 faq-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+            </svg>
+        </div>
+        <div class="faq-answer">
+            Tunatumia ulinzi wa daraja la kibenki (Bank-level Encryption). Pia tuna mfumo wa moja kwa moja wa kuhifadhi
+            (Backup) data zako kila sekunde, hivyo hata simu ikipotea, data zako zipo salama kwenye server yetu.
+        </div>
+    </div>
+
+    <!-- Question 4 -->
+    <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-question">
+            <span>Je, naweza kusimamia maduka mengi kwa akaunti moja?</span>
+            <svg class="w-5 h-5 faq-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+            </svg>
+        </div>
+        <div class="faq-answer">
+            Mfumo wetu ni wa multi-tenant. Unaweza kusimamia biashara tofauti kwa kutumia akaunti moja, na kila biashara
+            itakuwa na data zake zinazojitegemea (Isolation).
+        </div>
+    </div>
+</div>
+
+<script>
+    function toggleFaq(element) {
+        // Close other items
+        const items = document.querySelectorAll('.faq-item');
+        items.forEach(item => {
+            if (item !== element) item.classList.remove('active');
+        });
+
+        // Toggle current item
+        element.classList.toggle('active');
+    }
+</script>
+{% endblock %}

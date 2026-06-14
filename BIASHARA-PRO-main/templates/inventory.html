@@ -1,0 +1,1392 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 fade-in">
+    <!-- Header -->
+    <div class="mb-8">
+        <h1 class="text-3xl font-bold bg-gradient-to-r from-slate-800 to-slate-600 dark:from-white dark:to-slate-300 bg-clip-text text-transparent"
+            data-i18n="inventory_management_title">
+            Inventory Management</h1>
+        <p class="text-slate-500 dark:text-slate-400" data-i18n="inventory_management_subtitle">Manage your products,
+            suppliers, batches, and stock movements</p>
+    </div>
+
+    <!-- Tab Navigation (Modern Pill Style) -->
+    <div class="mb-6 -mx-4 px-4 sm:mx-0 sm:px-0">
+        <nav class="flex space-x-2 overflow-x-auto mobile-hide-scrollbar pb-2" aria-label="Tabs">
+            <button onclick="showInventoryTab('products')" id="tab-products" class="inventory-tab whitespace-nowrap px-4 py-2 rounded-xl font-medium text-sm transition-all duration-300 shrink-0
+                    bg-gradient-to-r from-indigo-500 to-blue-600 text-white shadow-md">
+                <svg class="w-4 h-4 inline mr-1.5 -mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
+                </svg>
+                <span data-i18n="products_tab">Products</span>
+            </button>
+            <button onclick="showInventoryTab('suppliers')" id="tab-suppliers"
+                class="inventory-tab whitespace-nowrap px-4 py-2 rounded-xl font-medium text-sm transition-all duration-300 shrink-0
+                    bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700">
+                <svg class="w-4 h-4 inline mr-1.5 -mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z">
+                    </path>
+                </svg>
+                <span data-i18n="suppliers_tab">Suppliers</span>
+            </button>
+            <button onclick="showInventoryTab('batches')" id="tab-batches"
+                class="inventory-tab whitespace-nowrap px-4 py-2 rounded-xl font-medium text-sm transition-all duration-300 shrink-0
+                    bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700">
+                <svg class="w-4 h-4 inline mr-1.5 -mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10">
+                    </path>
+                </svg>
+                <span data-i18n="batches_tab">Batches</span>
+            </button>
+            <button onclick="showInventoryTab('purchase_orders')" id="tab-purchase_orders"
+                class="inventory-tab whitespace-nowrap px-4 py-2 rounded-xl font-medium text-sm transition-all duration-300 shrink-0
+                    bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700">
+                <svg class="w-4 h-4 inline mr-1.5 -mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2">
+                    </path>
+                </svg>
+                <span data-i18n="purchase_orders_tab">Purchase Orders</span>
+            </button>
+            <button onclick="showInventoryTab('stock_adjustments')" id="tab-stock_adjustments"
+                class="inventory-tab whitespace-nowrap px-4 py-2 rounded-xl font-medium text-sm transition-all duration-300 shrink-0
+                    bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700">
+                <svg class="w-4 h-4 inline mr-1.5 -mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"></path>
+                </svg>
+                <span data-i18n="stock_adjustments_tab">Stock Adjustments</span>
+            </button>
+        </nav>
+    </div>
+
+    <!-- Tab Content: Products -->
+    <div id="content-products" class="tab-content">
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+            <h2 class="text-xl font-bold text-slate-800 dark:text-white flex items-center gap-2"
+                data-i18n="manage_products">
+                <span class="w-2 h-6 bg-gradient-to-b from-indigo-400 to-blue-500 rounded-full"></span>
+                Manage Products
+            </h2>
+            <div class="flex gap-3 w-full md:w-auto">
+                <button onclick="exportProductsInCSV()"
+                    class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 px-5 py-2.5 rounded-xl font-medium flex items-center shadow-sm transition-all duration-300 hover:bg-slate-50 dark:hover:bg-slate-700 active:scale-95">
+                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                    </svg>
+                    <span data-i18n="export">Export (CSV)</span>
+                </button>
+                {% if current_user.role == 'admin' %}
+                <button onclick="openImportModal()"
+                    class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-indigo-600 dark:text-indigo-400 px-5 py-2.5 rounded-xl font-medium flex items-center shadow-sm transition-all duration-300 hover:bg-indigo-50 dark:hover:bg-indigo-900/20 active:scale-95">
+                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
+                    </svg>
+                    <span>Import (CSV)</span>
+                </button>
+                {% endif %}
+                {% if current_user.role == 'admin' %}
+                <button onclick="openProductModal()"
+                    class="bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-700 hover:to-blue-700 text-white px-5 py-2.5 rounded-xl font-medium flex items-center shadow-md transition-all duration-300 hover:scale-105 active:scale-95">
+                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+                    </svg>
+                    <span data-i18n="add_new_product">Add New Product</span>
+                </button>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Low Stock Alert Banner -->
+        <div id="low-stock-banner" class="hidden mb-8 p-6 bg-rose-50 dark:bg-rose-900/10 border border-rose-100 dark:border-rose-900/30 rounded-3xl animate-pulse-subtle">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 bg-rose-500 text-white rounded-2xl flex items-center justify-center shadow-lg shadow-rose-500/20">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-black text-rose-800 dark:text-rose-400">Orodha ya Manunuzi (Low Stock)</h3>
+                        <p class="text-xs text-rose-600 dark:text-rose-500 font-bold uppercase tracking-widest mt-1" id="low-stock-count-text">X Bidhaa zimepungua stoo</p>
+                    </div>
+                </div>
+                <div class="flex gap-3 w-full md:w-auto">
+                    <button onclick="shareLowStockWhatsApp()" class="flex-1 md:flex-none px-6 py-3 bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl font-bold flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/20 transition-all active:scale-95 text-sm">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.414 0 .018 5.394 0 12.03c0 2.12.553 4.189 1.606 6.006L0 24l6.117-1.604a11.803 11.803 0 005.925 1.585h.005c6.635 0 12.03-5.395 12.034-12.03a11.777 11.777 0 00-3.518-8.508z"/></svg>
+                        Tuma Orodha (WhatsApp)
+                    </button>
+                </div>
+            </div>
+            <div id="low-stock-list-mini" class="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                <!-- Mini cards for low stock -->
+            </div>
+        </div>
+
+        <!-- Product Table -->
+        <div class="premium-card overflow-hidden">
+            <table class="min-w-full">
+                <thead class="bg-slate-50 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-700">
+                    <tr>
+                        <th class="px-6 py-4 text-left text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider"
+                            data-i18n="product_name">Product Name</th>
+                        <th class="px-6 py-4 text-left text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider"
+                            data-i18n="stock">Stock</th>
+                        <th class="px-6 py-4 text-left text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider"
+                            data-i18n="buy_price">Buy Price</th>
+                        <th class="px-6 py-4 text-left text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider"
+                            data-i18n="sell_price">Sell Price</th>
+                        <th class="px-6 py-4 text-left text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider"
+                            data-i18n="status">Status</th>
+                        <th class="px-6 py-4 text-right text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider"
+                            data-i18n="actions">Actions</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-700/50" id="product-list">
+                    <!-- Products will be loaded here via JS -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Tab Content: Suppliers -->
+    <div id="content-suppliers" class="tab-content hidden">
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+            <h2 class="text-xl font-bold text-slate-800 dark:text-white flex items-center gap-2"
+                data-i18n="manage_suppliers">
+                <span class="w-2 h-6 bg-gradient-to-b from-blue-400 to-indigo-500 rounded-full"></span>
+                Manage Suppliers
+            </h2>
+            <div class="flex gap-3">
+                <button onclick="exportSuppliersInCSV()"
+                    class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 px-4 py-2 rounded-lg transition flex items-center shadow-sm hover:bg-slate-50 dark:hover:bg-slate-700 active:scale-95"
+                    title="Export Suppliers to CSV">
+                    <svg class="w-5 h-5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                    </svg>
+                    <span>Export</span>
+                </button>
+                {% if current_user.role == 'admin' %}
+                <button onclick="openSupplierModal()"
+                    class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg transition">
+                    + <span data-i18n="add_supplier">Add Supplier</span>
+                </button>
+                {% endif %}
+            </div>
+        </div>
+        <div class="premium-card overflow-hidden">
+            <table class="min-w-full">
+                <thead class="bg-slate-50 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-700">
+                    <tr>
+                        <th class="px-6 py-4 text-left text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider"
+                            data-i18n="supplier_name">Supplier Name</th>
+                        <th class="px-6 py-4 text-left text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider"
+                            data-i18n="contact_person">Contact Person</th>
+                        <th class="px-6 py-4 text-left text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider"
+                            data-i18n="phone_number">Phone</th>
+                        <th class="px-6 py-4 text-left text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider"
+                            data-i18n="email">Email</th>
+                        <th class="px-6 py-4 text-right text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider"
+                            data-i18n="actions">Actions</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-700/50" id="supplier-list">
+                    <!-- Suppliers will be loaded here via JS -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Tab Content: Batches -->
+    <div id="content-batches" class="tab-content hidden">
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+            <h2 class="text-xl font-bold text-slate-800 dark:text-white flex items-center gap-2"
+                data-i18n="manage_batches">
+                <span class="w-2 h-6 bg-gradient-to-b from-purple-400 to-indigo-500 rounded-full"></span>
+                Manage Batches
+            </h2>
+            {% if current_user.role == 'admin' %}
+            <button onclick="openBatchModal()"
+                class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg transition">
+                + <span data-i18n="add_batch">Add Batch</span>
+            </button>
+            {% endif %}
+        </div>
+        <div class="premium-card overflow-hidden">
+            <table class="min-w-full">
+                <thead class="bg-slate-50 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-700">
+                    <tr>
+                        <th class="px-6 py-4 text-left text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider"
+                            data-i18n="product_name">Product</th>
+                        <th class="px-6 py-4 text-left text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider"
+                            data-i18n="supplier_name">Supplier</th>
+                        <th class="px-6 py-4 text-left text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider"
+                            data-i18n="quantity">Quantity</th>
+                        <th class="px-6 py-4 text-left text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider"
+                            data-i18n="buy_price">Buy Price</th>
+                        <th class="px-6 py-4 text-left text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Landing Cost</th>
+                        <th class="px-6 py-4 text-left text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider"
+                            data-i18n="expiry_date">Expiry Date</th>
+                        <th class="px-6 py-4 text-right text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider"
+                            data-i18n="actions">Actions</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-700/50" id="batch-list">
+                    <!-- Batches will be loaded here via JS -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Tab Content: Purchase Orders -->
+    <div id="content-purchase_orders" class="tab-content hidden">
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+            <h2 class="text-xl font-bold text-slate-800 dark:text-white flex items-center gap-2"
+                data-i18n="manage_purchase_orders">
+                <span class="w-2 h-6 bg-gradient-to-b from-amber-400 to-orange-500 rounded-full"></span>
+                Manage Purchase Orders
+            </h2>
+            {% if current_user.role == 'admin' %}
+            <button onclick="openPurchaseOrderModal()"
+                class="bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white px-5 py-2.5 rounded-xl font-medium flex items-center shadow-lg shadow-amber-500/25 transition-all duration-300 hover:scale-105 active:scale-95">
+                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+                </svg>
+                <span data-i18n="create_purchase_order">Create Purchase Order</span>
+            </button>
+            {% endif %}
+        </div>
+        <div class="premium-card overflow-hidden">
+            <table class="min-w-full">
+                <thead class="bg-slate-50 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-700">
+                    <tr>
+                        <th class="px-6 py-4 text-left text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider"
+                            data-i18n="po_id">PO ID</th>
+                        <th class="px-6 py-4 text-left text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider"
+                            data-i18n="supplier">Supplier</th>
+                        <th class="px-6 py-4 text-left text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider"
+                            data-i18n="order_date">Order Date</th>
+                        <th class="px-6 py-4 text-left text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider"
+                            data-i18n="delivery_date">Expected Delivery</th>
+                        <th class="px-6 py-4 text-left text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider"
+                            data-i18n="status">Status</th>
+                        <th class="px-6 py-4 text-right text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider"
+                            data-i18n="actions">Actions</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-700/50" id="purchase-order-list">
+                    <!-- Purchase Orders will be loaded here via JS -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Tab Content: Stock Adjustments -->
+    <div id="content-stock_adjustments" class="tab-content hidden">
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+            <h2 class="text-xl font-bold text-slate-800 dark:text-white flex items-center gap-2"
+                data-i18n="manage_stock_adjustments">
+                <span class="w-2 h-6 bg-gradient-to-b from-rose-400 to-red-500 rounded-full"></span>
+                Manage Stock Adjustments
+            </h2>
+            {% if current_user.role == 'admin' %}
+            <button onclick="openStockAdjustmentModal()"
+                class="bg-gradient-to-r from-rose-500 to-red-500 hover:from-rose-600 hover:to-red-600 text-white px-5 py-2.5 rounded-xl font-medium flex items-center shadow-lg shadow-rose-500/25 transition-all duration-300 hover:scale-105 active:scale-95">
+                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+                </svg>
+                <span data-i18n="record_stock_adjustment">Record Stock Adjustment</span>
+            </button>
+            {% endif %}
+        </div>
+        <div class="premium-card overflow-hidden">
+            <table class="min-w-full">
+                <thead class="bg-slate-50 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-700">
+                    <tr>
+                        <th class="px-6 py-4 text-left text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider"
+                            data-i18n="date">Date</th>
+                        <th class="px-6 py-4 text-left text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider"
+                            data-i18n="product_name">Product</th>
+                        <th class="px-6 py-4 text-left text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider"
+                            data-i18n="quantity_change">Change</th>
+                        <th class="px-6 py-4 text-left text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider"
+                            data-i18n="reason">Reason</th>
+                        <th class="px-6 py-4 text-left text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider"
+                            data-i18n="recorded_by">Recorded By</th>
+                        <th class="px-6 py-4 text-right text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider"
+                            data-i18n="actions">Actions</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-700/50" id="stock-adjustment-list">
+                    <!-- Stock Adjustments will be loaded here via JS -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Add/Edit Product Modal -->
+<div id="productModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-md overflow-y-auto h-full w-full hidden z-50">
+    <div
+        class="relative top-20 mx-auto p-0 border-0 w-[95%] max-w-md shadow-2xl rounded-3xl bg-white dark:bg-slate-900 overflow-hidden">
+        <div class="bg-gradient-to-r from-emerald-500 to-teal-500 px-6 py-4 flex justify-between items-center">
+            <h3 class="text-lg font-bold text-white" id="modalTitle">Add New Product</h3>
+            <button onclick="closeProductModal()" class="text-white/80 hover:text-white transition-colors">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12">
+                    </path>
+                </svg>
+            </button>
+        </div>
+        <div class="p-6">
+            <form id="productForm" onsubmit="saveProduct(event)" class="space-y-4">
+                <input type="hidden" id="productId">
+                <div>
+                    <label class="block text-slate-700 dark:text-slate-300 text-sm font-semibold mb-1"
+                        data-i18n="product_name">Product Name</label>
+                    <input type="text" id="productName"
+                        class="w-full px-4 py-2.5 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-emerald-500 bg-slate-50 dark:bg-slate-800 dark:text-white transition-all outline-none"
+                        required>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-slate-700 dark:text-slate-300 text-sm font-semibold mb-1"
+                            data-i18n="buy_price">Buy Price</label>
+                        <input type="number" id="buyPrice" step="0.01"
+                            class="w-full px-4 py-2.5 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-emerald-500 bg-slate-50 dark:bg-slate-800 dark:text-white transition-all outline-none"
+                            required>
+                    </div>
+                    <div>
+                        <label class="block text-slate-700 dark:text-slate-300 text-sm font-semibold mb-1"
+                            data-i18n="sell_price">Sell Price</label>
+                        <input type="number" id="sellPrice" step="0.01"
+                            class="w-full px-4 py-2.5 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-emerald-500 bg-slate-50 dark:bg-slate-800 dark:text-white transition-all outline-none"
+                            required>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-slate-700 dark:text-slate-300 text-sm font-semibold mb-1"
+                            data-i18n="stock_qty">Stock Qty</label>
+                        <input type="number" id="stock" step="0.01"
+                            class="w-full px-4 py-2.5 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-emerald-500 bg-slate-50 dark:bg-slate-800 dark:text-white transition-all outline-none"
+                            required>
+                    </div>
+                    <div>
+                        <label class="block text-slate-700 dark:text-slate-300 text-sm font-semibold mb-1"
+                            data-i18n="unit">Unit</label>
+                        <select id="productUnit"
+                            class="w-full px-4 py-2.5 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-emerald-500 bg-slate-50 dark:bg-slate-800 dark:text-white transition-all outline-none">
+                            <option value="pcs" data-i18n="unit_pcs">Pcs (Kipande)</option>
+                            <option value="kg" data-i18n="unit_kg">kg (Kilogram)</option>
+                            <option value="liter" data-i18n="unit_liter">Liter</option>
+                            <option value="mfuko" data-i18n="unit_mfuko">Mfuko</option>
+                            <option value="box" data-i18n="unit_box">Box</option>
+                        </select>
+                    </div>
+                </div>
+                <div
+                    class="flex items-center gap-3 bg-emerald-50 dark:bg-emerald-900/20 p-4 rounded-2xl border border-emerald-100 dark:border-emerald-900/30">
+                    <input type="checkbox" id="allowDecimal"
+                        class="w-5 h-5 text-emerald-600 rounded-lg focus:ring-emerald-500 dark:bg-slate-800 dark:border-slate-700">
+                    <div>
+                        <label for="allowDecimal" class="block text-emerald-800 dark:text-emerald-300 text-xs font-bold"
+                            data-i18n="allow_decimal">Ruhusu Desimali (Mauzo ya Pointi)</label>
+                        <p class="text-[10px] text-emerald-600 dark:text-emerald-400" data-i18n="allow_decimal_hint">
+                            Washa kama bidhaa hii inakatika (mfano: nusu kilo).</p>
+                    </div>
+                </div>
+                <div class="flex justify-end gap-3 pt-4">
+                    <button type="button" onclick="closeProductModal()"
+                        class="px-6 py-2.5 text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-white font-medium transition-colors"
+                        data-i18n="cancel">Cancel</button>
+                    <button type="submit"
+                        class="px-8 py-2.5 bg-gradient-to-r from-emerald-500 to-teal-500 text-white rounded-xl font-bold shadow-lg shadow-emerald-500/25 hover:scale-105 active:scale-95 transition-all outline-none"
+                        data-i18n="save_product">Save Product</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Add/Edit Supplier Modal -->
+<div id="supplierModal"
+    class="fixed inset-0 bg-slate-900/60 backdrop-blur-md overflow-y-auto h-full w-full hidden z-50">
+    <div
+        class="relative top-20 mx-auto p-0 border-0 w-[95%] max-w-md shadow-2xl rounded-3xl bg-white dark:bg-slate-900 overflow-hidden">
+        <div class="bg-gradient-to-r from-blue-500 to-indigo-500 px-6 py-4 flex justify-between items-center">
+            <h3 class="text-lg font-bold text-white" data-i18n="add_new_supplier_title">Add New Supplier</h3>
+            <button onclick="closeSupplierModal()" class="text-white/80 hover:text-white transition-colors">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12">
+                    </path>
+                </svg>
+            </button>
+        </div>
+        <div class="p-6">
+            <form id="supplierForm" onsubmit="saveSupplier(event)" class="space-y-4">
+                <input type="hidden" id="supplierId">
+                <div>
+                    <label class="block text-slate-700 dark:text-slate-300 text-sm font-semibold mb-1"
+                        data-i18n="supplier_name">Supplier Name</label>
+                    <input type="text" id="supplierName"
+                        class="w-full px-4 py-2.5 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-blue-500 bg-slate-50 dark:bg-slate-800 dark:text-white transition-all outline-none"
+                        required>
+                </div>
+                <div>
+                    <label class="block text-slate-700 dark:text-slate-300 text-sm font-semibold mb-1"
+                        data-i18n="contact_person">Contact Person</label>
+                    <input type="text" id="contactPerson"
+                        class="w-full px-4 py-2.5 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-blue-500 bg-slate-50 dark:bg-slate-800 dark:text-white transition-all outline-none">
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-slate-700 dark:text-slate-300 text-sm font-semibold mb-1"
+                            data-i18n="phone_number">Phone Number</label>
+                        <input type="text" id="supplierPhone"
+                            class="w-full px-4 py-2.5 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-blue-500 bg-slate-50 dark:bg-slate-800 dark:text-white transition-all outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-slate-700 dark:text-slate-300 text-sm font-semibold mb-1"
+                            data-i18n="email">Email</label>
+                        <input type="email" id="supplierEmail"
+                            class="w-full px-4 py-2.5 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-blue-500 bg-slate-50 dark:bg-slate-800 dark:text-white transition-all outline-none">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-slate-700 dark:text-slate-300 text-sm font-semibold mb-1"
+                        data-i18n="address">Address</label>
+                    <textarea id="supplierAddress"
+                        class="w-full px-4 py-2.5 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-blue-500 bg-slate-50 dark:bg-slate-800 dark:text-white transition-all outline-none"
+                        rows="2"></textarea>
+                </div>
+                <div class="flex justify-end gap-3 pt-4">
+                    <button type="button" onclick="closeSupplierModal()"
+                        class="px-6 py-2.5 text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-white font-medium transition-colors"
+                        data-i18n="cancel">Cancel</button>
+                    <button type="submit"
+                        class="px-8 py-2.5 bg-gradient-to-r from-blue-500 to-indigo-500 text-white rounded-xl font-bold shadow-lg shadow-blue-500/25 hover:scale-105 active:scale-95 transition-all outline-none"
+                        data-i18n="save_supplier">Save Supplier</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Add/Edit Batch Modal -->
+<div id="batchModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-md overflow-y-auto h-full w-full hidden z-50">
+    <div
+        class="relative top-20 mx-auto p-0 border-0 w-[95%] max-w-md shadow-2xl rounded-3xl bg-white dark:bg-slate-900 overflow-hidden">
+        <div class="bg-gradient-to-r from-purple-500 to-indigo-500 px-6 py-4 flex justify-between items-center">
+            <h3 class="text-lg font-bold text-white" id="batchModalTitle" data-i18n="add_new_batch">Add New Batch</h3>
+            <button onclick="closeBatchModal()" class="text-white/80 hover:text-white transition-colors">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12">
+                    </path>
+                </svg>
+            </button>
+        </div>
+        <div class="p-6">
+            <form id="batchForm" onsubmit="saveBatch(event)" class="space-y-4">
+                <input type="hidden" id="batchId">
+                <div>
+                    <label class="block text-slate-700 dark:text-slate-300 text-sm font-semibold mb-1"
+                        data-i18n="product">Product</label>
+                    <select id="batchProductId"
+                        class="w-full px-4 py-2.5 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-purple-500 bg-slate-50 dark:bg-slate-800 dark:text-white transition-all outline-none"
+                        required>
+                        <option value="">-- Select Product --</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-slate-700 dark:text-slate-300 text-sm font-semibold mb-1"
+                        data-i18n="supplier">Supplier (Optional)</label>
+                    <select id="batchSupplierId"
+                        class="w-full px-4 py-2.5 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-purple-500 bg-slate-50 dark:bg-slate-800 dark:text-white transition-all outline-none">
+                        <option value="" data-i18n="select_supplier_option">-- Select Supplier --</option>
+                    </select>
+                </div>
+                <div class="grid grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-slate-700 dark:text-slate-300 text-sm font-semibold mb-1"
+                            data-i18n="quantity">Quantity</label>
+                        <input type="number" id="batchQuantity" step="0.01"
+                            class="w-full px-4 py-2.5 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-purple-500 bg-slate-50 dark:bg-slate-800 dark:text-white transition-all outline-none"
+                            required>
+                    </div>
+                    <div>
+                        <label class="block text-slate-700 dark:text-slate-300 text-sm font-semibold mb-1"
+                            data-i18n="buy_price">Buy Price</label>
+                        <input type="number" id="batchBuyPrice" step="0.01"
+                            class="w-full px-4 py-2.5 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-purple-500 bg-slate-50 dark:bg-slate-800 dark:text-white transition-all outline-none"
+                            required>
+                    </div>
+                    <div>
+                        <label class="block text-slate-700 dark:text-slate-300 text-[10px] font-bold uppercase tracking-tighter mb-1"
+                            data-i18n="landing_cost">Landing Cost</label>
+                        <input type="number" id="batchLandingCost" step="0.01" value="0"
+                            class="w-full px-4 py-2.5 border border-amber-200 dark:border-amber-800/50 rounded-xl focus:ring-2 focus:ring-amber-500 bg-amber-50/30 dark:bg-amber-900/10 dark:text-white transition-all outline-none"
+                            placeholder="Fuel/Transport">
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-slate-700 dark:text-slate-300 text-sm font-semibold mb-1"
+                            data-i18n="batch_number">Batch Number</label>
+                        <input type="text" id="batchNumber"
+                            class="w-full px-4 py-2.5 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-purple-500 bg-slate-50 dark:bg-slate-800 dark:text-white transition-all outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-slate-700 dark:text-slate-300 text-sm font-semibold mb-1"
+                            data-i18n="selling_price">New Sell Price</label>
+                        <input type="number" id="batchSellingPrice" step="0.01"
+                            class="w-full px-4 py-2.5 border border-emerald-200 dark:border-emerald-800/50 rounded-xl focus:ring-2 focus:ring-emerald-500 bg-emerald-50/50 dark:bg-emerald-900/10 dark:text-emerald-300 transition-all outline-none font-bold"
+                            placeholder="Update price">
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-slate-700 dark:text-slate-300 text-sm font-semibold mb-1"
+                            data-i18n="manufacture_date">Mfg Date</label>
+                        <input type="date" id="manufactureDate"
+                            class="w-full px-4 py-2.5 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-purple-500 bg-slate-50 dark:bg-slate-800 dark:text-white transition-all outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-slate-700 dark:text-slate-300 text-sm font-semibold mb-1"
+                            data-i18n="expiry_date">Expiry Date</label>
+                        <input type="date" id="expiryDate"
+                            class="w-full px-4 py-2.5 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-purple-500 bg-slate-50 dark:bg-slate-800 dark:text-white transition-all outline-none">
+                    </div>
+                </div>
+                <div class="flex justify-end gap-3 pt-4">
+                    <button type="button" onclick="closeBatchModal()"
+                        class="px-6 py-2.5 text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-white font-medium transition-colors"
+                        data-i18n="cancel">Cancel</button>
+                    <button type="submit"
+                        class="px-8 py-2.5 bg-gradient-to-r from-purple-500 to-indigo-500 text-white rounded-xl font-bold shadow-lg shadow-purple-500/25 hover:scale-105 active:scale-95 transition-all outline-none"
+                        data-i18n="save_batch">Save Batch</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Add/Edit Purchase Order Modal -->
+<div id="purchaseOrderModal"
+    class="fixed inset-0 bg-slate-900/60 backdrop-blur-md overflow-y-auto h-full w-full hidden z-50">
+    <div
+        class="relative top-10 mx-auto p-0 border-0 w-[95%] max-w-2xl shadow-2xl rounded-3xl bg-white dark:bg-slate-900 overflow-hidden">
+        <div class="bg-gradient-to-r from-amber-500 to-orange-500 px-6 py-4 flex justify-between items-center">
+            <h3 class="text-lg font-bold text-white" id="poModalTitle" data-i18n="create_purchase_order">Create Purchase
+                Order</h3>
+            <button onclick="closePurchaseOrderModal()" class="text-white/80 hover:text-white transition-colors">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12">
+                    </path>
+                </svg>
+            </button>
+        </div>
+        <div class="p-6">
+            <form id="purchaseOrderForm" onsubmit="savePurchaseOrder(event)" class="space-y-4">
+                <input type="hidden" id="purchaseOrderId">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-slate-700 dark:text-slate-300 text-sm font-semibold mb-1"
+                            data-i18n="supplier">Supplier</label>
+                        <select id="poSupplierId"
+                            class="w-full px-4 py-2.5 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-amber-500 bg-slate-50 dark:bg-slate-800 dark:text-white transition-all outline-none"
+                            required>
+                            <option value="" data-i18n="select_supplier_option">-- Select Supplier --</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-slate-700 dark:text-slate-300 text-sm font-semibold mb-1"
+                            data-i18n="expected_delivery_date">Exp. Delivery Date</label>
+                        <input type="date" id="expectedDeliveryDate"
+                            class="w-full px-4 py-2.5 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-amber-500 bg-slate-50 dark:bg-slate-800 dark:text-white transition-all outline-none">
+                    </div>
+                </div>
+
+                <div class="border-t border-slate-100 dark:border-slate-800 pt-4">
+                    <h4 class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-3">Order Items</h4>
+                    <div id="po-items-container" class="space-y-3 mb-4 max-h-[300px] overflow-y-auto px-1">
+                        <!-- Purchase Order Items will be added here -->
+                        <div
+                            class="flex gap-2 items-end po-item bg-slate-50 dark:bg-slate-800/50 p-3 rounded-2xl border border-slate-100 dark:border-slate-700/50">
+                            <div class="flex-1">
+                                <label class="block text-slate-500 text-[10px] font-bold uppercase mb-1"
+                                    data-i18n="product">Product</label>
+                                <select
+                                    class="w-full px-3 py-2 border border-slate-200 dark:border-slate-700 rounded-lg dark:bg-slate-800 dark:text-white po-product-select outline-none focus:ring-1 focus:ring-amber-500"
+                                    required>
+                                    <option value="" data-i18n="select_product_option">-- Product --</option>
+                                </select>
+                            </div>
+                            <div class="w-24">
+                                <label class="block text-slate-500 text-[10px] font-bold uppercase mb-1"
+                                    data-i18n="quantity">Qty</label>
+                                <input type="number" step="0.01"
+                                    class="w-full px-3 py-2 border border-slate-200 dark:border-slate-700 rounded-lg dark:bg-slate-800 dark:text-white po-quantity-input outline-none focus:ring-1 focus:ring-amber-500"
+                                    required>
+                            </div>
+                            <button type="button" onclick="removePoItem(this)"
+                                class="p-2 text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-900/20 rounded-lg transition-colors">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-4v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16">
+                                    </path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    <button type="button" onclick="addPoItem()"
+                        class="w-full py-2 border-2 border-dashed border-slate-200 dark:border-slate-700 rounded-xl text-slate-400 hover:text-amber-500 hover:border-amber-500/50 transition-all font-medium text-sm flex items-center justify-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+                        </svg>
+                        <span data-i18n="add_item">Add Another Item</span>
+                    </button>
+                </div>
+
+                <div class="flex justify-end gap-3 pt-6 border-t border-slate-100 dark:border-slate-800">
+                    <button type="button" onclick="closePurchaseOrderModal()"
+                        class="px-6 py-2.5 text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-white font-medium transition-colors"
+                        data-i18n="cancel">Cancel</button>
+                    <button type="submit"
+                        class="px-8 py-2.5 bg-gradient-to-r from-amber-500 to-orange-500 text-white rounded-xl font-bold shadow-lg shadow-amber-500/25 hover:scale-105 active:scale-95 transition-all outline-none"
+                        data-i18n="save_purchase_order">Save Order</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Record Stock Adjustment Modal -->
+<div id="stockAdjustmentModal"
+    class="fixed inset-0 bg-slate-900/60 backdrop-blur-md overflow-y-auto h-full w-full hidden z-50">
+    <div
+        class="relative top-20 mx-auto p-0 border-0 w-[95%] max-w-md shadow-2xl rounded-3xl bg-white dark:bg-slate-900 overflow-hidden">
+        <div class="bg-gradient-to-r from-rose-500 to-red-500 px-6 py-4 flex justify-between items-center">
+            <h3 class="text-lg font-bold text-white" data-i18n="record_stock_adjustment_title">Record Stock Adjustment
+            </h3>
+            <button onclick="closeStockAdjustmentModal()" class="text-white/80 hover:text-white transition-colors">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12">
+                    </path>
+                </svg>
+            </button>
+        </div>
+        <div class="p-6">
+            <form id="stockAdjustmentForm" onsubmit="saveStockAdjustment(event)" class="space-y-4">
+                <input type="hidden" id="stockAdjustmentId">
+                <div>
+                    <label class="block text-slate-700 dark:text-slate-300 text-sm font-semibold mb-1"
+                        data-i18n="product">Product</label>
+                    <select id="adjustmentProductId"
+                        class="w-full px-4 py-2.5 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-rose-500 bg-slate-50 dark:bg-slate-800 dark:text-white transition-all outline-none"
+                        required>
+                        <option value="">-- Select Product --</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-slate-700 dark:text-slate-300 text-sm font-semibold mb-1"
+                        data-i18n="quantity_change">Quantity Change (+/-)</label>
+                    <input type="number" id="quantityChange" step="0.01"
+                        class="w-full px-4 py-2.5 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-rose-500 bg-slate-50 dark:bg-slate-800 dark:text-white transition-all outline-none font-bold text-lg"
+                        required>
+                    <p class="text-[10px] text-slate-400 mt-1">Tumia (-) kupunguza, mfano: -10</p>
+                </div>
+                <div>
+                    <label class="block text-slate-700 dark:text-slate-300 text-sm font-semibold mb-1"
+                        data-i18n="reason">Reason (Sababu)</label>
+                    <textarea id="adjustmentReason"
+                        class="w-full px-4 py-2.5 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-rose-500 bg-slate-50 dark:bg-slate-800 dark:text-white transition-all outline-none"
+                        rows="2" required></textarea>
+                </div>
+                <div class="flex justify-end gap-3 pt-4">
+                    <button type="button" onclick="closeStockAdjustmentModal()"
+                        class="px-6 py-2.5 text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-white font-medium transition-colors"
+                        data-i18n="cancel">Cancel</button>
+                    <button type="submit"
+                        class="px-8 py-2.5 bg-gradient-to-r from-rose-500 to-red-500 text-white rounded-xl font-bold shadow-lg shadow-rose-500/25 hover:scale-105 active:scale-95 transition-all outline-none"
+                        data-i18n="save_adjustment">Save Adjustment</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+<!-- Bulk Import Modal -->
+<div id="importModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-md overflow-y-auto h-full w-full hidden z-50">
+    <div class="relative top-20 mx-auto p-0 border-0 w-[95%] max-w-md shadow-2xl rounded-3xl bg-white dark:bg-slate-900 overflow-hidden">
+        <div class="bg-gradient-to-r from-indigo-500 to-purple-500 px-6 py-4 flex justify-between items-center">
+            <h3 class="text-lg font-bold text-white">Import Products (CSV)</h3>
+            <button onclick="closeImportModal()" class="text-white/80 hover:text-white transition-colors">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+        </div>
+        <div class="p-6">
+            <div class="mb-6 p-4 bg-slate-50 dark:bg-slate-800/50 rounded-2xl border border-slate-100 dark:border-slate-700/50 text-xs text-slate-600 dark:text-slate-400">
+                <p class="font-bold text-slate-800 dark:text-slate-200 mb-2 uppercase tracking-widest text-[10px]">Maelekezo:</p>
+                <ul class="list-disc ml-4 space-y-1">
+                    <li>Tumia file lenye format ya **CSV**.</li>
+                    <li>Vichwa vya habari (Headers) lazima viwe: `Name`, `Buy Price`, `Sell Price`, `Stock`, `Unit`.</li>
+                    <li>Kama jina la bidhaa tayari lipo, mfumo utaongeza stoo (WAC) na ku-update bei.</li>
+                </ul>
+            </div>
+            <form id="importForm" onsubmit="handleImport(event)" class="space-y-4">
+                <div class="group relative">
+                    <input type="file" id="importFile" accept=".csv" required
+                        onchange="document.getElementById('fileNameDisplay').innerText = this.files[0].name"
+                        class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10">
+                    <div class="border-2 border-dashed border-slate-200 dark:border-slate-700 rounded-2xl p-8 text-center group-hover:border-indigo-500 transition-all bg-slate-50/50 dark:bg-slate-800/30">
+                        <svg class="w-10 h-10 text-slate-400 mx-auto mb-3 group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
+                        </svg>
+                        <p class="text-sm font-bold text-slate-500 dark:text-slate-400" id="fileNameDisplay">Bonyeza hapa kuchagua CSV File</p>
+                    </div>
+                </div>
+                <div class="flex justify-end gap-3 pt-4">
+                    <button type="button" onclick="closeImportModal()"
+                        class="px-6 py-2.5 text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-white font-medium transition-colors">Cancel</button>
+                    <button type="submit" id="submitImport"
+                        class="px-8 py-2.5 bg-gradient-to-r from-indigo-500 to-purple-500 text-white rounded-xl font-bold shadow-lg shadow-indigo-500/25 hover:scale-105 active:scale-95 transition-all outline-none">
+                        Anza Ku-import
+                    </button>
+                </div>
+            </form>
+        </div>
+{% endblock %}
+
+{% block scripts %}
+<script nonce="{{ nonce() }}">
+    document.addEventListener('DOMContentLoaded', () => {
+        showInventoryTab('products');
+    });
+
+    function showInventoryTab(tabName) {
+        // Hide all tab contents
+        document.querySelectorAll('.tab-content').forEach(tab => tab.classList.add('hidden'));
+
+        // Deactivate all tab buttons
+        document.querySelectorAll('.inventory-tab').forEach(btn => {
+            btn.classList.remove('bg-gradient-to-r', 'from-indigo-500', 'to-blue-600', 'text-white', 'shadow-md');
+            btn.classList.add('bg-slate-100', 'dark:bg-slate-800', 'text-slate-600', 'dark:text-slate-300');
+        });
+
+        // Activate selected tab button
+        const activeBtn = document.getElementById(`tab-${tabName}`);
+        if (activeBtn) {
+            activeBtn.classList.remove('bg-slate-100', 'dark:bg-slate-800', 'text-slate-600', 'dark:text-slate-300');
+            activeBtn.classList.add('bg-gradient-to-r', 'from-indigo-500', 'to-blue-600', 'text-white', 'shadow-md');
+        }
+
+        // Show content
+        const content = document.getElementById(`content-${tabName}`);
+        if (content) content.classList.remove('hidden');
+
+        // Load data for the tab
+        loadInventoryData(tabName);
+    }
+
+    async function loadInventoryData(type) {
+        try {
+            const response = await fetch(`/api/${type}`);
+            let data = await response.json();
+            data = data.items || data;
+
+            if (type === 'products') renderProducts(data);
+            else if (type === 'suppliers') renderSuppliers(data);
+            else if (type === 'batches') renderBatches(data);
+            else if (type === 'purchase_orders') renderPurchaseOrders(data);
+            else if (type === 'stock_adjustments') renderStockAdjustments(data);
+        } catch (error) {
+            console.error(`Error loading ${type}:`, error);
+        }
+    }
+
+    function exportProductsInCSV() {
+        window.location.href = '/api/products/export';
+    }
+
+    function exportSuppliersInCSV() {
+        window.location.href = '/api/suppliers/export';
+    }
+
+    // --- Product Functions ---
+    function openProductModal() {
+        try {
+            openModal();
+        } catch (e) {
+            console.error("openProductModal error:", e);
+            document.getElementById('productModal').classList.remove('hidden');
+        }
+    }
+    function closeProductModal() { closeModal(); }
+
+    let allProductsData = [];
+    function renderProducts(products) {
+        allProductsData = products;
+        const tbody = document.getElementById('product-list');
+        const lowStockBanner = document.getElementById('low-stock-banner');
+        const lowStockListMini = document.getElementById('low-stock-list-mini');
+        const lowStockCountText = document.getElementById('low-stock-count-text');
+        
+        tbody.innerHTML = '';
+        if (lowStockListMini) lowStockListMini.innerHTML = '';
+        
+        let lowStockCount = 0;
+        
+        products.forEach(p => {
+            const isLow = p.stock <= p.low_stock_threshold;
+            if (isLow) {
+                lowStockCount++;
+                if (lowStockListMini) {
+                    lowStockListMini.innerHTML += `
+                        <div class="bg-white/50 dark:bg-slate-800/50 p-3 rounded-xl border border-rose-100 dark:border-rose-900/20 flex justify-between items-center group">
+                            <div>
+                                <div class="font-black text-slate-800 dark:text-white text-xs">${p.name}</div>
+                                <div class="text-[10px] text-rose-500 font-bold">Baki: ${p.stock} ${p.unit}</div>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-[9px] text-slate-400 font-bold uppercase tracking-widest">Bei ya Jumla</div>
+                                <div class="text-sm font-black text-slate-700 dark:text-slate-300">${formatCurrency(p.buy_price)}</div>
+                            </div>
+                        </div>
+                    `;
+                }
+            }
+
+            const row = `
+                <tr class="transition-colors hover:bg-gray-50 dark:hover:bg-gray-700 group">
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <div class="font-bold text-slate-800 dark:text-white">${p.name}</div>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-300">
+                        <span class="font-black ${isLow ? 'text-rose-500 underline decoration-wavy' : ''}">${p.stock}</span> 
+                        <span class="text-[10px] text-gray-400 font-bold uppercase tracking-widest">${p.unit}</span>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap font-bold text-slate-500 dark:text-slate-400">
+                        ${formatCurrency(p.buy_price)}
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap font-bold text-emerald-600 dark:text-emerald-400">
+                        ${formatCurrency(p.sell_price)}
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        ${isLow
+                    ? `<span class="px-2.5 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider bg-rose-100 text-rose-800 dark:bg-rose-900/40 dark:text-rose-200 border border-rose-200 dark:border-rose-800">LOW STOCK</span>`
+                    : `<span class="px-2.5 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-200 border border-emerald-200 dark:border-emerald-800">OK</span>`}
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                        ${window.currentUserRole === 'admin' ? `
+                        <div class="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                            <button onclick="editProduct(${p.id})" class="p-2 bg-indigo-50 dark:bg-indigo-900/20 text-indigo-600 rounded-lg hover:bg-indigo-600 hover:text-white transition-all">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+                            </button>
+                            <button onclick="deleteProduct(${p.id})" class="p-2 bg-rose-50 dark:bg-rose-900/20 text-rose-600 rounded-lg hover:bg-rose-600 hover:text-white transition-all">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-4v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                            </button>
+                        </div>
+                        ` : '-'}
+                    </td>
+                </tr>
+            `;
+            tbody.innerHTML += row;
+        });
+
+        if (lowStockCount > 0) {
+            if (lowStockBanner) lowStockBanner.classList.remove('hidden');
+            if (lowStockCountText) lowStockCountText.innerText = `${lowStockCount} Bidhaa zimepungua stoo`;
+        } else {
+            if (lowStockBanner) lowStockBanner.classList.add('hidden');
+        }
+    }
+
+    async function shareLowStockWhatsApp() {
+        const lowStock = allProductsData.filter(p => p.stock <= p.low_stock_threshold);
+        if (lowStock.length === 0) return;
+
+        // Settings for WhatsApp
+        const settingsRes = await fetch('/api/settings');
+        const settings = await settingsRes.json();
+        const adminWhatsApp = settings.admin_whatsapp || "";
+
+        let msg = `*ORODHA YA MANUNUZI (LOW STOCK) - ${new Date().toLocaleDateString()}*%0A`;
+        msg += `-----------------------------------%0A`;
+        
+        let totalEst = 0;
+        lowStock.forEach(p => {
+            const need = Math.max(10, p.low_stock_threshold * 2); 
+            const est = need * p.buy_price;
+            totalEst += est;
+            msg += `▫️ *${p.name}*%0A`;
+            msg += `   - Baki: ${p.stock} ${p.unit}%0A`;
+            msg += `   - Msambazaji: ${p.last_supplier_name || 'N/A'} (${p.last_supplier_phone || '-'})%0A`;
+            msg += `   - Bei ya Jumla: ${formatCurrency(p.buy_price)}%0A`;
+            msg += `   - Hitaji: ${need} (Est: ${formatCurrency(est)})%0A%0A`;
+        });
+        
+        msg += `-----------------------------------%0A`;
+        msg += `💰 *Makadirio ya Bajeti:* ${formatCurrency(totalEst)}%0A`;
+        msg += `_Imetolewa kupitia BIASHARA POS_`;
+
+        const url = adminWhatsApp ? 
+                    `https://wa.me/${adminWhatsApp}?text=${msg}` : 
+                    `https://wa.me/?text=${msg}`;
+        window.open(url, '_blank');
+    }
+
+    // --- Supplier Functions ---
+    function openSupplierModal() {
+        document.getElementById('supplierForm').reset();
+        document.getElementById('supplierId').value = '';
+        document.getElementById('supplierModal').classList.remove('hidden');
+    }
+    function closeSupplierModal() { document.getElementById('supplierModal').classList.add('hidden'); }
+    async function saveSupplier(event) {
+        event.preventDefault();
+        const id = document.getElementById('supplierId').value;
+        const data = {
+            name: document.getElementById('supplierName').value,
+            contact_person: document.getElementById('contactPerson').value,
+            phone: document.getElementById('supplierPhone').value,
+            email: document.getElementById('supplierEmail').value,
+            address: document.getElementById('supplierAddress').value
+        };
+        const method = id ? 'PUT' : 'POST';
+        const url = id ? `/api/suppliers/${id}` : '/api/suppliers';
+
+        try {
+            const res = await fetch(url, {
+                method: method,
+                headers: { 
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': getCsrfToken()
+                },
+                body: JSON.stringify(data)
+            });
+            if (res.ok) {
+                closeSupplierModal();
+                loadInventoryData('suppliers');
+            } else {
+                const err = await res.json();
+                alert(t('save_failed') + ": " + (err.error || "Unknown error"));
+            }
+        } catch (e) {
+            console.error(e);
+            alert(t('network_error'));
+        }
+    }
+    async function editSupplier(id) {
+        const res = await fetch('/api/suppliers');
+        const sData = await res.json();
+        const suppliers = sData.items || sData;
+        const s = suppliers.find(x => x.id === id);
+        if (s) {
+            document.getElementById('supplierId').value = s.id;
+            document.getElementById('supplierName').value = s.name;
+            document.getElementById('contactPerson').value = s.contact_person || '';
+            document.getElementById('supplierPhone').value = s.phone || '';
+            document.getElementById('supplierEmail').value = s.email || '';
+            document.getElementById('supplierAddress').value = s.address || '';
+            document.getElementById('supplierModal').classList.remove('hidden');
+        }
+    }
+    async function deleteSupplier(id) {
+        if (confirm(t('delete_confirm'))) {
+            await fetch(`/api/suppliers/${id}`, { 
+                method: 'DELETE',
+                headers: { 'X-CSRFToken': getCsrfToken() }
+            });
+            loadInventoryData('suppliers');
+        }
+    }
+    function renderSuppliers(suppliers) {
+        const tbody = document.getElementById('supplier-list');
+        tbody.innerHTML = '';
+        suppliers.forEach(s => {
+            const row = `
+                <tr>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 dark:text-white">${s.name}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">${s.contact_person || '-'}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">${s.phone || '-'}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">${s.email || '-'}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                        ${window.currentUserRole === 'admin' ? `
+                        <button onclick="editSupplier(${s.id})" class="text-indigo-600 hover:text-indigo-900 mr-3">${t('edit')}</button>
+                        <button onclick="deleteSupplier(${s.id})" class="text-red-600 hover:text-red-900">${t('delete')}</button>
+                        ` : '-'}
+                    </td>
+                </tr>
+            `;
+            tbody.innerHTML += row;
+        });
+    }
+
+    // --- Batch Functions ---
+    async function openBatchModal() {
+        document.getElementById('batchModal').classList.remove('hidden');
+        const form = document.getElementById('batchForm');
+        if (form) form.reset();
+        document.getElementById('batchId').value = '';
+
+        try {
+            const [pRes, sRes] = await Promise.all([
+                fetch('/api/products'),
+                fetch('/api/suppliers')
+            ]);
+            const pData = await pRes.json();
+            const sData = await sRes.json();
+            const products = pData.items || pData;
+            const suppliers = sData.items || sData;
+
+            const pSelect = document.getElementById('batchProductId');
+            pSelect.innerHTML = `<option value="">-- ${t('select_product')} --</option>`;
+            products.forEach(p => pSelect.innerHTML += `<option value="${p.id}">${p.name}</option>`);
+
+            const sSelect = document.getElementById('batchSupplierId');
+            sSelect.innerHTML = `<option value="">-- ${t('select_supplier')} --</option>`;
+            suppliers.forEach(s => sSelect.innerHTML += `<option value="${s.id}">${s.name}</option>`);
+        } catch (e) {
+            console.error("openBatchModal error:", e);
+            alert(t('network_error'));
+        }
+    }
+    function closeBatchModal() { document.getElementById('batchModal').classList.add('hidden'); }
+    async function saveBatch(event) {
+        event.preventDefault();
+        const id = document.getElementById('batchId').value;
+        const data = {
+            product_id: parseInt(document.getElementById('batchProductId').value),
+            supplier_id: document.getElementById('batchSupplierId').value ? parseInt(document.getElementById('batchSupplierId').value) : null,
+            quantity: parseFloat(document.getElementById('batchQuantity').value),
+            buy_price: parseFloat(document.getElementById('batchBuyPrice').value),
+            landing_cost: parseFloat(document.getElementById('batchLandingCost').value || 0),
+            selling_price: document.getElementById('batchSellingPrice').value ? parseFloat(document.getElementById('batchSellingPrice').value) : null,
+            batch_number: document.getElementById('batchNumber').value,
+            manufacture_date: document.getElementById('manufactureDate').value,
+            expiry_date: document.getElementById('expiryDate').value
+        };
+        const method = id ? 'PUT' : 'POST';
+        const url = id ? `/api/batches/${id}` : '/api/batches';
+
+        try {
+            const res = await fetch(url, {
+                method: method,
+                headers: { 
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': getCsrfToken()
+                },
+                body: JSON.stringify(data)
+            });
+            if (res.ok) {
+                closeBatchModal();
+                loadInventoryData('batches');
+            } else {
+                const err = await res.json();
+                alert(t('save_failed') + ": " + (err.error || "Unknown error"));
+            }
+        } catch (e) {
+            console.error(e);
+            alert(t('network_error'));
+        }
+    }
+    async function deleteBatch(id) {
+        if (confirm(t('delete_confirm'))) {
+            await fetch(`/api/batches/${id}`, { 
+                method: 'DELETE',
+                headers: { 'X-CSRFToken': getCsrfToken() }
+            });
+            loadInventoryData('batches');
+        }
+    }
+    function renderBatches(batches) {
+        const tbody = document.getElementById('batch-list');
+        tbody.innerHTML = '';
+        batches.forEach(b => {
+            const row = `
+                <tr>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 dark:text-white">${b.product_name}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">${b.supplier_name || '-'}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">${b.quantity}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">${formatCurrency(b.buy_price)}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-amber-600 dark:text-amber-400 font-bold">${formatCurrency(b.landing_cost || 0)}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">${b.expiry_date || '-'}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                        ${window.currentUserRole === 'admin' ? `
+                        <button onclick="deleteBatch(${b.id})" class="text-red-600 hover:text-red-900">${t('delete')}</button>
+                        ` : '-'}
+                    </td>
+                </tr>
+            `;
+            tbody.innerHTML += row;
+        });
+    }
+
+    // --- Purchase Order Functions ---
+    async function openPurchaseOrderModal() {
+        document.getElementById('purchaseOrderModal').classList.remove('hidden');
+        const form = document.getElementById('purchaseOrderForm');
+        if (form) form.reset();
+        document.getElementById('purchaseOrderId').value = '';
+        document.getElementById('po-items-container').innerHTML = '';
+
+        try {
+            const [sRes, pRes] = await Promise.all([
+                fetch('/api/suppliers'),
+                fetch('/api/products')
+            ]);
+            const sData = await sRes.json();
+            const pData = await pRes.json();
+            const suppliers = sData.items || sData;
+            const products = pData.items || pData;
+            window._poProducts = products; // Cache for addPoItem
+
+            const sSelect = document.getElementById('poSupplierId');
+            sSelect.innerHTML = `<option value="">-- ${t('select_supplier')} --</option>`;
+            suppliers.forEach(s => sSelect.innerHTML += `<option value="${s.id}">${s.name}</option>`);
+
+            addPoItem();
+        } catch (e) {
+            console.error("openPurchaseOrderModal error:", e);
+            alert(t('network_error'));
+            addPoItem(); // Try to add item anyway
+        }
+    }
+    function closePurchaseOrderModal() { document.getElementById('purchaseOrderModal').classList.add('hidden'); }
+    function addPoItem() {
+        const products = window._poProducts || [];
+        const container = document.getElementById('po-items-container');
+        const div = document.createElement('div');
+        div.className = 'flex gap-2 items-end po-item';
+        div.innerHTML = `
+            <div class="flex-1">
+                <select class="w-full px-3 py-2 border dark:border-gray-600 rounded-lg dark:bg-gray-700 dark:text-white po-product-select" required>
+                    <option value="">-- ${t('product')} --</option>
+                    ${products.map(p => `<option value="${p.id}">${p.name}</option>`).join('')}
+                </select>
+            </div>
+            <div class="w-24">
+                <input type="number" step="0.01" placeholder="${t('qty')}" class="w-full px-3 py-2 border dark:border-gray-600 rounded-lg dark:bg-gray-700 dark:text-white po-quantity-input" required>
+            </div>
+            <button type="button" onclick="removePoItem(this)" class="p-2 text-red-600 hover:bg-red-50 rounded-lg">×</button>
+        `;
+        container.appendChild(div);
+    }
+    function removePoItem(btn) { btn.closest('.po-item').remove(); }
+    async function savePurchaseOrder(event) {
+        event.preventDefault();
+        const items = [];
+        document.querySelectorAll('.po-item').forEach(row => {
+            const pid = row.querySelector('.po-product-select').value;
+            const qty = row.querySelector('.po-quantity-input').value;
+            if (pid && qty) {
+                items.push({
+                    product_id: parseInt(pid),
+                    ordered_quantity: parseFloat(qty)
+                });
+            }
+        });
+
+        if (items.length === 0) {
+            alert(t('no_items_in_cart') || "Please add at least one item");
+            return;
+        }
+
+        const data = {
+            supplier_id: parseInt(document.getElementById('poSupplierId').value),
+            expected_delivery_date: document.getElementById('expectedDeliveryDate').value,
+            items: items
+        };
+
+        try {
+            const res = await fetch('/api/purchase_orders', {
+                method: 'POST',
+                headers: { 
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': getCsrfToken()
+                },
+                body: JSON.stringify(data)
+            });
+            if (res.ok) {
+                closePurchaseOrderModal();
+                loadInventoryData('purchase_orders');
+            } else {
+                const err = await res.json();
+                alert(t('save_failed') + ": " + (err.error || "Unknown error"));
+            }
+        } catch (e) {
+            console.error(e);
+            alert(t('network_error'));
+        }
+    }
+    function renderPurchaseOrders(pos) {
+        const tbody = document.getElementById('purchase-order-list');
+        tbody.innerHTML = '';
+        pos.forEach(po => {
+            const row = `
+                <tr>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 dark:text-white">#${po.id}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">${po.supplier_name}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">${new Date(po.order_date).toLocaleDateString()}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">${po.expected_delivery_date || '-'}</td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <span class="px-2 py-1 text-xs font-bold rounded-full ${po.status === 'received' ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800'}">
+                            ${t(po.status)}
+                        </span>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                        ${window.currentUserRole === 'admin' ? `
+                        ${po.status === 'ordered' ? `<button onclick="updatePOStatus(${po.id}, 'received')" class="text-green-600 hover:text-green-900 mr-3">${t('receive')}</button>` : ''}
+                        <button onclick="deletePO(${po.id})" class="text-red-600 hover:text-red-900">${t('delete')}</button>
+                        ` : '-'}
+                    </td>
+                </tr>
+            `;
+            tbody.innerHTML += row;
+        });
+    }
+    async function updatePOStatus(id, status) {
+        await fetch(`/api/purchase_orders/${id}`, {
+            method: 'PUT',
+            headers: { 
+                'Content-Type': 'application/json',
+                'X-CSRFToken': getCsrfToken()
+            },
+            body: JSON.stringify({ status: status })
+        });
+        loadInventoryData('purchase_orders');
+    }
+    async function deletePO(id) {
+        if (confirm(t('delete_confirm'))) {
+            await fetch(`/api/purchase_orders/${id}`, { 
+                method: 'DELETE',
+                headers: { 'X-CSRFToken': getCsrfToken() }
+            });
+            loadInventoryData('purchase-orders');
+        }
+    }
+
+    // --- Stock Adjustment Functions ---
+    async function openStockAdjustmentModal() {
+        document.getElementById('stockAdjustmentModal').classList.remove('hidden');
+        const form = document.getElementById('stockAdjustmentForm');
+        if (form) form.reset();
+
+        try {
+            const pRes = await fetch('/api/products');
+            const pData = await pRes.json();
+            const products = pData.items || pData;
+            const pSelect = document.getElementById('adjustmentProductId');
+            pSelect.innerHTML = `<option value="">-- ${t('select_product')} --</option>`;
+            products.forEach(p => pSelect.innerHTML += `<option value="${p.id}">${p.name}</option>`);
+        } catch (e) {
+            console.error("openStockAdjustmentModal error:", e);
+            alert(t('network_error'));
+        }
+    }
+    function closeStockAdjustmentModal() { document.getElementById('stockAdjustmentModal').classList.add('hidden'); }
+    async function saveStockAdjustment(event) {
+        event.preventDefault();
+        const data = {
+            product_id: parseInt(document.getElementById('adjustmentProductId').value),
+            quantity_change: parseFloat(document.getElementById('quantityChange').value),
+            reason: document.getElementById('adjustmentReason').value
+        };
+        try {
+            const res = await fetch('/api/stock_adjustments', {
+                method: 'POST',
+                headers: { 
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': getCsrfToken()
+                },
+                body: JSON.stringify(data)
+            });
+            if (res.ok) {
+                closeStockAdjustmentModal();
+                loadInventoryData('stock_adjustments');
+            } else {
+                const err = await res.json();
+                alert(t('save_failed') + ": " + (err.error || "Unknown error"));
+            }
+        } catch (e) {
+            console.error(e);
+            alert(t('network_error'));
+        }
+    }
+    function renderStockAdjustments(adjs) {
+        const tbody = document.getElementById('stock-adjustment-list');
+        tbody.innerHTML = '';
+        adjs.forEach(a => {
+            const row = `
+                <tr>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">${new Date(a.date).toLocaleString()}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 dark:text-white">${a.product_name}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm font-bold ${a.quantity_change > 0 ? 'text-green-600' : 'text-red-600'}">
+                        ${a.quantity_change > 0 ? '+' : ''}${a.quantity_change}
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">${a.reason}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">${a.user_name}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                        <span class="text-gray-300">-</span>
+                    </td>
+                </tr>
+            `;
+            tbody.innerHTML += row;
+        });
+    }
+    // --- Import Functions ---
+    function openImportModal() {
+        document.getElementById('importModal').classList.remove('hidden');
+        document.getElementById('importForm').reset();
+        document.getElementById('fileNameDisplay').innerText = "Bonyeza hapa kuchagua CSV File";
+    }
+    function closeImportModal() { document.getElementById('importModal').classList.add('hidden'); }
+    async function handleImport(event) {
+        event.preventDefault();
+        const fileInput = document.getElementById('importFile');
+        if (!fileInput.files.length) return;
+
+        const formData = new FormData();
+        formData.append('file', fileInput.files[0]);
+
+        const submitBtn = document.getElementById('submitImport');
+        submitBtn.disabled = true;
+        submitBtn.innerText = "Inapakia...";
+
+        try {
+            const res = await fetch('/api/products/import', {
+                method: 'POST',
+                headers: { 'X-CSRFToken': getCsrfToken() },
+                body: formData
+            });
+            const result = await res.json();
+            if (res.ok) {
+                alert(result.message);
+                closeImportModal();
+                loadInventoryData('products');
+            } else {
+                alert("Import imeshindikana: " + (result.error || "Unknown error"));
+            }
+        } catch (e) {
+            console.error(e);
+            alert("Network error wakati wa kupakia file.");
+        } finally {
+            submitBtn.disabled = false;
+            submitBtn.innerText = "Anza Ku-import";
+        }
+    }
+
+</script>
+{% endblock %}

@@ -1,0 +1,2076 @@
+<!DOCTYPE html>
+<html lang="sw">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="/static/images/favicon.svg" type="image/svg+xml">
+    <title>KINYOLO POS - Mapinduzi ya Biashara Yako Tanzania</title>
+    <!-- SEO Meta Tags -->
+    <meta name="description"
+        content="KINYOLO POS ni mfumo bora wa SaaS POS Tanzania kwa ajili ya kusimamia mauzo, stoo, na biashara za Lodge, Hall, na Special Hire. Rahisisha biashara yako leo.">
+    <meta name="keywords"
+        content="KINYOLO, POS Tanzania, Mfumo wa mauzo, Biashara kidigitali, Lodge management, Hall booking Tanzania, Special Hire Arusha">
+    <meta name="author" content="KINYOLO Group">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://kinyolo.co.tz/">
+    <meta property="og:title" content="KINYOLO POS - Revolutionary Business Management">
+    <meta property="og:description"
+        content="Simamia mauzo, stoo, na ripoti zako kitalaam. Mfumo bora wa SaaS POS Tanzania.">
+    <meta property="og:image" content="/static/images/social_preview.png">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://kinyolo.co.tz/">
+    <meta property="twitter:title" content="KINYOLO POS - Revolutionary Business Management">
+    <meta property="twitter:description"
+        content="Simamia mauzo, stoo, na ripoti zako kitalaam. Mfumo bora wa SaaS POS Tanzania.">
+    <meta property="twitter:image" content="/static/images/social_preview.png">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+    <style nonce="{{ nonce() }}">
+        :root {
+            --cyan-primary: #00F2FF;
+            --cyan-glow: rgba(0, 242, 255, 0.5);
+            --violet-accent: #7D2AE8;
+            --deep-dark: #050A10;
+            --glass-bg: rgba(255, 255, 255, 0.07);
+            /* Increased slightly for Firefox */
+            --glass-border: rgba(255, 255, 255, 0.15);
+            --text-main: #E2E8F0;
+            --text-dim: #94A3B8;
+            --white: #FFFFFF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--deep-dark);
+            background-image:
+                radial-gradient(circle at 20% 20%, rgba(0, 242, 255, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at 80% 80%, rgba(125, 42, 232, 0.05) 0%, transparent 40%);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Navbar */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(5, 10, 16, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 1.2rem 0;
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--white);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-box {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--cyan-primary), var(--violet-accent));
+            border-radius: 8px;
+            display: grid;
+            place-items: center;
+            box-shadow: 0 0 20px var(--cyan-glow);
+            font-weight: 800;
+            color: var(--white);
+            font-size: 1.2rem;
+            user-select: none;
+        }
+
+        .svg-icon {
+            width: 24px;
+            height: 24px;
+            fill: currentColor;
+            display: inline-block;
+            vertical-align: middle;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dim);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--cyan-primary);
+        }
+
+        .lang-switcher {
+            display: flex;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 50px;
+            padding: 2px;
+            gap: 2px;
+        }
+
+        .lang-btn {
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: var(--text-dim);
+            border: none;
+            background: transparent;
+        }
+
+        .lang-btn.active {
+            background: var(--cyan-primary);
+            color: var(--deep-dark);
+        }
+
+        .nav-cta {
+            background: var(--white);
+            color: var(--deep-dark);
+            padding: 0.7rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 242, 255, 0.3);
+            background: var(--cyan-primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 12rem 0 6rem;
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 20%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, var(--cyan-glow) 0%, transparent 70%);
+            z-index: -1;
+            filter: blur(80px);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(0, 242, 255, 0.1);
+            border: 1px solid rgba(0, 242, 255, 0.2);
+            color: var(--cyan-primary);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            line-height: 1.1;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(to right, #fff, #94a3b8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-dim);
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .btn {
+            padding: 1rem 2.2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--cyan-primary), #00A3FF);
+            color: var(--deep-dark);
+            box-shadow: 0 4px 25px var(--cyan-glow);
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 35px var(--cyan-glow);
+        }
+
+        .btn-secondary {
+            border: 1px solid var(--glass-border);
+            color: var(--white);
+            background: var(--glass-bg);
+            backdrop-filter: blur(5px);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--white);
+        }
+
+        /* App buttons */
+        .store-btns {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .store-btn {
+            background: #000;
+            border: 1px solid var(--glass-border);
+            padding: 0.6rem 1.2rem;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .store-btn:hover {
+            border-color: var(--cyan-primary);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .store-btn i {
+            font-size: 1.8rem;
+            color: var(--white);
+        }
+
+        .store-btn .btn-label {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.1;
+        }
+
+        .store-btn .btn-label small {
+            font-size: 0.6rem;
+            color: var(--text-dim);
+            text-transform: uppercase;
+        }
+
+        .store-btn .btn-label span {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--white);
+        }
+
+        /* Abstract Visual */
+        .visual-container {
+            position: relative;
+            width: 100%;
+            height: 500px;
+        }
+
+        .floating-card {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 2rem;
+            width: 300px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        .stat-circle {
+            width: 300px;
+            height: 300px;
+            border: 2px dashed rgba(0, 242, 255, 0.2);
+            border-radius: 50%;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from {
+                transform: translate(-50%, -50%) rotate(0deg);
+            }
+
+            to {
+                transform: translate(-50%, -50%) rotate(360deg);
+            }
+        }
+
+        /* Features Section */
+        .section-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .section-header h2 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .hero-features-grid {
+            margin-top: 3rem;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            max-width: 650px;
+        }
+
+        .hero-feature-item {
+            display: flex;
+            gap: 1.25rem;
+            align-items: flex-start;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .hero-feature-item:hover {
+            background: rgba(255, 255, 255, 0.07);
+            transform: translateY(-3px);
+            border-color: var(--cyan-primary);
+        }
+
+        .premium-icon-wrapper {
+            padding: 0.75rem;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .premium-icon-wrapper svg {
+            width: 20px !important;
+            height: 20px !important;
+        }
+
+        .h-feat-text h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--white);
+            margin: 0 0 0.25rem 0;
+        }
+
+        .h-feat-text p {
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            margin: 0;
+            line-height: 1.4;
+        }
+
+        .features {
+            padding: 8rem 0;
+            position: relative;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2.5rem;
+        }
+
+        .feature-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            padding: 3rem 2.5rem;
+            border-radius: 32px;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card:hover {
+            border-color: var(--cyan-primary);
+            background: rgba(0, 242, 255, 0.02);
+            transform: translateY(-10px);
+        }
+
+        .feature-icon {
+            font-size: 2.2rem;
+            color: var(--cyan-primary);
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .feature-card h3 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card p {
+            color: var(--text-dim);
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+
+        /* About Section */
+        .about {
+            padding: 8rem 0;
+            background: rgba(255, 255, 255, 0.01);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 2rem;
+            line-height: 1.2;
+        }
+
+        .about-text p {
+            font-size: 1.1rem;
+            color: var(--text-dim);
+            margin-bottom: 1.5rem;
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .stat-item h4 {
+            font-size: 2.2rem;
+            color: var(--cyan-primary);
+            font-weight: 800;
+        }
+
+        .stat-item p {
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        /* Ecosystem / Ads Section - Horizontal Marquee with Images */
+        .ecosystem {
+            padding: 8rem 0;
+            overflow: hidden;
+        }
+
+        .ads-container {
+            width: 100%;
+            position: relative;
+            mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+            -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+            padding: 2rem 0;
+        }
+
+        .ads-track {
+            display: flex;
+            gap: 2rem;
+            width: max-content;
+            animation: scrollHorizontal 30s linear infinite;
+        }
+
+        .ads-track:hover {
+            animation-play-state: paused;
+        }
+
+        @keyframes scrollHorizontal {
+            from {
+                transform: translateX(0);
+            }
+
+            to {
+                transform: translateX(-50%);
+            }
+        }
+
+        .ad-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            display: flex;
+            flex-direction: column;
+            width: 380px;
+            flex-shrink: 0;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .ad-card:hover {
+            border-color: var(--cyan-primary);
+            background: rgba(255, 255, 255, 0.05);
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .ad-img-box {
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .ad-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .ad-card:hover .ad-img-box img {
+            transform: scale(1.1);
+        }
+
+        .ad-img-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--cyan-primary);
+            color: var(--deep-dark);
+            padding: 0.3rem 0.8rem;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .ad-info {
+            padding: 1.5rem;
+        }
+
+        .ad-info h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--white);
+        }
+
+        .ad-info p {
+            color: var(--text-dim);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .ad-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid var(--glass-border);
+            padding-top: 1rem;
+        }
+
+        .ad-loc {
+            font-size: 0.8rem;
+            color: var(--cyan-primary);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .ad-btn {
+            font-size: 0.8rem;
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* Testimonials Section */
+        .testimonials {
+            padding: 8rem 0;
+            background: rgba(125, 42, 232, 0.01);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .testi-item {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            padding: 2.5rem;
+            border-radius: 32px;
+            position: relative;
+        }
+
+        .testi-item::before {
+            content: '“';
+            position: absolute;
+            top: 1rem;
+            right: 2rem;
+            font-size: 4rem;
+            opacity: 0.1;
+            font-family: serif;
+            color: var(--cyan-primary);
+        }
+
+        .testi-text {
+            font-style: italic;
+            margin-bottom: 2rem;
+            color: var(--text-main);
+        }
+
+        .testi-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .author-box {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--violet-accent), #9D63FF);
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            font-weight: 700;
+            color: var(--white);
+        }
+
+        .author-info h5 {
+            font-size: 1rem;
+            margin: 0;
+            color: var(--white);
+        }
+
+        .author-info small {
+            color: var(--text-dim);
+        }
+
+        /* Footer */
+        footer {
+            padding: 6rem 0 3rem;
+            border-top: 1px solid var(--glass-border);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr repeat(3, 1fr);
+            gap: 4rem;
+            margin-bottom: 4rem;
+        }
+
+        .footer-logo p {
+            margin-top: 1.5rem;
+            color: var(--text-dim);
+            max-width: 300px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            color: var(--white);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-icon:hover {
+            background: var(--cyan-primary);
+            color: var(--deep-dark);
+            border-color: var(--cyan-primary);
+            transform: translateY(-5px);
+        }
+
+        /* Footer app store links */
+        .footer-apps {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            margin-top: 1rem;
+        }
+
+        .footer-apps .store-btn {
+            padding: 0.4rem 0.8rem;
+            border-radius: 8px;
+        }
+
+        .footer-apps .store-btn i {
+            font-size: 1.4rem;
+        }
+
+        .footer-apps .store-btn .btn-label span {
+            font-size: 0.85rem;
+        }
+
+        .footer-col h5 {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            color: var(--white);
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col li {
+            margin-bottom: 1rem;
+        }
+
+        .footer-col a {
+            text-decoration: none;
+            color: var(--text-dim);
+            transition: color 0.3s ease;
+            cursor: pointer;
+        }
+
+        .footer-col a:hover {
+            color: var(--cyan-primary);
+        }
+
+        .copyright {
+            padding-top: 3rem;
+            border-top: 1px solid var(--glass-border);
+            text-align: center;
+            color: var(--text-dim);
+            font-size: 0.9rem;
+        }
+
+        /* Modals */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(5, 10, 16, 0.95);
+            backdrop-filter: blur(20px);
+            overflow-y: auto;
+        }
+
+        .modal-content {
+            background: var(--glass-bg);
+            margin: 5% auto;
+            padding: 3rem;
+            border: 1px solid var(--glass-border);
+            width: 80%;
+            max-width: 800px;
+            border-radius: 32px;
+            position: relative;
+            color: var(--text-main);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            font-size: 2rem;
+            color: var(--text-dim);
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .close-modal:hover {
+            color: var(--white);
+        }
+
+        .modal h2 {
+            margin-bottom: 2rem;
+            color: var(--cyan-primary);
+        }
+
+        .modal h3 {
+            margin: 1.5rem 0 1rem;
+            color: var(--white);
+        }
+
+        .modal p {
+            margin-bottom: 1rem;
+            color: var(--text-dim);
+            line-height: 1.8;
+        }
+
+        /* Reveal animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Browser Mockup */
+        .browser-mockup {
+            width: 100%;
+            max-width: 600px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5), 0 0 30px var(--cyan-glow);
+            position: relative;
+        }
+
+        .browser-header {
+            height: 30px;
+            background: rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            padding: 0 1rem;
+            gap: 6px;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        .dot.red {
+            background: #FF5F56;
+        }
+
+        .dot.yellow {
+            background: #FFBD2E;
+        }
+
+        .dot.green {
+            background: #27C93F;
+        }
+
+        .browser-content {
+            aspect-ratio: 16 / 10;
+            background: var(--deep-dark);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .browser-content video,
+        .browser-content img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .play-overlay {
+            position: absolute;
+            inset: 0;
+            display: grid;
+            place-items: center;
+            background: rgba(0, 0, 0, 0.2);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            cursor: pointer;
+        }
+
+        .browser-mockup:hover .play-overlay {
+            opacity: 1;
+        }
+
+        .play-btn {
+            width: 60px;
+            height: 60px;
+            background: var(--cyan-primary);
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            color: var(--deep-dark);
+            font-size: 1.5rem;
+            box-shadow: 0 0 20px var(--cyan-glow);
+            transition: transform 0.3s ease;
+        }
+
+        .play-btn:hover {
+            transform: scale(1.1);
+        }
+
+        /* Simulated Dashboard UI */
+        .sim-dash {
+            width: 100%;
+            height: 100%;
+            display: grid;
+            grid-template-columns: 60px 1fr;
+            background: #0A121D;
+            color: white;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .sim-sidebar {
+            background: #050A10;
+            border-right: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 1rem 0;
+            gap: 1.5rem;
+        }
+
+        .sim-nav-item {
+            width: 30px;
+            height: 30px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 6px;
+        }
+
+        .sim-nav-item.active {
+            background: var(--cyan-primary);
+            box-shadow: 0 0 10px var(--cyan-glow);
+        }
+
+        .sim-main {
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .sim-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .sim-title {
+            height: 12px;
+            width: 100px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+        }
+
+        .sim-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .sim-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .sim-value {
+            height: 10px;
+            width: 40px;
+            background: var(--cyan-primary);
+            border-radius: 2px;
+            opacity: 0.8;
+        }
+
+        .sim-label {
+            height: 6px;
+            width: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 2px;
+        }
+
+        .sim-chart-box {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: flex-end;
+            padding: 10px;
+            gap: 8px;
+        }
+
+        .sim-bar {
+            flex: 1;
+            background: linear-gradient(to top, var(--violet-accent), var(--cyan-primary));
+            border-radius: 4px 4px 0 0;
+            opacity: 0.6;
+        }
+
+        /* Floating WhatsApp */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 60px;
+            height: 60px;
+            background: #25D366;
+            color: white;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            font-size: 2rem;
+            box-shadow: 0 10px 25px rgba(37, 211, 102, 0.4);
+            z-index: 1000;
+            text-decoration: none;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1) rotate(15deg);
+            box-shadow: 0 15px 35px rgba(37, 211, 102, 0.5);
+        }
+
+        .whatsapp-float::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: inherit;
+            z-index: -1;
+            animation: pulse-green 2s infinite;
+        }
+
+        @keyframes pulse-green {
+            0% {
+                transform: scale(0.95);
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7);
+            }
+
+            70% {
+                transform: scale(1);
+                box-shadow: 0 0 0 15px rgba(37, 211, 102, 0);
+            }
+
+            100% {
+                transform: scale(0.95);
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+
+            .hero p {
+                margin: 0 auto 2.5rem;
+            }
+
+            .hero-btns {
+                justify-content: center;
+            }
+
+            .store-btns {
+                justify-content: center;
+            }
+
+            .features-grid,
+            .testimonials-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .ad-card {
+                width: 320px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+
+            .features-grid,
+            .footer-grid,
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                gap: 2rem;
+            }
+
+            .ad-card {
+                width: 300px;
+            }
+
+            .store-btns {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .modal-content {
+                width: 95%;
+                padding: 2rem;
+                margin: 10% auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="container nav-content">
+            <a href="{{ url_for('main.index') }}" class="logo">
+                <div class="logo-box">K</div>
+                KINYOLO
+            </a>
+            <ul class="nav-links">
+                <li><a href="#features" data-t="nav_features">Huduma</a></li>
+                <li><a href="#about" data-t="nav_about">Kuhusu</a></li>
+                <li><a href="#ecosystem" data-t="nav_ecosystem">Biashara Zetu</a></li>
+                <li><a href="#testimonials" data-t="nav_testimonials">Maoni</a></li>
+                <li><a href="{{ url_for('auth.login') }}" data-t="nav_login">Ingia</a></li>
+                <li>
+                    <div class="lang-switcher">
+                        <button class="lang-btn active" id="langBtnSw">SW</button>
+                        <button class="lang-btn" id="langBtnEn">EN</button>
+                    </div>
+                </li>
+            </ul>
+            <a href="{{ url_for('auth.login', tab='register') }}" class="nav-cta" data-t="nav_cta">Anza Sasa</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-text">
+                    <span class="badge" data-t="hero_badge">SaaS POS Iliyoboreshwa zaidi</span>
+                    <h1 id="hero_title">Simamia Biashara Yako Kwa <span style="color: var(--cyan-primary)">Akili.</span>
+                    </h1>
+                    <p data-t="hero_desc">KINYOLO POS inakupa uwezo wa kusimamia mauzo, stoo, na wahasibu wako ukiwa
+                        popote duniani. Rahisi kutumia, haraka, na salama 100%.</p>
+                        <div class="hero-btns reveal">
+                            <a href="{{ url_for('auth.login', tab='register') }}" class="btn btn-primary"
+                                data-t="hero_cta_primary">Jaribu Bure</a>
+                            <a href="#features" class="btn btn-secondary" data-t="hero_cta_secondary">Tazama Zaidi</a>
+                        </div>
+
+                        <!-- Restore Premium Hero Features -->
+                        <div class="hero-features-grid reveal">
+                            <div class="hero-feature-item">
+                                <div class="premium-icon-wrapper" style="background: rgba(0, 242, 255, 0.1); color: var(--cyan-primary);">
+                                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                                </div>
+                                <div class="h-feat-text">
+                                    <h4 data-t="feature_fast">Haraka & Salama</h4>
+                                    <p data-t="feature_fast_desc">Inafanya kazi bila intaneti na inatunza data salama.</p>
+                                </div>
+                            </div>
+                            <div class="hero-feature-item">
+                                <div class="premium-icon-wrapper" style="background: rgba(125, 42, 232, 0.1); color: #9D63FF;">
+                                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 002 2h2a2 2 0 002-2z"></path></svg>
+                                </div>
+                                <div class="h-feat-text">
+                                    <h4 data-t="feature_track">Fuatilia Mapato</h4>
+                                    <p data-t="feature_track_desc">Ona faida na hasara yako kwa wakati halisi.</p>
+                                </div>
+                            </div>
+                            <div class="hero-feature-item">
+                                <div class="premium-icon-wrapper" style="background: rgba(16, 185, 129, 0.1); color: #10b981;">
+                                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path></svg>
+                                </div>
+                                <div class="h-feat-text">
+                                    <h4 data-t="feature_stock">Taarifa za Stoo</h4>
+                                    <p data-t="feature_stock_desc">Pata taarifa bidhaa zikiwa zinakaribia kwisha.</p>
+                                </div>
+                            </div>
+                            <div class="hero-feature-item">
+                                <div class="premium-icon-wrapper" style="background: rgba(0, 242, 255, 0.1); color: var(--cyan-primary);">
+                                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
+                                </div>
+                                <div class="h-feat-text">
+                                    <h4 data-t="feature_mobile">Tumia Kwenye Simu</h4>
+                                    <p data-t="feature_mobile_desc">Tumia kwenye simu yako au kompyuta yoyote.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="store-btns reveal" style="margin-top: 2rem;">
+                        <a href="https://play.google.com/store/apps/details?id=com.kinyolo.pos" class="store-btn">
+                            <svg class="svg-icon" viewBox="0 0 512 512">
+                                <path
+                                    d="M325.3 234.3L104.2 13l285 161c16.8 9.5 22.5 30.8 12.7 47.7-2.6 4.5-6.3 8.2-10.8 10.8l-65.8 41.8zM47 32.5c-2.8 5.4-4.2 11.4-4.2 17.5v412c0 6.1 1.4 12.1 4.2 17.5l222-222L47 32.5zM389.2 338.2c9.8 16.9 4.1 38.2-12.7 47.7l-285 161 221.1-221 76.6 52.3zM354.1 275.6l59 38.8c12.1 8 16 23.6 8.9 35.8-2.6 4.5-6.4 8.3-10.8 10.8l-57.1 32L282 280.9l72.1-5.3z" />
+                            </svg>
+                            <div class="btn-label">
+                                <small>Get it on</small>
+                                <span>Google Play</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                <div class="visual-container">
+                    <div class="stat-circle"></div>
+                    <div class="floating-card" style="top: 10%; right: 10%">
+                        <div class="f-card-content">
+                            <div class="premium-icon-wrapper" style="background: rgba(0, 242, 255, 0.1); color: var(--cyan-primary);">
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                            </div>
+                            <div>
+                                <small style="color: var(--text-dim)" data-t="stat_sales_label">Mauzo ya Leo</small>
+                                <div style="font-weight: 800; font-size: 1.2rem">Tsh 1,250,000</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="floating-card" style="bottom: 10%; left: 0; animation-delay: 1s">
+                        <div class="f-card-content">
+                            <div class="premium-icon-wrapper" style="background: rgba(125, 42, 232, 0.1); color: #9D63FF;">
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path></svg>
+                            </div>
+                            <div>
+                                <small style="color: var(--text-dim)" data-t="stat_stock_label">Stoo Chini</small>
+                                <div style="font-weight: 800; font-size: 1.2rem" data-t="stat_stock_value">Bidhaa 5 Muhimu</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-text reveal">
+                    <h2 data-t="about_title">Kuipa Biashara Yako Mabawa ya Kidigitali</h2>
+                    <p data-t="about_desc1">KINYOLO ilizaliwa kutokana na hitaji la kurahisisha mifumo ya biashara
+                        nchini Tanzania. Lengo letu ni kuhakikisha kila mjasiriamali anapata uwezo wa kusimamia mauzo na
+                        stoo kwa weledi bila gharama kubwa.</p>
+                    <p data-t="about_desc2">Tunatumia teknolojia ya kisasa zaidi kuhakikisha usalama wa data zako,
+                        kukuwezesha kupata ripoti sahihi popote ulipo duniani, na kuongeza ufanisi wa wafanyakazi wako.
+                    </p>
+                    <div class="about-stats">
+                        <div class="stat-item">
+                            <h4>100+</h4>
+                            <p data-t="stat_clients">Wateja Walioridhika</p>
+                        </div>
+                        <div class="stat-item">
+                            <h4>99.9%</h4>
+                            <p data-t="stat_uptime">Uhakika wa System</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-visual reveal" style="transition-delay: 0.2s">
+                    <div class="browser-mockup">
+                        <div class="browser-header">
+                            <div class="dot red"></div>
+                            <div class="dot yellow"></div>
+                            <div class="dot green"></div>
+                        </div>
+                        <div class="browser-content">
+                            <!-- Simulated Dashboard UI -->
+                            <div class="sim-dash">
+                                <div class="sim-sidebar">
+                                    <div class="sim-nav-item active"></div>
+                                    <div class="sim-nav-item"></div>
+                                    <div class="sim-nav-item"></div>
+                                    <div class="sim-nav-item"></div>
+                                </div>
+                                <div class="sim-main">
+                                    <div class="sim-header">
+                                        <div class="sim-title"></div>
+                                    </div>
+                                    <div class="sim-grid">
+                                        <div class="sim-card">
+                                            <div class="sim-value"></div>
+                                            <div class="sim-label"></div>
+                                        </div>
+                                        <div class="sim-card">
+                                            <div class="sim-value" style="background:var(--violet-accent)"></div>
+                                            <div class="sim-label"></div>
+                                        </div>
+                                        <div class="sim-card">
+                                            <div class="sim-value"></div>
+                                            <div class="sim-label"></div>
+                                        </div>
+                                    </div>
+                                    <div class="sim-chart-box">
+                                        <div class="sim-bar" style="height: 40%"></div>
+                                        <div class="sim-bar" style="height: 70%"></div>
+                                        <div class="sim-bar" style="height: 55%"></div>
+                                        <div class="sim-bar" style="height: 90%"></div>
+                                        <div class="sim-bar" style="height: 65%"></div>
+                                        <div class="sim-bar" style="height: 80%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Video Demo (Graceful fallback) -->
+                            <video id="demoVideo" poster="/static/images/dashboard_preview.png" playsinline loop muted>
+                                <source src="/static/video/kinyolo_demo.mp4" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                            <script nonce="{{ nonce() }}">
+                                document.getElementById('demoVideo').addEventListener('error', function() {
+                                    console.warn('[BIASHARA] Demo video not found, using poster as fallback.');
+                                    this.style.display = 'none';
+                                    const playBtn = document.getElementById('playOverlay');
+                                    if (playBtn) playBtn.style.display = 'none';
+                                }, true);
+                            </script>
+                            <div class="play-overlay" id="playOverlay">
+                                <div class="play-btn">
+                                    <svg viewBox="0 0 24 24" fill="currentColor" style="width:24px;height:24px">
+                                        <path d="M5 3l14 9-14 9V3z"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2 data-t="features_title">Huduma Zetu za Kidigitali</h2>
+                <p data-t="features_subtitle">Kila unachohitaji kukuza biashara yako kipo sehemu moja.</p>
+            </div>
+
+            <!-- Restore Premium 3-Card section -->
+            <div class="premium-grid reveal" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-bottom: 4rem;">
+                <div class="premium-card" style="background: rgba(255,255,255,0.03); border: 1px solid var(--glass-border); border-radius: 24px; padding: 2rem; text-align: center; transition: all 0.3s ease;">
+                    <div style="background: var(--gradient-primary); width: 80px; height: 80px; border-radius: 20px; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; box-shadow: 0 0 30px var(--cyan-glow);">
+                        <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                    <h3 style="color: var(--white); margin-bottom: 0.5rem;" data-t="premium_feat1">Miamala Sahihi</h3>
+                    <p style="color: var(--text-dim); font-size: 0.9rem;">Mauzo yote yanakaguliwa kwa usahihi wa 100%.</p>
+                </div>
+                <div class="premium-card" style="background: rgba(255,255,255,0.03); border: 1px solid var(--glass-border); border-radius: 24px; padding: 2rem; text-align: center; transition: all 0.3s ease;">
+                    <div style="background: var(--gradient-secondary); width: 80px; height: 80px; border-radius: 20px; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; box-shadow: 0 0 30px rgba(125, 42, 232, 0.4);">
+                        <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path></svg>
+                    </div>
+                    <h3 style="color: var(--white); margin-bottom: 0.5rem;" data-t="premium_feat2">Meneja wa Stoo</h3>
+                    <p style="color: var(--text-dim); font-size: 0.9rem;">Udhibiti kamili wa mzigo unaoingia na kutoka.</p>
+                </div>
+                <div class="premium-card" style="background: rgba(255,255,255,0.03); border: 1px solid var(--glass-border); border-radius: 24px; padding: 2rem; text-align: center; transition: all 0.3s ease;">
+                    <div style="background: var(--gradient-accent); width: 80px; height: 80px; border-radius: 20px; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; box-shadow: 0 0 30px rgba(255, 0, 229, 0.3);">
+                        <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 002 2h2a2 2 0 002-2z"></path></svg>
+                    </div>
+                    <h3 style="color: var(--white); margin-bottom: 0.5rem;" data-t="premium_feat3">Ripoti za Uhakika</h3>
+                    <p style="color: var(--text-dim); font-size: 0.9rem;">Ripoti zenye uchambuzi wa kina wa faida.</p>
+                </div>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card reveal" style="transition-delay: 0.1s">
+                    <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round"
+                        style="width:40px; height:40px; margin-bottom:1.5rem; color:var(--cyan-primary)">
+                        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                    </svg>
+                    <h3 data-t="feat1_title">Mauzo ya Haraka</h3>
+                    <p data-t="feat1_desc">Maliza mauzo kwa sekunde chache ukitumia system iliyoboreshwa kwa kasi ya
+                        ajabu.</p>
+                </div>
+                <div class="feature-card reveal" style="transition-delay: 0.2s">
+                    <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round"
+                        style="width:40px; height:40px; margin-bottom:1.5rem; color:var(--cyan-primary)">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                    </svg>
+                    <h3 data-t="feat2_title">Data Imara</h3>
+                    <p data-t="feat2_desc">Data zako na za wateja wako zinalindwa kwa encryption ya hali ya juu saa 24.
+                    </p>
+                </div>
+                <div class="feature-card reveal" style="transition-delay: 0.3s">
+                    <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round"
+                        style="width:40px; height:40px; margin-bottom:1.5rem; color:var(--cyan-primary)">
+                        <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+                        <line x1="12" y1="18" x2="12.01" y2="18"></line>
+                    </svg>
+                    <h3 data-t="feat3_title">Multi-Platform</h3>
+                    <p data-t="feat3_desc">Tumia kupitia simu, tablet au kompyuta bila matatizo yoyote ya muonekano.</p>
+                </div>
+                <div class="feature-card reveal" style="transition-delay: 0.4s">
+                    <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round"
+                        style="width:40px; height:40px; margin-bottom:1.5rem; color:var(--cyan-primary)">
+                        <path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path>
+                        <path d="M22 12A10 10 0 0 0 12 2v10z"></path>
+                    </svg>
+                    <h3 data-t="feat4_title">Ripoti za Kina</h3>
+                    <p data-t="feat4_desc">Pata ripoti za faida, hasara na mwenendo wa stoo kwa mbofyo mmoja tu.</p>
+                </div>
+                <div class="feature-card reveal" style="transition-delay: 0.5s">
+                    <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round"
+                        style="width:40px; height:40px; margin-bottom:1.5rem; color:var(--cyan-primary)">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="9" cy="7" r="4"></circle>
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                    </svg>
+                    <h3 data-t="feat5_title">Usimamizi wa Wateja</h3>
+                    <p data-t="feat5_desc">Fuatilia madeni ya wateja na tabia zao za ununuzi ili uwasudishe zaidi.</p>
+                </div>
+                <div class="feature-card reveal" style="transition-delay: 0.6s">
+                    <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round"
+                        style="width:40px; height:40px; margin-bottom:1.5rem; color:var(--cyan-primary)">
+                        <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"></path>
+                        <polyline points="12 10 12 16"></polyline>
+                        <polyline points="9 13 12 10 15 13"></polyline>
+                    </svg>
+                    <h3 data-t="feat6_title">Backup ya Uhakika</h3>
+                    <p data-t="feat6_desc">Usihofie kupoteza data. Kila kitu kinahifadhiwa kwenye cloud kila wakati.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Horizontal Ecosystem Ads Section with Stunning Images -->
+    <section class="ecosystem" id="ecosystem">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2 data-t="eco_title">KINYOLO Ecosystem</h2>
+                <p data-t="eco_subtitle">Tunazidi kutanuka. Karibu kwenye biashara zetu zingine.</p>
+            </div>
+
+            <div class="ads-container">
+                <div class="ads-track" id="ads_track">
+                    <!-- Slide 1: Special Hire -->
+                    <div class="ad-card">
+                        <div class="ad-img-box">
+                            <img src="/static/img/coastal.png" alt="Coastal Interior">
+                            <span class="ad-img-badge">Special Hire</span>
+                        </div>
+                        <div class="ad-info">
+                            <h4 data-t="ad1_title">Coastal Bus Special Hire</h4>
+                            <p data-t="ad1_desc">Pata safari yenye faraja na gari letu la Coastal lenye muonekano wa
+                                kisasa kwa ndani. Inafaa kwa familia na vikundi.</p>
+                            <div class="ad-meta">
+                                <div class="ad-loc">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round"
+                                        style="width:14px;height:14px;margin-right:4px">
+                                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                        <circle cx="12" cy="10" r="3"></circle>
+                                    </svg>
+                                    HQ: Arusha
+                                </div>
+                                <a href="https://wa.me/255746503087" class="ad-btn" data-t="ad_cta">Wasiliana
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                                        stroke-linecap="round" stroke-linejoin="round"
+                                        style="width:14px;height:14px;display:inline-block;vertical-align:middle;margin-left:4px">
+                                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                                        <polyline points="12 5 19 12 12 19"></polyline>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Slide 2: Lodge -->
+                    <div class="ad-card">
+                        <div class="ad-img-box">
+                            <img src="/static/img/lodge.png" alt="KINYOLO Lodge">
+                            <span class="ad-img-badge">Hospitality</span>
+                        </div>
+                        <div class="ad-info">
+                            <h4 data-t="ad2_title">KINYOLO Lodge & Guest House</h4>
+                            <p data-t="ad2_desc">Pumzika kwenye mandhari tulivu na ya kifahari chini ya milima ya Upare.
+                                Huduma bora ya malazi inakungoja.</p>
+                            <div class="ad-meta">
+                                <div class="ad-loc">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round"
+                                        style="width:14px;height:14px;margin-right:4px">
+                                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                        <circle cx="12" cy="10" r="3"></circle>
+                                    </svg>
+                                    Kilimanjaro, Ugweno
+                                </div>
+                                <a href="https://wa.me/255746503087" class="ad-btn" data-t="ad_cta">Wasiliana
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                                        stroke-linecap="round" stroke-linejoin="round"
+                                        style="width:14px;height:14px;display:inline-block;vertical-align:middle;margin-left:4px">
+                                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                                        <polyline points="12 5 19 12 12 19"></polyline>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Slide 3: Hall -->
+                    <div class="ad-card">
+                        <div class="ad-img-box">
+                            <img src="/static/img/hall.png" alt="KINYOLO Hall">
+                            <span class="ad-img-badge">Events</span>
+                        </div>
+                        <div class="ad-info">
+                            <h4 data-t="ad3_title">KINYOLO Modern Hall</h4>
+                            <p data-t="ad3_desc">Ukumbi bora na wenye hadhi kwa sherehe, mikutano ya kiofisi na harusi.
+                                Tunapamba kwa viwango vya kimataifa.</p>
+                            <div class="ad-meta">
+                                <div class="ad-loc">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round"
+                                        style="width:14px;height:14px;margin-right:4px">
+                                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                        <circle cx="12" cy="10" r="3"></circle>
+                                    </svg>
+                                    Kilimanjaro, Ugweno
+                                </div>
+                                <a href="https://wa.me/255746503087" class="ad-btn" data-t="ad_cta">Wasiliana
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                                        stroke-linecap="round" stroke-linejoin="round"
+                                        style="width:14px;height:14px;display:inline-block;vertical-align:middle;margin-left:4px">
+                                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                                        <polyline points="12 5 19 12 12 19"></polyline>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2 data-t="testi_title">Wateja Wanasemaje?</h2>
+                <p data-t="testi_subtitle">Maelfu ya wafanyabiashara tayari wamejiunga na KINYOLO.</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testi-item reveal">
+                    <p class="testi-text" data-t="testi1_text">"Tangu nianze kutumia KINYOLO, nimepunguza hasara ya stoo
+                        kwa asilimia hamsini. Ripoti zao ni rahisi kuelewa hata kwa mhasibu asiye na uzoefu."</p>
+                    <div class="testi-author">
+                        <div class="author-box">JM</div>
+                        <div class="author-info">
+                            <h5>Juma M.</h5>
+                            <small data-t="testi1_role">Mmiliki wa Hardware, Arusha</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="testi-item reveal" style="transition-delay: 0.2s">
+                    <p class="testi-text" data-t="testi2_text">"Ni mfumo bora wa POS niliowahi kutumia. Kila kitu kipo
+                        wazi na usalama wa data zangu ni wa hali ya juu mno."</p>
+                    <div class="testi-author">
+                        <div class="author-box"
+                            style="background: linear-gradient(135deg, var(--cyan-primary), #00A3FF);">AK</div>
+                        <div class="author-info">
+                            <h5>Amina K.</h5>
+                            <small data-t="testi2_role">Duka la Nguo, Kariakoo</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="testi-item reveal" style="transition-delay: 0.4s">
+                    <p class="testi-text" data-t="testi3_text">"Inaniokoa muda mwingi sana ninapofungua na kufunga duka.
+                        Siri nzima ya mafanikio yangu ni KINYOLO POS."</p>
+                    <div class="testi-author">
+                        <div class="author-box">EL</div>
+                        <div class="author-info">
+                            <h5>Emmanuel L.</h5>
+                            <small data-t="testi3_role">Restaurant Owner, Moshi</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-logo">
+                    <a href="{{ url_for('main.index') }}" class="logo">
+                        <div class="logo-box">K</div>
+                        KINYOLO
+                    </a>
+                    <p data-t="footer_tagline">Mshirika wako namba moja katika kukuza na kuratibu biashara ya kisasa
+                        Tanzania.</p>
+                    <div class="social-links">
+                        <a href="https://instagram.com/kinyolo_pos" class="social-icon">
+                            <svg class="svg-icon" viewBox="0 0 448 512">
+                                <path
+                                    d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z" />
+                            </svg>
+                        </a>
+                        <a href="https://facebook.com/kinyolo_pos" class="social-icon">
+                            <svg class="svg-icon" viewBox="0 0 320 512">
+                                <path
+                                    d="M279.14 288l14.22-92.66h-88.91v-60.13c0-25.35 12.42-50.06 52.24-50.06h40.42V6.26S260.43 0 225.36 0c-73.22 0-121.08 44.38-121.08 124.72v70.62H22.89V288h81.39v224h100.17V288z" />
+                            </svg>
+                        </a>
+                        <a href="https://wa.me/255746503087" class="social-icon">
+                            <svg class="svg-icon" viewBox="0 0 448 512">
+                                <path
+                                    d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.1 0-65.6-8.9-93.9-25.7l-6.7-4-69.8 18.3 18.7-68.1-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-5.5-2.8-23.2-8.5-44.2-27.1-16.4-14.6-27.4-32.6-30.6-38.1-3.2-5.6-.3-8.6 2.5-11.4 2.5-2.5 5.5-6.5 8.3-9.7 2.8-3.3 3.7-5.6 5.6-9.3 1.9-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 13.2 5.8 23.5 9.2 31.5 11.8 13.3 4.2 25.4 3.6 35 2.2 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h5 data-t="footer_links">Viungo</h5>
+                    <ul>
+                        <li><a href="#features" data-t="nav_features">Huduma</a></li>
+                        <li><a href="#about" data-t="nav_about">Kuhusu</a></li>
+                        <li><a href="#ecosystem" data-t="nav_ecosystem">Biashara Zetu</a></li>
+                        <li><a href="#testimonials" data-t="nav_testimonials">Maoni</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h5 data-t="footer_support">Msaada</h5>
+                    <ul>
+                        <li><a href="{{ url_for('main.faq') }}" data-t="footer_faq">Maswali (FAQ)</a></li>
+                        <li><a href="{{ url_for('main.privacy') }}" data-t="footer_privacy">Privacy Policy</a></li>
+                        <li><a href="{{ url_for('main.terms') }}" data-t="footer_terms">Vigezo na Masharti</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2026 KINYOLO POS. <span data-t="footer_rights">Haki zote zimehifadhiwa.</span>
+            </div>
+        </div>
+    </footer>
+
+
+    <script nonce="{{ nonce() }}">
+        const translations = {
+            sw: {
+                nav_features: "Huduma",
+                nav_ecosystem: "Biashara Zetu",
+                nav_about: "Kuhusu",
+                nav_testimonials: "Maoni",
+                nav_login: "Ingia",
+                nav_cta: "Anza Sasa",
+                hero_badge: "SaaS POS Iliyoboreshwa zaidi",
+                hero_title: "Simamia Biashara Yako Kwa ACC_COLORAkili.ACC_END",
+                hero_desc: "KINYOLO POS inakupa uwezo wa kusimamia mauzo, stoo, na wahasibu wako ukiwa popote duniani. Rahisi kutumia, haraka, na salama 100%.",
+                hero_cta_primary: "Jaribu Bure",
+                hero_cta_secondary: "Tazama Zaidi",
+                stat_sales_label: "Mauzo ya Leo",
+                stat_stock_label: "Stoo Chini",
+                stat_stock_value: "Bidhaa 5 Muhimu",
+                features_title: "Huduma Zetu za Kidigitali",
+                features_subtitle: "Kila unachohitaji kukuza biashara yako kipo sehemu moja.",
+                feat1_title: "Mauzo ya Haraka",
+                feat1_desc: "Maliza mauzo kwa sekunde chache ukitumia system iliyoboreshwa kwa kasi ya ajabu.",
+                feat2_title: "Data Imara",
+                feat2_desc: "Data zako na za wateja wako zinalindwa kwa encryption ya hali ya juu saa 24.",
+                feat3_title: "Multi-Platform",
+                feat3_desc: "Tumia kupitia simu, tablet au kompyuta bila matatizo yoyote ya muonekano.",
+                feat4_title: "Ripoti za Kina",
+                feat4_desc: "Pata ripoti za faida, hasara na mwenendo wa stoo kwa mbofyo mmoja tu.",
+                feat5_title: "Usimamizi wa Wateja",
+                feat5_desc: "Fuatilia madeni ya wateja na tabia zao za ununuzi ili uwasudishe zaidi.",
+                feat6_title: "Backup ya Uhakika",
+                feat6_desc: "Usihofie kupoteza data. Kila kitu kinahifadhiwa kwenye cloud kila wakati.",
+                about_title: "Kuipa Biashara Yako Mabawa ya Kidigitali",
+                about_desc1: "KINYOLO ilizaliwa kutokana na hitaji la kurahisisha mifumo ya biashara nchini Tanzania. Lengo letu ni kuhakikisha kila mjasiriamali anapata uwezo wa kusimamia mauzo na stoo kwa weledi bila gharama kubwa.",
+                about_desc2: "Tunatumia teknolojia ya kisasa zaidi kuhakikisha usalama wa data zako, kukuwezesha kupata ripoti sahihi popote ulipo duniani, na kuongeza ufanisi wa wafanyakazi wako.",
+                stat_clients: "Wateja Walioridhika",
+                stat_uptime: "Uhakika wa System",
+                eco_title: "KINYOLO Ecosystem",
+                eco_subtitle: "Tunazidi kutanuka. Karibu kwenye biashara zetu zingine.",
+                ad1_title: "Coastal Bus Special Hire",
+                ad1_desc: "Pata safari yenye faraja na gari letu la Coastal lenye muonekano wa kisasa kwa ndani. Inafaa kwa familia na vikundi.",
+                ad2_title: "KINYOLO Lodge & Guest House",
+                ad2_desc: "Pumzika kwenye mandhari tulivu na ya kifahari chini ya milima ya Upare. Huduma bora ya malazi inakungoja.",
+                ad3_title: "KINYOLO Modern Hall",
+                ad3_desc: "Ukumbi bora na wenye hadhi kwa sherehe, mikutano ya kiofisi na harusi. Tunapamba kwa viwango vya kimataifa.",
+                testi_title: "Wateja Wanasemaje?",
+                testi_subtitle: "Maelfu ya wafanyabiashara tayari wamejiunga na KINYOLO.",
+                testi1_text: "\"Tangu nianze kutumia KINYOLO, nimepunguza hasara ya stoo kwa asilimia hamsini. Ripoti zao ni rahisi kuelewa hata kwa mhasibu asiye na uzoefu.\"",
+                testi1_role: "Mmiliki wa Hardware, Arusha",
+                testi2_text: "\"Ni mfumo bora wa POS niliowahi kutumia. Kila kitu kipo wazi na usalama wa data zangu ni wa hali ya juu mno.\"",
+                testi2_role: "Duka la Nguo, Kariakoo",
+                testi3_text: "\"Inaniokoa muda mwingi sana ninapofungua na kufunga duka. Siri nzima ya mafanikio yangu ni KINYOLO POS.\"",
+                testi3_role: "Restaurant Owner, Moshi",
+                ad_cta: "Wasiliana",
+                footer_tagline: "Mshirika wako namba moja katika kukuza na kuratibu biashara ya kisasa Tanzania.",
+                footer_links: "Viungo",
+                footer_apps: "Pata App",
+                footer_support: "Msaada",
+                footer_contact: "Tuwasiliane",
+                footer_faq: "Maswali (FAQ)",
+                footer_privacy: "Privacy Policy",
+                footer_terms: "Vigezo na Masharti",
+                footer_rights: "Haki zote zimehifadhiwa.",
+                privacy_title: "Sera ya Faragha",
+                privacy_intro: "KINYOLO POS inathamini faragha yako. Sera hii inaeleza jinsi tunavyokusanya na kulinda taarifa zako za biashara.",
+                privacy_sec1_title: "1. Taarifa Tunazokusanya",
+                privacy_sec1_text: "Tunahifadhi taarifa za mauzo, stoo na majina ya wateja wako kwa ajili ya kukupa ripoti sahihi pekee. Hatuziuzi data hizi kwa upande wowote wa tatu.",
+                privacy_sec2_title: "2. Usalama wa Data",
+                privacy_sec2_text: "Tunatumia encryption ya SSL na backup ya cloud kila saa kuhakikisha data zako hazipotei wala kuibiwa.",
+                terms_title: "Vigezo na Masharti",
+                terms_intro: "Kwa kutumia KINYOLO POS, unakubaliana na vigezo vifuatavyo vya utoaji huduma.",
+                terms_sec1_title: "1. Matumizi ya System",
+                terms_sec1_text: "System hii inaruhusiwa kutumika kwa biashara halali pekee kulingana na sheria za Jamhuri ya Muungano wa Tanzania.",
+                terms_sec2_title: "2. Usajili",
+                terms_sec2_text: "Mteja anawajibika kulinda neno lake la siri la kuingilia kwenye mfumo ili kuzuia matumizi yasiyoruhusiwa.",
+                premium_feat1: "Miamala Sahihi",
+                premium_feat2: "Meneja wa Stoo",
+                premium_feat3: "Ripoti za Uhakika",
+                feature_fast: "Haraka & Salama",
+                feature_fast_desc: "Inafanya kazi bila intaneti na inatunza data salama.",
+                feature_track: "Fuatilia Mapato",
+                feature_track_desc: "Ona faida na hasara yako kwa wakati halisi.",
+                feature_stock: "Taarifa za Stoo",
+                feature_stock_desc: "Pata taarifa bidhaa zikiwa zinakaribia kwisha.",
+                feature_mobile: "Tumia Kwenye Simu",
+                feature_mobile_desc: "Tumia kwenye simu yako au kompyuta yoyote."
+            },
+            en: {
+                nav_features: "Features",
+                nav_ecosystem: "Our Businesses",
+                nav_about: "About",
+                nav_testimonials: "Reviews",
+                nav_login: "Login",
+                nav_cta: "Get Started",
+                hero_badge: "Advanced SaaS POS Solution",
+                hero_title: "Manage Your Business with ACC_COLORIntelligence.ACC_END",
+                hero_desc: "KINYOLO POS empowers you to manage sales, inventory, and accounting from anywhere in the world. Easy to use, fast, and 100% secure.",
+                hero_cta_primary: "Try for Free",
+                hero_cta_secondary: "See More",
+                stat_sales_label: "Today's Sales",
+                stat_stock_label: "Low Stock",
+                stat_stock_value: "5 Critical Items",
+                features_title: "Our Digital Services",
+                features_subtitle: "Everything you need to grow your business is in one place.",
+                feat1_title: "Fast Sales",
+                feat1_desc: "Complete sales in seconds with a system optimized for incredible speed.",
+                feat2_title: "Robust Data",
+                feat2_desc: "Your data and customer information are protected by high-level encryption 24/7.",
+                feat3_title: "Multi-Platform",
+                feat3_desc: "Access through mobile, tablet, or computer with seamless responsiveness.",
+                feat4_title: "Detailed Reports",
+                feat4_desc: "Get profit/loss statements and inventory trends with just one click.",
+                feat5_title: "Customer Management",
+                feat5_desc: "Track customer debts and purchasing habits to serve them better.",
+                feat6_title: "Reliable Backup",
+                feat6_desc: "Never worry about data loss. Everything is backed up to the cloud at all times.",
+                about_title: "Giving Your Business Digital Wings",
+                about_desc1: "KINYOLO was born out of the need to simplify business systems in Tanzania. Our goal is to ensure every entrepreneur has the power to manage sales and inventory professionally at an affordable cost.",
+                about_desc2: "We use the latest technology to ensure your data is secure, enabling you to access accurate reports anywhere in the world, and increasing the efficiency of your staff.",
+                stat_clients: "Satisfied Clients",
+                stat_uptime: "System Uptime",
+                eco_title: "KINYOLO Ecosystem",
+                eco_subtitle: "Expanding horizons. Welcome to our other businesses.",
+                ad1_title: "Coastal Bus Special Hire",
+                ad1_desc: "Enjoy a comfortable trip with our modern Coastal bus interior. Perfect for families and groups.",
+                ad2_title: "KINYOLO Lodge & Guest House",
+                ad2_desc: "Relax in a quiet and luxury environment at the foot of Pare mountains. Quality hospitality awaits.",
+                ad3_title: "KINYOLO Modern Hall",
+                ad3_desc: "Superior hall for ceremonies, office meetings, and weddings. International decoration standards.",
+                testi_title: "What Clients Say?",
+                testi_subtitle: "Thousands of business owners have already joined KINYOLO.",
+                testi1_text: "\"Since I started using KINYOLO, I've reduced my stock loss by fifty percent. Their reports are easy to understand even for an inexperienced accountant.\"",
+                testi1_role: "Hardware Owner, Arusha",
+                testi2_text: "\"It's the best POS system I've ever used. Everything is transparent and data security is top-notch.\"",
+                testi2_role: "Clothing Store, Kariakoo",
+                testi3_text: "\"It saves me so much time when opening and closing the shop. The secret to my success is KINYOLO POS.\"",
+                testi3_role: "Restaurant Owner, Moshi",
+                ad_cta: "Contact Us",
+                footer_tagline: "Your number one partner in growing and coordinating modern business in Tanzania.",
+                footer_links: "Links",
+                footer_apps: "Get the App",
+                footer_support: "Support",
+                footer_contact: "Contact Us",
+                footer_faq: "FAQ",
+                footer_privacy: "Privacy Policy",
+                footer_terms: "Terms & Conditions",
+                footer_rights: "All rights reserved.",
+                privacy_title: "Privacy Policy",
+                privacy_intro: "KINYOLO POS values your privacy. This policy explains how we collect and protect your business information.",
+                privacy_sec1_title: "1. Information We Collect",
+                privacy_sec1_text: "We store sales, inventory, and customer names solely to provide you with accurate reports. We do not sell this data to any third party.",
+                privacy_sec2_title: "2. Data Security",
+                privacy_sec2_text: "We use SSL encryption and hourly cloud backups to ensure your data is never lost or stolen.",
+                terms_title: "Terms & Conditions",
+                terms_intro: "By using KINYOLO POS, you agree to the following terms of service.",
+                terms_sec1_title: "1. System Usage",
+                terms_sec1_text: "This system is permitted for use by legal businesses only in accordance with the laws of the United Republic of Tanzania.",
+                terms_sec2_title: "2. Registration",
+                terms_sec2_text: "Clients are responsible for protecting their passwords for system access to prevent unauthorized use.",
+                premium_feat1: "Accurate Transactions",
+                premium_feat2: "Store Manager",
+                premium_feat3: "Reliable Reports",
+                feature_fast: "Fast & Secure",
+                feature_fast_desc: "Works offline and keeps your data safe.",
+                feature_track: "Track Earnings",
+                feature_track_desc: "See your profit and loss in real-time.",
+                feature_stock: "Stock Alerts",
+                feature_stock_desc: "Get notified when items are running low.",
+                feature_mobile: "Mobile Ready",
+                feature_mobile_desc: "Use on your phone or any computer."
+            }
+        };
+    </script>
+
+    <script nonce="{{ nonce() }}">
+        // --- Core Interactivity (CSP Compliant) ---
+        document.addEventListener('DOMContentLoaded', () => {
+            // Language Switcher Listeners
+            const btnSw = document.getElementById('langBtnSw');
+            const btnEn = document.getElementById('langBtnEn');
+            
+            btnSw?.addEventListener('click', () => setLang('sw'));
+            btnEn?.addEventListener('click', () => setLang('en'));
+
+            // Initial Language Setup
+            const savedLang = localStorage.getItem('preferred_lang') || 'sw';
+            setLang(savedLang);
+
+            // Infinite scroll ads clone
+            const adsTrack = document.getElementById('ads_track');
+            if (adsTrack) {
+                adsTrack.innerHTML += adsTrack.innerHTML + adsTrack.innerHTML;
+            }
+
+            // Reveal logic
+            const revealElements = document.querySelectorAll('.reveal');
+            const revealOnScroll = () => {
+                for (let i = 0; i < revealElements.length; i++) {
+                    let windowHeight = window.innerHeight;
+                    let elementTop = revealElements[i].getBoundingClientRect().top;
+                    let elementVisible = 100;
+                    if (elementTop < windowHeight - elementVisible) {
+                        revealElements[i].classList.add('active');
+                    }
+                }
+            };
+            window.addEventListener('scroll', revealOnScroll);
+            revealOnScroll();
+
+            // Magnetic effect for buttons
+            const btns = document.querySelectorAll('.btn-primary');
+            btns.forEach(btn => {
+                btn.addEventListener('mousemove', (e) => {
+                    const rect = btn.getBoundingClientRect();
+                    const x = e.clientX - rect.left - rect.width / 2;
+                    const y = e.clientY - rect.top - rect.height / 2;
+                    btn.style.transform = `translate(${x * 0.15}px, ${y * 0.15}px) scale(1.05)`;
+                });
+                btn.addEventListener('mouseleave', () => {
+                    btn.style.transform = 'translate(0, 0) scale(1)';
+                });
+            });
+
+            // Video logic
+            const video = document.getElementById('demoVideo');
+            const playOverlay = document.getElementById('playOverlay');
+
+            function togglePlay() {
+                if (!video) return;
+                if (video.paused) {
+                    video.play();
+                    if (playOverlay) playOverlay.style.opacity = '0';
+                } else {
+                    video.pause();
+                    if (playOverlay) playOverlay.style.opacity = '1';
+                }
+            }
+
+            playOverlay?.addEventListener('click', togglePlay);
+            video?.addEventListener('click', togglePlay);
+
+            if (video) {
+                video.addEventListener('play', () => {
+                    const overlay = document.querySelector('.play-overlay');
+                    if (overlay) overlay.style.opacity = '0';
+                });
+                video.addEventListener('pause', () => {
+                    const overlay = document.querySelector('.play-overlay');
+                    if (overlay) overlay.style.opacity = '1';
+                });
+            }
+        });
+
+        function setLang(lang) {
+            if (!translations[lang]) return;
+            
+            localStorage.setItem('preferred_lang', lang);
+            document.documentElement.lang = lang;
+
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.innerText.trim().toLowerCase() === lang);
+            });
+
+            document.querySelectorAll('[data-t]').forEach(el => {
+                const key = el.getAttribute('data-t');
+                try {
+                    if (translations[lang] && translations[lang][key]) {
+                        el.innerText = translations[lang][key];
+                    }
+                } catch (e) {
+                    console.warn('[BIASHARA] Missing translation key:', key);
+                }
+            });
+
+            const heroTitle = document.getElementById('hero_title');
+            if (heroTitle) {
+                let titleText = translations[lang].hero_title;
+                titleText = titleText.replace('ACC_COLOR', '<span style="color: var(--cyan-primary)">')
+                                     .replace('ACC_END', '</span>');
+                heroTitle.innerHTML = titleText;
+            }
+        }
+
+        // Modal Logic
+        function openModal(id) {
+            const modal = document.getElementById(id);
+            if (modal) {
+                modal.style.display = "block";
+                document.body.style.overflow = "hidden";
+            }
+        }
+        function closeModal(id) {
+            const modal = document.getElementById(id);
+            if (modal) {
+                modal.style.display = "none";
+                document.body.style.overflow = "auto";
+            }
+        }
+        window.onclick = function (event) {
+            if (event.target.className === 'modal') {
+                event.target.style.display = "none";
+                document.body.style.overflow = "auto";
+            }
+        }
+    </script>
+
+    <!-- Floating WhatsApp Support -->
+    <a href="https://wa.me/255746503087?text=Habari! Naitaji msaada kuhusu KINYOLO POS." class="whatsapp-float"
+        target="_blank">
+        <svg class="svg-icon" style="width: 35px; height: 35px;" viewBox="0 0 448 512">
+            <path
+                d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.1 0-65.6-8.9-93.9-25.7l-6.7-4-69.8 18.3 18.7-68.1-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-5.5-2.8-23.2-8.5-44.2-27.1-16.4-14.6-27.4-32.6-30.6-38.1-3.2-5.6-.3-8.6 2.5-11.4 2.5-2.5 5.5-6.5 8.3-9.7 2.8-3.3 3.7-5.6 5.6-9.3 1.9-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 13.2 5.8 23.5 9.2 31.5 11.8 13.3 4.2 25.4 3.6 35 2.2 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z" />
+        </svg>
+    </a>
+</body>
+
+</html>

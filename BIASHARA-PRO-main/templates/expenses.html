@@ -1,0 +1,179 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 animate-fade-in">
+    <!-- Header Section -->
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+        <div>
+            <h2 class="text-3xl font-black text-slate-800 dark:text-white tracking-tight" data-i18n="expense_tracking">
+                Expense Tracking</h2>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1 font-medium uppercase tracking-widest">Simamia
+                Matumizi Yako</p>
+        </div>
+        <button onclick="openExpenseModal()"
+            class="inline-flex items-center justify-center px-6 py-3 bg-gradient-to-r from-rose-500 to-pink-600 hover:from-rose-600 hover:to-pink-700 text-white rounded-2xl font-bold shadow-lg shadow-rose-500/25 transition-all hover:scale-105 active:scale-95 group">
+            <svg class="w-5 h-5 mr-2 group-hover:rotate-90 transition-transform duration-300" fill="none"
+                stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"></path>
+            </svg>
+            <span data-i18n="add_new">Add Expense</span>
+        </button>
+    </div>
+
+    <!-- Stats Overview -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+        <div
+            class="premium-card p-6 bg-gradient-to-br from-rose-50 to-white dark:from-slate-800/50 dark:to-slate-800 border-rose-100/50 dark:border-rose-900/20">
+            <div class="flex items-center gap-4">
+                <div class="w-12 h-12 bg-rose-500/10 dark:bg-rose-500/20 rounded-xl flex items-center justify-center">
+                    <svg class="w-6 h-6 text-rose-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z">
+                        </path>
+                    </svg>
+                </div>
+                <div>
+                    <p class="text-[10px] font-bold text-rose-500 uppercase tracking-widest mb-0.5">Leo</p>
+                    <h3 class="text-2xl font-black text-slate-800 dark:text-white" id="today-expenses-total">TZS 0</h3>
+                </div>
+            </div>
+        </div>
+
+        <div
+            class="premium-card p-6 bg-gradient-to-br from-amber-50 to-white dark:from-slate-800/50 dark:to-slate-800 border-amber-100/50 dark:border-amber-900/20">
+            <div class="flex items-center gap-4">
+                <div class="w-12 h-12 bg-amber-500/10 dark:bg-amber-500/20 rounded-xl flex items-center justify-center">
+                    <svg class="w-6 h-6 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z">
+                        </path>
+                    </svg>
+                </div>
+                <div>
+                    <p class="text-[10px] font-bold text-amber-500 uppercase tracking-widest mb-0.5">Mwezi Huu</p>
+                    <h3 class="text-2xl font-black text-slate-800 dark:text-white" id="month-expenses-total">TZS 0</h3>
+                </div>
+            </div>
+        </div>
+
+        <div
+            class="premium-card p-6 bg-gradient-to-br from-indigo-50 to-white dark:from-slate-800/50 dark:to-slate-800 border-indigo-100/50 dark:border-indigo-900/20 md:col-span-2 lg:col-span-1">
+            <div class="flex items-center gap-4">
+                <div
+                    class="w-12 h-12 bg-indigo-500/10 dark:bg-indigo-500/20 rounded-xl flex items-center justify-center">
+                    <svg class="w-6 h-6 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z">
+                        </path>
+                    </svg>
+                </div>
+                <div>
+                    <p class="text-[10px] font-bold text-indigo-500 uppercase tracking-widest mb-0.5">Top Category</p>
+                    <h3 class="text-2xl font-black text-slate-800 dark:text-white" id="top-expense-cat">---</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Expenses Table Section -->
+    <div class="premium-card overflow-hidden">
+        <div class="p-6 border-b border-slate-100 dark:border-slate-800/50 flex items-center justify-between">
+            <h3 class="font-bold text-slate-800 dark:text-white" data-i18n="recent_expenses">Recent Expenses</h3>
+            <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span>
+                <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Live Updates</span>
+            </div>
+        </div>
+        <div class="overflow-x-auto">
+            <table class="w-full text-left">
+                <thead
+                    class="bg-slate-50/50 dark:bg-slate-800/50 text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest">
+                    <tr>
+                        <th class="px-6 py-4" data-i18n="date">Date</th>
+                        <th class="px-6 py-4" data-i18n="description">Description</th>
+                        <th class="px-6 py-4" data-i18n="category">Category</th>
+                        <th class="px-6 py-4" data-i18n="amount">Amount</th>
+                        <th class="px-6 py-4 text-right" data-i18n="actions">Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="expense-list" class="divide-y divide-slate-50 dark:divide-slate-800/50 text-sm">
+                    <!-- Loaded by JS -->
+                    <tr class="animate-pulse">
+                        <td colspan="5" class="px-6 py-8 text-center text-slate-400">Pakua matumizi...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Add Expense Modal -->
+<div id="expenseModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-md overflow-y-auto h-full w-full hidden z-50">
+    <div
+        class="relative top-20 mx-auto p-0 border-0 w-[95%] max-w-md shadow-2xl rounded-3xl bg-white dark:bg-slate-900 overflow-hidden">
+        <!-- Modal Header -->
+        <div class="bg-gradient-to-r from-rose-500 to-pink-600 px-6 py-5 flex justify-between items-center">
+            <div>
+                <h3 class="text-xl font-black text-white" data-i18n="add_expense_title">Add New Expense</h3>
+                <p class="text-[10px] text-white/70 font-bold uppercase tracking-widest mt-0.5">Ingiza maelezo ya
+                    matumizi</p>
+            </div>
+            <button onclick="closeExpenseModal()"
+                class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center text-white hover:bg-white/30 transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12">
+                    </path>
+                </svg>
+            </button>
+        </div>
+
+        <div class="p-6">
+            <form onsubmit="saveExpense(event)" class="space-y-5">
+                <div>
+                    <label
+                        class="block text-[11px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-2 px-1"
+                        data-i18n="description">Description</label>
+                    <input type="text" id="expDesc" required placeholder="Mf. Kodi ya pango"
+                        class="w-full px-4 py-3.5 bg-slate-50 dark:bg-slate-800/50 border-none rounded-2xl focus:ring-2 focus:ring-rose-500/50 dark:text-white dark:placeholder-slate-600 transition-all font-medium">
+                </div>
+
+                <div>
+                    <label
+                        class="block text-[11px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-2 px-1"
+                        data-i18n="amount">Amount (TSh)</label>
+                    <input type="number" id="expAmount" required placeholder="0.00"
+                        class="w-full px-4 py-3.5 bg-slate-50 dark:bg-slate-800/50 border-none rounded-2xl focus:ring-2 focus:ring-rose-500/50 dark:text-white dark:placeholder-slate-600 transition-all font-black text-lg">
+                </div>
+
+                <div>
+                    <label
+                        class="block text-[11px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-2 px-1"
+                        data-i18n="category">Category</label>
+                    <select id="expCategory"
+                        class="w-full px-4 py-3.5 bg-slate-50 dark:bg-slate-800/50 border-none rounded-2xl focus:ring-2 focus:ring-rose-500/50 dark:text-white transition-all font-medium appearance-none">
+                        <option value="Rent" data-i18n="category_rent">Rent</option>
+                        <option value="Utility" data-i18n="category_utility">Utility (Water/Power)</option>
+                        <option value="Salary" data-i18n="category_salary">Salary</option>
+                        <option value="Food" data-i18n="category_food">Food</option>
+                        <option value="Transport" data-i18n="transport">Transport</option>
+                        <option value="Other" data-i18n="other">Other</option>
+                    </select>
+                </div>
+
+                <div class="flex items-center gap-3 pt-4">
+                    <button type="button" onclick="closeExpenseModal()"
+                        class="flex-1 px-6 py-3.5 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 rounded-2xl font-bold hover:bg-slate-200 dark:hover:bg-slate-700 transition-all"
+                        data-i18n="cancel">
+                        Cancel
+                    </button>
+                    <button type="submit"
+                        class="flex-[2] px-6 py-3.5 bg-gradient-to-r from-rose-500 to-pink-600 text-white rounded-2xl font-bold shadow-lg shadow-rose-500/25 transition-all hover:scale-[1.02] active:scale-95"
+                        data-i18n="save">
+                        Save Expense
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

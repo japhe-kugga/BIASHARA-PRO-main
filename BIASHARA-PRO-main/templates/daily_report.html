@@ -1,0 +1,519 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 animate-fade-in pb-32">
+    <!-- Header Section -->
+    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 mb-10">
+        <div>
+            <h2 class="text-3xl font-black text-slate-800 dark:text-white tracking-tight" data-i18n="daily_report">Daily
+                Summary Report</h2>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1 font-medium uppercase tracking-widest"
+                data-i18n="daily_report_subtitle">Pata picha kamili ya biashara yako leo</p>
+        </div>
+        <div class="flex items-center gap-3 w-full md:w-auto">
+            <div class="relative flex-1 md:flex-none">
+                <input type="date" id="reportDate" onchange="loadDailySummary()"
+                    class="w-full md:w-48 pl-4 pr-10 py-3 bg-white dark:bg-slate-800 border-none rounded-2xl focus:ring-2 focus:ring-emerald-500/50 dark:text-white shadow-xl shadow-slate-200/50 dark:shadow-none font-bold text-sm transition-all appearance-none cursor-pointer">
+                <svg class="absolute right-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400 pointer-events-none"
+                    fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z">
+                    </path>
+                </svg>
+            </div>
+            <button onclick="exportSalesInCSV()"
+                class="inline-flex items-center justify-center p-3.5 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 rounded-2xl font-bold shadow-lg transition-all hover:scale-105 active:scale-95 group print:hidden"
+                title="Export Sales to CSV">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                </svg>
+            </button>
+            <button onclick="window.print()"
+                class="inline-flex items-center justify-center p-3.5 bg-slate-900 dark:bg-slate-700 text-white rounded-2xl font-bold shadow-lg transition-all hover:scale-105 active:scale-95 group print:hidden">
+                <svg class="w-5 h-5 group-hover:animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z">
+                    </path>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- Key Metrics Carousel (Mobile) / Grid (Desktop) -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
+        <div
+            class="premium-card p-6 bg-gradient-to-br from-emerald-50 to-white dark:from-slate-800/50 dark:to-slate-800 border-emerald-100/50 dark:border-emerald-900/20">
+            <div class="flex items-center gap-4 mb-3">
+                <div
+                    class="w-10 h-10 bg-emerald-500/10 dark:bg-emerald-500/20 rounded-xl flex items-center justify-center text-emerald-500">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+                    </svg>
+                </div>
+                <p class="text-[10px] font-bold text-emerald-500 uppercase tracking-widest">Mauzo Yote</p>
+            </div>
+            <h3 class="text-2xl font-black text-slate-800 dark:text-white" id="total-sales">TZS 0</h3>
+            <div class="flex items-center gap-2 mt-2 opacity-60">
+                <span class="text-[10px] font-bold text-slate-500 dark:text-slate-400" id="sales-count">0 Sales</span>
+                <span class="text-[10px] text-slate-300 dark:text-slate-600">|</span>
+                <span class="text-[10px] font-bold text-emerald-600" id="cash-sales-short">0 Cash</span>
+            </div>
+        </div>
+
+        <div
+            class="premium-card p-6 bg-gradient-to-br from-rose-50 to-white dark:from-slate-800/50 dark:to-slate-800 border-rose-100/50 dark:border-rose-900/20">
+            <div class="flex items-center gap-4 mb-3">
+                <div
+                    class="w-10 h-10 bg-rose-500/10 dark:bg-rose-500/20 rounded-xl flex items-center justify-center text-rose-500">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z">
+                        </path>
+                    </svg>
+                </div>
+                <p class="text-[10px] font-bold text-rose-500 uppercase tracking-widest">Matumizi</p>
+            </div>
+            <h3 class="text-2xl font-black text-rose-600 dark:text-rose-400" id="total-expenses">TZS 0</h3>
+            <div class="flex items-center gap-2 mt-2 opacity-60">
+                <span class="text-[10px] font-bold text-slate-500 dark:text-slate-400" id="expenses-count">0
+                    Expenses</span>
+            </div>
+        </div>
+
+        <div
+            class="premium-card p-6 bg-gradient-to-br from-amber-50 to-white dark:from-slate-800/50 dark:to-slate-800 border-amber-100/50 dark:border-amber-900/20">
+            <div class="flex items-center gap-4 mb-3">
+                <div
+                    class="w-10 h-10 bg-amber-500/10 dark:bg-amber-500/20 rounded-xl flex items-center justify-center text-amber-500">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z">
+                        </path>
+                    </svg>
+                </div>
+                <p class="text-[10px] font-bold text-amber-500 uppercase tracking-widest">Mikopo Mipya</p>
+            </div>
+            <h3 class="text-2xl font-black text-amber-600" id="total-debts">TZS 0</h3>
+        </div>
+
+        <div
+            class="premium-card p-6 bg-gradient-to-br from-purple-50 to-white dark:from-slate-800/50 dark:to-slate-800 border-purple-100/50 dark:border-purple-900/20">
+            <div class="flex items-center gap-4 mb-3">
+                <div
+                    class="w-10 h-10 bg-purple-500/10 dark:bg-purple-500/20 rounded-xl flex items-center justify-center text-purple-500">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                </div>
+                <p class="text-[10px] font-bold text-purple-500 uppercase tracking-widest">Madeni Yaliyolipwa</p>
+            </div>
+            <h3 class="text-2xl font-black text-indigo-600 dark:text-indigo-400" id="debt-repayments">TZS 0</h3>
+        </div>
+    </div>
+
+    <!-- Profitability & Takeaway Section -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-10">
+        <div class="premium-card p-8 bg-slate-900 border-none relative overflow-hidden group">
+            <div
+                class="absolute top-0 right-0 w-32 h-32 bg-emerald-500/10 rounded-full -mr-16 -mt-16 blur-3xl group-hover:bg-emerald-500/20 transition-all">
+            </div>
+            <div class="relative z-10 flex flex-col h-full justify-between">
+                <div>
+                    <h4 class="text-[10px] font-black uppercase tracking-[0.2em] text-emerald-500 mb-4 px-1">Uchunguzi
+                        wa Faida</h4>
+                    <div class="space-y-6">
+                        <div>
+                            <p class="text-slate-400 text-xs font-medium mb-1">Mwingizo Halisi (Cash Flow)</p>
+                            <h2 class="text-3xl font-black text-white" id="net-cash-flow">TZS 0</h2>
+                        </div>
+                        <div>
+                            <p class="text-slate-400 text-xs font-medium mb-1">Faida Halisi (Net Profit)</p>
+                            <h2 class="text-4xl font-black text-emerald-400" id="net-profit">TZS 0</h2>
+                        </div>
+                    </div>
+                </div>
+                <p class="mt-8 text-[10px] text-slate-500 font-bold uppercase tracking-widest">Net Profit = Gross Profit
+                    - Expenses</p>
+            </div>
+        </div>
+
+        <div class="premium-card p-8 flex flex-col justify-center items-center text-center overflow-hidden relative">
+            <div id="health-icon-container"
+                class="w-20 h-20 rounded-3xl bg-emerald-500/10 dark:bg-emerald-500/20 flex items-center justify-center text-emerald-500 mb-6 shadow-xl shadow-emerald-500/10">
+                <svg id="health-icon" class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+                        d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+                </svg>
+            </div>
+            <h4 class="text-sm font-black text-slate-800 dark:text-white uppercase tracking-widest mb-3">Hali ya
+                Biashara</h4>
+            <p class="text-slate-500 dark:text-slate-400 text-sm leading-relaxed max-w-xs font-medium italic"
+                id="takeaway-text">
+                Inapakia muhtasari...
+            </p>
+        </div>
+    </div>
+
+    <!-- Accounts Closing Status Section -->
+    <div id="closing-status-card" class="premium-card p-8 mb-10 bg-white dark:bg-slate-900 border-dashed border-2 border-slate-200 dark:border-slate-800 transition-all">
+        <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-6">
+                <div id="closing-badge-icon" class="w-16 h-16 rounded-2xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-400">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 00-2 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                    </svg>
+                </div>
+                <div>
+                    <h3 id="closing-status-title" class="text-xl font-black text-slate-800 dark:text-white mb-1">Je, Mahesabu ya Leo Yamekamilika?</h3>
+                    <p id="closing-status-desc" class="text-sm text-slate-500 dark:text-slate-400 font-medium leading-relaxed">Funga hesabu sasa ili kuzuia mabadiliko yoyote na kutuma muhtasari kwa Admin.</p>
+                </div>
+            </div>
+            <div class="flex flex-wrap gap-3 w-full md:w-auto">
+                <button id="btn-share-whatsapp" onclick="shareSummaryWhatsApp()" class="flex-1 md:flex-none px-6 py-4 bg-emerald-500 hover:bg-emerald-600 text-white rounded-2xl font-bold flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/20 transition-all active:scale-95">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.414 0 .018 5.394 0 12.03c0 2.12.553 4.189 1.606 6.006L0 24l6.117-1.604a11.803 11.803 0 005.925 1.585h.005c6.635 0 12.03-5.395 12.034-12.03a11.777 11.777 0 00-3.518-8.508z"/></svg>
+                    WhatsApp Summary
+                </button>
+                <button id="btn-close-day" onclick="openCloseDayModal()" class="flex-1 md:flex-none px-8 py-4 bg-slate-900 dark:bg-slate-700 text-white rounded-2xl font-bold transition-all active:scale-95 shadow-xl shadow-slate-200/50 dark:shadow-none">
+                    Funga Mahesabu Halisi
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Unified Ledger Table -->
+    <div class="premium-card overflow-hidden">
+        <div
+            class="p-6 border-b border-slate-100 dark:border-slate-800/50 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+            <div>
+                <h3 class="text-xl font-black text-slate-800 dark:text-white leading-none">Historia ya Leo</h3>
+                <p class="text-[10px] text-slate-400 font-bold uppercase tracking-[0.2em] mt-2">Unified Transaction
+                    History</p>
+            </div>
+            <div class="flex items-center gap-4">
+                <div class="flex items-center gap-2">
+                    <span class="w-3 h-3 rounded-full bg-emerald-500 shadow-lg shadow-emerald-500/20"></span>
+                    <span class="text-[10px] font-black text-slate-500 uppercase tracking-widest">Mauzo</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="w-3 h-3 rounded-full bg-rose-500 shadow-lg shadow-rose-500/20"></span>
+                    <span class="text-[10px] font-black text-slate-500 uppercase tracking-widest">Matumizi</span>
+                </div>
+            </div>
+        </div>
+        <div class="overflow-x-auto">
+            <table class="w-full text-left">
+                <thead>
+                    <tr
+                        class="bg-slate-50/50 dark:bg-slate-800/50 text-slate-500 dark:text-slate-400 text-[11px] font-bold uppercase tracking-widest">
+                        <th class="px-6 py-5" data-i18n="time">Muda</th>
+                        <th class="px-6 py-5" data-i18n="description">Shughuli</th>
+                        <th class="px-6 py-5" data-i18n="amount">Kiasi</th>
+                        <th class="px-6 py-5" data-i18n="discount">Punguzo</th>
+                        <th class="px-6 py-5" data-i18n="type">Njia</th>
+                        <th class="px-6 py-5 text-right" data-i18n="processed_by">Mhusika</th>
+                    </tr>
+                </thead>
+                <tbody id="unified-ledger-body" class="divide-y divide-slate-100 dark:divide-slate-800 text-sm">
+                    <!-- Loading state -->
+                    <tr class="animate-pulse">
+                        <td colspan="5" class="px-6 py-20 text-center text-slate-400">Tunatengeneza muhtasari...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<style>
+    @media print {
+        body {
+            background-color: white !important;
+            color: black !important;
+        }
+
+        .premium-card {
+            border: 1px solid #eee !important;
+            box-shadow: none !important;
+            backdrop-filter: none !important;
+            background: white !important;
+        }
+
+        .bg-slate-900 {
+            background: white !important;
+            color: black !important;
+            border: 1px solid #ccc !important;
+        }
+
+        .bg-slate-900 * {
+            color: black !important;
+        }
+
+        .text-emerald-400,
+        .text-emerald-500 {
+            color: #059669 !important;
+        }
+
+        .text-rose-500,
+        .text-rose-600 {
+            color: #e11d48 !important;
+        }
+
+        .pb-32 {
+            padding-bottom: 0 !important;
+        }
+    }
+</style>
+
+{% endblock %}
+
+{% block scripts %}
+<script nonce="{{ nonce() }}">
+    document.addEventListener('DOMContentLoaded', () => {
+        document.getElementById('reportDate').valueAsDate = new Date();
+        loadDailySummary();
+        checkCloseStatus();
+    });
+
+    let currentDailyData = null;
+    let isAdminWhatsAppSet = false;
+    let adminWhatsAppNumber = "";
+
+    async function checkCloseStatus() {
+        const date = document.getElementById('reportDate').value;
+        const res = await fetch(`/api/reports/close_status?date=${date}`);
+        const status = await res.json();
+        
+        // Settings for WhatsApp
+        const settingsRes = await fetch('/api/settings');
+        const settings = await settingsRes.json();
+        adminWhatsAppNumber = settings.admin_whatsapp || "";
+        isAdminWhatsAppSet = !!adminWhatsAppNumber;
+
+        const card = document.getElementById('closing-status-card');
+        const badgeIcon = document.getElementById('closing-badge-icon');
+        const title = document.getElementById('closing-status-title');
+        const desc = document.getElementById('closing-status-desc');
+        const closeBtn = document.getElementById('btn-close-day');
+
+        if (status.is_closed) {
+            card.classList.remove('border-dashed', 'border-slate-200');
+            card.classList.add('border-solid', 'border-emerald-500', 'bg-emerald-50/30', 'dark:bg-emerald-900/10');
+            badgeIcon.className = "w-16 h-16 rounded-2xl bg-emerald-500 text-white flex items-center justify-center shadow-lg shadow-emerald-500/20";
+            badgeIcon.innerHTML = `<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>`;
+            title.innerText = "Mahesabu Yamefungwa ✅";
+            title.className = "text-xl font-black text-emerald-600 dark:text-emerald-400 mb-1";
+            desc.innerHTML = `Yalifungwa na <b>${status.closed_by}</b> tarehe ${new Date(status.closed_at).toLocaleDateString()} saa ${new Date(status.closed_at).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}. <br>Pesa Halisi ya Droo: <b>${formatCurrency(status.cash_on_hand)}</b>`;
+            closeBtn.style.display = 'none';
+        } else {
+            card.className = "premium-card p-8 mb-10 bg-white dark:bg-slate-900 border-dashed border-2 border-slate-200 dark:border-slate-800 transition-all";
+            badgeIcon.className = "w-16 h-16 rounded-2xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-400";
+            badgeIcon.innerHTML = `<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 00-2 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>`;
+            title.innerText = "Je, Mahesabu ya Leo Yamekamilika?";
+            title.className = "text-xl font-black text-slate-800 dark:text-white mb-1";
+            desc.innerText = "Funga hesabu sasa ili kuzuia mabadiliko yoyote na kutuma muhtasari kwa Admin.";
+            closeBtn.style.display = 'block';
+        }
+    }
+
+    function openCloseDayModal() {
+        if (!currentDailyData) return;
+        
+        Swal.fire({
+            title: 'Funga Mahesabu',
+            html: `
+                <div class="text-left space-y-4">
+                    <p class="text-sm font-medium text-slate-500 mb-4">Ingiza kiasi cha pesa kilichopo kwenye droo (Physical Cash on Hand) ili kulinganisha na mfumo.</p>
+                    <div class="space-y-2">
+                        <label class="text-[10px] font-black uppercase tracking-widest text-slate-400">Cash Halisi ya Droo</label>
+                        <input type="number" id="cash_on_hand" class="swal2-input !mt-0 !w-full" placeholder="Kiasi cha Pesa">
+                    </div>
+                </div>
+            `,
+            showCancelButton: true,
+            confirmButtonText: 'Funga Hesabu Sasa',
+            cancelButtonText: 'Bado',
+            confirmButtonColor: '#10b981',
+            preConfirm: () => {
+                const cash = document.getElementById('cash_on_hand').value;
+                if (!cash) {
+                    Swal.showValidationMessage('Tafadhali ingiza kiasi cha pesa kilichopo drooni');
+                }
+                return cash;
+            }
+        }).then(async (result) => {
+            if (result.isConfirmed) {
+                try {
+                    const response = await fetch('/api/reports/close_day', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'X-CSRFToken': getCsrfToken()
+                        },
+                        body: JSON.stringify({
+                            date: document.getElementById('reportDate').value,
+                            cash_on_hand: result.value
+                        })
+                    });
+                    
+                    const data = await response.json();
+                    if (response.ok) {
+                        Swal.fire('Imefungwa!', 'Mahesabu yamefungwa rasmi.', 'success');
+                        checkCloseStatus();
+                    } else {
+                        Swal.fire('Error', data.error || 'Failed to close day', 'error');
+                    }
+                } catch (e) {
+                    Swal.fire('Error', 'System error occurred', 'error');
+                }
+            }
+        });
+    }
+
+    function shareSummaryWhatsApp() {
+        if (!currentDailyData) return;
+        
+        const date = document.getElementById('reportDate').value;
+        const msg = `*MUHTASARI WA BIASHARA - ${date}*%0A` +
+                    `-----------------------------------%0A` +
+                    `💰 *Mauzo:* ${formatCurrency(currentDailyData.total_sales)}%0A` +
+                    `📉 *Matumizi:* ${formatCurrency(currentDailyData.expenses)}%0A` +
+                    `🏦 *Mikopo Mipya:* ${formatCurrency(currentDailyData.new_debts)}%0A` +
+                    `💸 *Madeni yaliyorudi:* ${formatCurrency(currentDailyData.debt_repayments)}%0A` +
+                    `-----------------------------------%0A` +
+                    `🚚 *Cash Flow (Mzunguko):* ${formatCurrency(currentDailyData.net_cash_flow)}%0A` +
+                    `✨ *FAIDA HALISI:* ${formatCurrency(currentDailyData.net_profit)}%0A` +
+                    `-----------------------------------%0A` +
+                    `_Imetolewa kupitia BIASHARA POS_`;
+        
+        const url = adminWhatsAppNumber ? 
+                    `https://wa.me/${adminWhatsAppNumber}?text=${msg}` : 
+                    `https://wa.me/?text=${msg}`;
+        window.open(url, '_blank');
+    }
+
+    function exportSalesInCSV() {
+        // Default to last 30 days or based on selected date? 
+        // For daily report, maybe just export that specific date?
+        // The API /api/reports/sales/export takes 'days'.
+        // Let's keep it simple for now and export last 30 days.
+        window.location.href = '/api/reports/sales/export?days=30';
+    }
+
+    async function loadDailySummary() {
+        const tbody = document.getElementById('unified-ledger-body');
+        try {
+            const date = document.getElementById('reportDate').value;
+            const res = await fetch(`/api/reports/daily_summary?date=${date}`);
+            if (!res.ok) throw new Error(`Server returned ${res.status}`);
+            const data = await res.json();
+            currentDailyData = data; // Store globally
+
+            // Update main metrics
+            if (document.getElementById('total-sales')) document.getElementById('total-sales').innerText = formatCurrency(data.total_sales);
+            if (document.getElementById('total-expenses')) document.getElementById('total-expenses').innerText = formatCurrency(data.expenses);
+            if (document.getElementById('total-debts')) document.getElementById('total-debts').innerText = formatCurrency(data.new_debts);
+            if (document.getElementById('debt-repayments')) document.getElementById('debt-repayments').innerText = formatCurrency(data.debt_repayments);
+            if (document.getElementById('net-cash-flow')) document.getElementById('net-cash-flow').innerText = formatCurrency(data.net_cash_flow);
+            if (document.getElementById('sales-count')) document.getElementById('sales-count').innerText = `${data.sales_count} Sales`;
+            if (document.getElementById('expenses-count')) document.getElementById('expenses-count').innerText = `${data.expenses_count} Expenses`;
+            if (document.getElementById('cash-sales-short')) document.getElementById('cash-sales-short').innerText = `${formatCurrency(data.cash_sales)} Cash`;
+
+            const netProfitEl = document.getElementById('net-profit');
+            const healthIcon = document.getElementById('health-icon');
+            const healthContainer = document.getElementById('health-icon-container');
+
+            if (netProfitEl) {
+                netProfitEl.innerText = formatCurrency(data.net_profit);
+                if (data.net_profit < 0) {
+                    netProfitEl.classList.add('text-rose-500');
+                    netProfitEl.classList.remove('text-emerald-400');
+                    if (healthIcon) healthIcon.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 17h8m0 0V9m0 8l-8-8-4 4-6-6"></path>`;
+                    if (healthContainer) {
+                        healthContainer.className = "w-20 h-20 rounded-3xl bg-rose-500/10 dark:bg-rose-500/20 flex items-center justify-center text-rose-500 mb-6 shadow-xl shadow-rose-500/10";
+                    }
+                } else {
+                    netProfitEl.classList.add('text-emerald-400');
+                    netProfitEl.classList.remove('text-rose-500');
+                    if (healthIcon) healthIcon.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>`;
+                    if (healthContainer) {
+                        healthContainer.className = "w-20 h-20 rounded-3xl bg-emerald-500/10 dark:bg-emerald-500/20 flex items-center justify-center text-emerald-500 mb-6 shadow-xl shadow-emerald-500/10";
+                    }
+                }
+            }
+
+            const takeaway = document.getElementById('takeaway-text');
+            if (takeaway) {
+                if (data.net_profit > 0) {
+                    takeaway.innerText = "Hongera! Biashara ina faida leo. Endelea hivi hivi kudhibiti gharama na kukuza mauzo.";
+                } else if (data.net_profit < 0) {
+                    takeaway.innerText = "Onyo: Leo umetumia zaidi kuliko ulichoingiza. Angalia upya matumizi yako au ongeza mkazo katika mauzo.";
+                } else {
+                    takeaway.innerText = "Leo biashara iko katikati (Break-even). Jaribu kuongeza ufanisi kesho ili upate faida.";
+                }
+            }
+
+            // Render Ledger
+            if (tbody) {
+                tbody.innerHTML = '';
+                const combined = [
+                    ...data.sales_list.map(s => ({ ...s, ledger_type: 'sale' })),
+                    ...data.expenses_list.map(e => ({ ...e, ledger_type: 'expense' }))
+                ].sort((a, b) => b.time.localeCompare(a.time));
+
+                if (combined.length > 0) {
+                    combined.forEach(item => {
+                        const isSale = item.ledger_type === 'sale';
+                        tbody.innerHTML += `
+                            <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors group">
+                                <td class="px-6 py-4 whitespace-nowrap text-xs font-bold text-slate-500 dark:text-slate-400 font-mono">
+                                    ${item.time}
+                                </td>
+                                <td class="px-6 py-4">
+                                    <div class="flex flex-col">
+                                        <span class="font-black ${isSale ? 'text-slate-800 dark:text-white' : 'text-slate-800 dark:text-white group-hover:text-rose-500'} transition-colors">
+                                            ${isSale ? item.items : item.description}
+                                        </span>
+                                        <div class="flex items-center gap-1.5 mt-1">
+                                            <span class="w-1.5 h-1.5 rounded-full ${isSale ? 'bg-emerald-500' : 'bg-rose-500'}"></span>
+                                            <span class="text-[10px] uppercase font-black tracking-widest text-slate-400">
+                                                ${isSale ? 'Mauzo' : 'Matumizi'}
+                                            </span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <span class="font-black text-base ${isSale ? 'text-emerald-500' : 'text-rose-500'}">
+                                        ${isSale ? '+' : '-'} ${formatCurrency(item.amount)}
+                                    </span>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <span class="font-bold text-sm text-slate-400">
+                                        ${isSale && item.discount > 0 ? `<span class="text-rose-500 bg-rose-50 dark:bg-rose-500/10 px-2 py-1 rounded-lg">- ${formatCurrency(item.discount)}</span>` : '-'}
+                                    </span>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <span class="px-3 py-1 rounded-lg text-[10px] font-black uppercase tracking-widest ${isSale ? (item.payment === 'cash' ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-400' : 'bg-amber-100 text-amber-700 dark:bg-amber-500/10 dark:text-amber-400') : 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-400'}">
+                                        ${isSale ? (item.payment === 'cash' ? 'Taslimu' : 'Mkopo') : item.category}
+                                    </span>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-right">
+                                    <span class="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest bg-slate-50 dark:bg-slate-800/50 px-2.5 py-1.5 rounded-xl border border-slate-100 dark:border-slate-800">
+                                        ${isSale ? item.seller : item.staff}
+                                    </span>
+                                </td>
+                            </tr>
+                        `;
+                    });
+                } else {
+                    tbody.innerHTML = '<tr><td colspan="5" class="px-6 py-24 text-center text-slate-400 font-bold uppercase tracking-widest text-xs opacity-60">Hakuna shughuli yoyote leo.</td></tr>';
+                }
+            }
+        } catch (error) {
+            console.error("Error loading daily summary:", error);
+            if (tbody) tbody.innerHTML = `<tr><td colspan="5" class="px-6 py-12 text-center text-rose-500 font-bold">Itilafu: ${error.message}</td></tr>`;
+        }
+    }
+</script>
+{% endblock %}

@@ -1,0 +1,438 @@
+/* BIASHARA POS - Mobile-Specific Styles */
+
+/* Landscape Optimization for Calculator & Modals */
+@media (max-height: 600px) {
+    .mobile-modal {
+        align-items: flex-start !important;
+        padding-top: 0.5rem !important;
+    }
+
+    .mobile-modal-content {
+        margin-top: 0 !important;
+        max-height: 100vh !important;
+    }
+
+    #calculatorModal .grid {
+        gap: 0.25rem !important;
+    }
+
+    #calculatorModal button {
+        padding: 0.25rem !important;
+        font-size: 0.9rem !important;
+        min-height: 36px !important;
+    }
+
+    #calcDisplay {
+        margin-bottom: 0.5rem !important;
+        padding: 0.5rem !important;
+        font-size: 1.25rem !important;
+    }
+
+    #calculatorModal h3 {
+        font-size: 1rem !important;
+    }
+
+    /* Ensure main sales layout uses full available height in landscape */
+    /* Compact Cart & Enable Scroll for Landscape */
+    #sales-main-container {
+        height: auto !important;
+        min-height: 100vh;
+        overflow-y: auto !important;
+    }
+
+    #cart-section {
+        max-height: 100dvh !important;
+        overflow-y: auto !important;
+    }
+
+    #cart-section .p-4 {
+        padding: 0.5rem !important;
+    }
+
+    #cart-section h2 {
+        font-size: 1rem !important;
+        margin-bottom: 0.25rem !important;
+    }
+
+    #cart-section .mb-4 {
+        margin-bottom: 0.5rem !important;
+    }
+
+    #cart-section button {
+        padding-top: 0.25rem !important;
+        padding-bottom: 0.25rem !important;
+        font-size: 0.8rem !important;
+    }
+
+    #cart-section input {
+        padding-top: 0.25rem !important;
+        padding-bottom: 0.25rem !important;
+        font-size: 0.9rem !important;
+    }
+
+    #cart-items {
+        max-height: 300px !important;
+        /* Allow list to be longer if needed, page will scroll */
+    }
+
+    /* Ensure product list also scrolls nicely within the page flow if showing */
+    #products-section {
+        height: auto !important;
+        overflow-y: visible !important;
+    }
+
+    .mobile-scroll {
+        max-height: none !important;
+        /* Let it flow */
+        overflow-y: auto !important;
+        padding-bottom: 2rem !important;
+    }
+}
+
+/* Mobile-first responsive design */
+@media (max-width: 640px) {
+
+    /* Compact header for mobile */
+    .mobile-header {
+        padding: 0.75rem 1rem;
+        font-size: 1.125rem;
+    }
+
+    /* Mobile-optimized cards */
+    .mobile-card {
+        margin-bottom: 1rem;
+        padding: 1rem;
+        border-radius: 0.75rem;
+    }
+
+    /* Touch-friendly buttons */
+    .btn-mobile {
+        min-height: 48px;
+        padding: 0.75rem 1.5rem;
+        font-size: 1rem;
+        border-radius: 0.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+    }
+
+    /* Mobile table styles */
+    .mobile-table {
+        font-size: 0.875rem;
+    }
+
+    .mobile-table th,
+    .mobile-table td {
+        padding: 0.5rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 120px;
+    }
+
+    /* Mobile form inputs */
+    .mobile-input {
+        font-size: 1rem;
+        /* Prevents zoom on iOS */
+        padding: 0.75rem;
+        border-radius: 0.5rem;
+        border: 2px solid #e5e7eb;
+        transition: border-color 0.2s;
+    }
+
+    .mobile-input:focus {
+        outline: none;
+        border-color: #10b981;
+        box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+    }
+
+    /* Mobile modal styles */
+    .mobile-modal {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 1000;
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        padding: 1rem;
+        overflow-y: auto;
+    }
+
+    .mobile-modal-content {
+        background: white;
+        border-radius: 0.75rem;
+        width: 100%;
+        max-width: 400px;
+        max-height: 90vh;
+        overflow-y: auto;
+        margin-top: 2rem;
+    }
+
+    /* Mobile navigation tabs */
+    .mobile-tabs {
+        display: flex;
+        background: white;
+        border-bottom: 1px solid #e5e7eb;
+        position: sticky;
+        top: 0;
+        z-index: 10;
+    }
+
+    .mobile-tab {
+        flex: 1;
+        padding: 1rem 0.5rem;
+        text-align: center;
+        font-weight: 500;
+        color: #6b7280;
+        border-bottom: 2px solid transparent;
+        transition: all 0.2s;
+    }
+
+    .mobile-tab.active {
+        color: #10b981;
+        border-bottom-color: #10b981;
+    }
+
+    /* Force vertical stack for dashboard/main grids on mobile portrait only - now handled by Tailwind classes */
+
+    /* Exception for specific mobile grids that NEED to be 2 cols (like POS) */
+    .mobile-grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 0.5rem;
+    }
+
+    .mobile-grid-3 {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 0.75rem;
+    }
+
+    /* Mobile spacing utilities */
+    .mobile-spacing {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    /* Extra padding for bottom fixed elements */
+    .safe-area-pb {
+        padding-bottom: env(safe-area-inset-bottom, 1rem);
+    }
+
+    /* Hide desktop elements on mobile */
+    .desktop-only {
+        display: none !important;
+    }
+
+    /* POS Card optimization */
+    .pos-product-card {
+        padding: 0.5rem !important;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        min-height: 120px;
+    }
+
+    .pos-product-card h3 {
+        font-size: 0.85rem !important;
+        line-height: 1.2;
+        margin-bottom: 0.25rem;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        line-clamp: 2;
+        /* Standard property */
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    .pos-product-card .price {
+        font-size: 0.9rem !important;
+        font-weight: 700;
+        color: #10b981;
+    }
+
+    .pos-product-card .stock {
+        font-size: 0.7rem !important;
+    }
+}
+
+/* Tablet styles (641px - 1024px) */
+@media (min-width: 641px) and (max-width: 1024px) {
+    .tablet-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 1.5rem;
+    }
+}
+
+/* Touch device optimizations */
+@media (hover: none) and (pointer: coarse) {
+
+    /* Remove hover effects on touch devices */
+    .hover-effect:hover {
+        transform: none !important;
+    }
+
+    /* Larger touch targets */
+    .touch-target {
+        min-height: 44px;
+        min-width: 44px;
+    }
+
+    /* Better focus indicators for keyboard navigation */
+    .focus-visible:focus-visible {
+        outline: 2px solid #10b981;
+        outline-offset: 2px;
+    }
+}
+
+/* Dark mode mobile optimizations */
+@media (max-width: 640px) {
+    .dark .mobile-modal-content {
+        background: #1f2937;
+        color: #f9fafb;
+    }
+
+    .dark .mobile-input {
+        background: #374151;
+        border-color: #4b5563;
+        color: #f9fafb;
+    }
+
+    .dark .mobile-input:focus {
+        border-color: #10b981;
+    }
+}
+
+/* iOS-specific fixes */
+@supports (-webkit-touch-callout: none) {
+
+    /* iOS Safari overscroll behavior */
+    body {
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior: contain;
+    }
+
+    /* iOS input zoom prevention */
+    input[type="text"],
+    input[type="email"],
+    input[type="number"],
+    input[type="password"],
+    select,
+    textarea {
+        font-size: 16px !important;
+    }
+
+    /* iOS safe area support */
+    .ios-safe-area {
+        padding-top: env(safe-area-inset-top);
+        padding-bottom: env(safe-area-inset-bottom);
+        padding-left: env(safe-area-inset-left);
+        padding-right: env(safe-area-inset-right);
+    }
+}
+
+/* Android-specific fixes */
+@supports not (-webkit-touch-callout: none) {
+
+    /* Android Chrome overscroll */
+    body {
+        overscroll-behavior: contain;
+    }
+}
+
+/* Print styles for mobile receipts */
+@media print {
+    .no-print {
+        display: none !important;
+    }
+
+    .print-receipt {
+        font-family: 'Courier New', monospace;
+        font-size: 12px;
+        line-height: 1.2;
+        max-width: 300px;
+        margin: 0 auto;
+    }
+}
+
+/* Loading states */
+.loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
+
+.loading-content {
+    background: white;
+    padding: 2rem;
+    border-radius: 0.75rem;
+    text-align: center;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+/* Swipe indicators */
+.swipe-indicator {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.7);
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 2rem;
+    font-size: 0.875rem;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.swipe-indicator.show {
+    opacity: 1;
+}
+
+/* Pull-to-refresh indicator */
+.pull-refresh-indicator {
+    position: absolute;
+    top: -50px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #10b981;
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 2rem;
+    font-size: 0.875rem;
+    transition: transform 0.3s;
+    z-index: 100;
+}
+
+@keyframes bounceShort {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+.animate-bounce-short {
+    animation: bounceShort 0.3s ease-in-out;
+}
+
+.pull-refresh-indicator.active {
+    transform: translateX(-50%) translateY(70px);
+}

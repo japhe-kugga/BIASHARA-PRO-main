@@ -1,0 +1,295 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div id="sales-main-container" class="max-w-7xl mx-auto flex flex-col lg:flex-row gap-0 lg:gap-6">
+    <!-- Mobile: Top Tab Bar (Modernized) -->
+    <div class="lg:hidden glass-nav sticky top-0 z-40 px-4 py-2 flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-3">
+            <div
+                class="w-10 h-10 bg-gradient-to-br from-emerald-500 to-teal-500 rounded-xl flex items-center justify-center shadow-lg shadow-emerald-500/20">
+                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+                </svg>
+            </div>
+            <div>
+                <h1 class="text-lg font-bold text-slate-800 dark:text-white leading-none">Uuza</h1>
+                <p class="text-[10px] text-slate-500 dark:text-slate-400 font-medium uppercase tracking-wider mt-1">
+                    Point of Sale</p>
+            </div>
+        </div>
+        <button id="cart-toggle-btn" onclick="toggleMobileCart()"
+            class="relative p-2.5 bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 transition-all active:scale-90">
+            <svg class="w-6 h-6 text-slate-600 dark:text-slate-300" fill="none" stroke="currentColor"
+                viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z">
+                </path>
+            </svg>
+            <span id="mobile-cart-count"
+                class="absolute -top-1 -right-1 bg-rose-500 text-white text-[10px] font-bold w-5 h-5 flex items-center justify-center rounded-full border-2 border-white dark:border-slate-800 hidden">0</span>
+        </button>
+    </div>
+
+    <!-- Product Selection Area -->
+    <div id="products-section" class="flex-1 flex flex-col transition-all duration-300">
+        <div class="p-4 lg:p-0">
+            <div class="relative group">
+                <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                    <svg class="h-5 w-5 text-slate-400 group-focus-within:text-emerald-500 transition-colors"
+                        fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                    </svg>
+                </div>
+                <input type="text" id="productSearch" data-i18n-placeholder="search_placeholder"
+                    placeholder="Tafuta bidhaa..."
+                    class="w-full pl-11 pr-4 py-4 bg-white dark:bg-slate-800 border-none rounded-2xl focus:ring-2 focus:ring-emerald-500/50 dark:text-white dark:placeholder-slate-500 text-lg shadow-xl shadow-slate-200/50 dark:shadow-none placeholder:font-medium transition-all">
+            </div>
+        </div>
+
+        <!-- Quick Categories (Mockup for now) -->
+        <div class="flex gap-2 overflow-x-auto px-4 py-2 no-scrollbar lg:hidden">
+            <button
+                class="whitespace-nowrap px-4 py-1.5 bg-emerald-500 text-white rounded-full text-xs font-bold shadow-md shadow-emerald-500/20">Zote
+                (All)</button>
+            <button
+                class="whitespace-nowrap px-4 py-1.5 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-400 rounded-full text-xs font-bold border border-slate-200 dark:border-slate-700">Vyakula</button>
+            <button
+                class="whitespace-nowrap px-4 py-1.5 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-400 rounded-full text-xs font-bold border border-slate-200 dark:border-slate-700">Vinywaji</button>
+            <button
+                class="whitespace-nowrap px-4 py-1.5 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-400 rounded-full text-xs font-bold border border-slate-200 dark:border-slate-700">Dawa</button>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-3 xl:grid-cols-4 xxl:grid-cols-5 gap-3 lg:gap-4 p-4 lg:pt-6 mobile-scroll content-start"
+            id="pos-product-list">
+            <!-- Products Loaded Here via app.js -->
+        </div>
+    </div>
+
+    <!-- Cart / Checkout Area (Redesigned) -->
+    <div id="cart-section"
+        class="fixed inset-y-0 right-0 z-50 w-[85%] sm:w-[400px] lg:relative lg:w-96 bg-white dark:bg-slate-900 shadow-2xl lg:shadow-none translate-x-full lg:translate-x-0 transition-transform duration-300 ease-out border-l border-slate-100 dark:border-slate-800 flex flex-col h-full">
+
+        <!-- Cart Backdrop for Mobile -->
+        <div id="cart-backdrop" onclick="toggleMobileCart()"
+            class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[-1] lg:hidden opacity-0 pointer-events-none transition-opacity duration-300">
+        </div>
+
+        <!-- Cart Header -->
+        <div
+            class="p-4 lg:p-6 border-b border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/30 flex justify-between items-center shrink-0">
+            <div>
+                <h2 class="text-xl font-bold dark:text-white" data-i18n="current_sale">Sale Details</h2>
+                <div class="flex items-center gap-2 mt-1">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                    <span class="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest"
+                        id="cart-item-count">0 ITEMS</span>
+                </div>
+            </div>
+            <button onclick="toggleMobileCart()"
+                class="lg:hidden p-2 text-slate-400 hover:text-slate-600 dark:hover:text-white transition-colors">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12">
+                    </path>
+                </svg>
+            </button>
+        </div>
+
+        <div class="p-4 lg:p-6 pb-0 flex-1 flex flex-col min-h-0 overflow-hidden">
+            <!-- Quantity Selection (Compact) -->
+            <div
+                class="mb-4 bg-slate-50 dark:bg-slate-800/50 p-3 rounded-2xl border border-slate-100 dark:border-slate-800">
+                <div class="flex items-center justify-between mb-2 px-1">
+                    <h4 class="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest"
+                        data-i18n="qty_selection">Qty Selection</h4>
+                    <span class="text-[10px] font-bold text-emerald-500 uppercase" id="current-qty-indicator">Mode:
+                        1x</span>
+                </div>
+                <div class="grid grid-cols-4 gap-2">
+                    <button onclick="setQuantity(0.25)"
+                        class="py-2 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 hover:border-emerald-500 hover:text-emerald-500 transition-all text-sm font-bold active:scale-90">¼</button>
+                    <button onclick="setQuantity(0.5)"
+                        class="py-2 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 hover:border-emerald-500 hover:text-emerald-500 transition-all text-sm font-bold active:scale-90">½</button>
+                    <button onclick="setQuantity(1)"
+                        class="py-2 bg-emerald-500 text-white rounded-xl shadow-md shadow-emerald-500/20 hover:scale-105 active:scale-95 transition-all text-sm font-bold">1x</button>
+                    <button onclick="setQuantity(2)"
+                        class="py-2 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 hover:border-emerald-500 hover:text-emerald-500 transition-all text-sm font-bold active:scale-90">2x</button>
+                </div>
+            </div>
+
+            <!-- Cart Items List -->
+            <div class="mb-4 flex-1 overflow-y-auto min-h-0 pr-1 mobile-scroll" id="cart-items">
+                <div class="flex flex-col items-center justify-center h-full text-slate-400 space-y-3 opacity-60">
+                    <svg class="w-16 h-16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                            d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+                    </svg>
+                    <p class="font-medium text-sm" data-i18n="cart_empty">Cart is empty</p>
+                </div>
+            </div>
+
+            <!-- Totals & Actions -->
+            <div
+                class="space-y-4 pt-4 border-t border-slate-100 dark:border-slate-800 shrink-0 bg-white dark:bg-slate-900 pb-16 lg:pb-6">
+                <div class="space-y-2 px-2">
+                    <div class="flex justify-between text-xs font-semibold text-slate-500">
+                        <span data-i18n="subtotal">Subtotal</span>
+                        <span id="cart-subtotal" class="font-bold text-slate-700 dark:text-slate-300">TSh 0</span>
+                    </div>
+                    <div class="flex justify-between text-xs font-semibold text-rose-500">
+                        <span data-i18n="discount">Discount</span>
+                        <div class="flex items-center gap-2">
+                            <input type="number" id="cartDiscount" value="0" oninput="updateCartUI()"
+                                class="w-16 bg-transparent text-right outline-none font-bold border-b border-dashed border-rose-300 dark:border-rose-900 focus:border-rose-500">
+                            <span id="cart-discount-val">- TSh 0</span>
+                        </div>
+                    </div>
+                    <div
+                        class="flex justify-between items-center pt-2 mt-2 border-t border-slate-100 dark:border-slate-800">
+                        <span class="text-lg font-bold text-slate-800 dark:text-white" data-i18n="total">Total</span>
+                        <span id="cart-total" class="text-2xl font-black text-emerald-600 dark:text-emerald-400">TSh
+                            0</span>
+                    </div>
+                </div>
+
+                <!-- Credit Sale Toggle (Redesigned) -->
+                <div
+                    class="flex items-center justify-between p-3 bg-slate-50 dark:bg-slate-800/80 rounded-2xl border border-slate-100 dark:border-slate-800 transition-all hover:bg-slate-100 dark:hover:bg-slate-800">
+                    <div class="flex items-center gap-3">
+                        <div id="credit-status-icon"
+                            class="w-8 h-8 rounded-full bg-slate-200 dark:bg-slate-700 flex items-center justify-center">
+                            <svg class="w-4 h-4 text-slate-500 dark:text-slate-400" fill="none" stroke="currentColor"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z">
+                                </path>
+                            </svg>
+                        </div>
+                        <span class="text-xs font-bold text-slate-600 dark:text-slate-300 uppercase tracking-widest"
+                            data-i18n="sell_credit">Credit Sale</span>
+                    </div>
+                    <label class="relative inline-flex items-center cursor-pointer">
+                        <input type="checkbox" id="creditToggle" onchange="toggleCreditSale()" class="sr-only peer">
+                        <div
+                            class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-orange-500 shadow-inner">
+                        </div>
+                    </label>
+                </div>
+
+                <!-- Customer Selection -->
+                <div id="customerSelectContainer" class="hidden animate-fade-in scale-in">
+                    <select id="customerSelect"
+                        class="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800 border-2 border-orange-500/20 rounded-2xl outline-none focus:border-orange-500 dark:text-white font-semibold transition-all shadow-lg shadow-orange-500/5">
+                        <option value="">-- Select Customer --</option>
+                    </select>
+                </div>
+
+                <!-- Quick Cash Buttons (New) -->
+                <div class="grid grid-cols-4 gap-2 pt-2">
+                    <button onclick="checkoutWithAmount(1000)"
+                        class="py-2 bg-slate-100 dark:bg-slate-800 text-[10px] font-bold rounded-lg border border-slate-200 dark:border-slate-700 hover:border-emerald-500 transition-all text-slate-600 dark:text-slate-400 shadow-sm active:scale-90">1,000</button>
+                    <button onclick="checkoutWithAmount(5000)"
+                        class="py-2 bg-slate-100 dark:bg-slate-800 text-[10px] font-bold rounded-lg border border-slate-200 dark:border-slate-700 hover:border-emerald-500 transition-all text-slate-600 dark:text-slate-400 shadow-sm active:scale-90">5,000</button>
+                    <button onclick="checkoutWithAmount(10000)"
+                        class="py-2 bg-slate-100 dark:bg-slate-800 text-[10px] font-bold rounded-lg border border-slate-200 dark:border-slate-700 hover:border-emerald-500 transition-all text-slate-600 dark:text-slate-400 shadow-sm active:scale-90">10,000</button>
+                    <button onclick="checkoutWithAmount(20000)"
+                        class="py-2 bg-slate-100 dark:bg-slate-800 text-[10px] font-bold rounded-lg border border-slate-200 dark:border-slate-700 hover:border-emerald-500 transition-all text-slate-600 dark:text-slate-400 shadow-sm active:scale-90">20,000</button>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <button onclick="clearCart()"
+                        class="py-4 bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-rose-500 rounded-2xl font-bold transition-all flex items-center justify-center gap-2 active:scale-95 border border-slate-100 dark:border-slate-800">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-4v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16">
+                            </path>
+                        </svg>
+                        <span data-i18n="clear">Clear</span>
+                    </button>
+                    <button onclick="checkout()" id="checkoutBtn"
+                        class="py-4 bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white rounded-2xl font-black text-lg shadow-xl shadow-emerald-500/30 disabled:opacity-50 disabled:shadow-none disabled:bg-slate-300 transition-all active:scale-95"
+                        disabled>
+                        <span data-i18n="pay_cash">Complete</span>
+                    </button>
+                    <!-- Credit Sale Button (hidden by default) -->
+                    <button onclick="checkout()" id="creditCheckoutBtn"
+                        class="hidden py-4 bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white rounded-2xl font-black text-lg shadow-xl shadow-orange-500/30 disabled:opacity-50 transition-all active:scale-95"
+                        disabled>
+                        <span data-i18n="pay_credit">Credit Sale</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Quick Actions Footer REMOVED per user request -->
+
+    <script nonce="{{ nonce() }}">
+        // Mobile-specific functions for POS (Overhauled)
+        function toggleMobileCart() {
+            const cartSection = document.getElementById('cart-section');
+            const backdrop = document.getElementById('cart-backdrop');
+            const isOpening = cartSection.classList.contains('translate-x-full');
+
+            if (isOpening) {
+                cartSection.classList.remove('translate-x-full');
+                backdrop.classList.remove('opacity-0', 'pointer-events-none');
+                backdrop.classList.add('opacity-100');
+                document.body.classList.add('overflow-hidden');
+            } else {
+                cartSection.classList.add('translate-x-full');
+                backdrop.classList.add('opacity-0', 'pointer-events-none');
+                backdrop.classList.remove('opacity-100');
+                document.body.classList.remove('overflow-hidden');
+            }
+        }
+
+        function setQuantity(q) {
+            const val = parseFloat(q);
+            if (isNaN(val) || val <= 0) return;
+
+            window.currentPOSQuantity = val;
+
+            // Update indicator
+            const indicator = document.getElementById('current-qty-indicator');
+            if (indicator) indicator.textContent = `Mode: ${val}x`;
+
+            // Update button styles
+            document.querySelectorAll('[onclick^="setQuantity"]').forEach(btn => {
+                const btnVal = parseFloat(btn.textContent.replace('x', ''));
+                if (btnVal === val) {
+                    btn.classList.add('bg-emerald-500', 'text-white', 'shadow-md');
+                    btn.classList.remove('bg-white', 'dark:bg-slate-800', 'text-slate-600', 'dark:text-slate-300');
+                } else {
+                    btn.classList.remove('bg-emerald-500', 'text-white', 'shadow-md');
+                    btn.classList.add('bg-white', 'dark:bg-slate-800', 'text-slate-600', 'dark:text-slate-300');
+                }
+            });
+        }
+
+        function checkoutWithAmount(amount) {
+            // Future feature: Handle quick amounts (displaying change, etc.)
+            // For now, it just triggers the regular checkout if the cart isn't empty
+            checkout();
+        }
+
+        // Mobile optimizations
+        document.addEventListener('DOMContentLoaded', function () {
+            // Ensure desktop view is always correct
+            if (window.innerWidth >= 1024) {
+                const cartSection = document.getElementById('cart-section');
+                if (cartSection) cartSection.classList.remove('translate-x-full');
+            }
+        });
+
+        // Handle window resize
+        window.addEventListener('resize', function () {
+            if (window.innerWidth >= 1024) {
+                const cartSection = document.getElementById('cart-section');
+                if (cartSection) cartSection.classList.remove('translate-x-full');
+            }
+        });
+    </script>
+
+    {% endblock %}
